@@ -46,6 +46,11 @@ function firstPhoto() {
   const l = L.find(x => !done.has(x.id)) || L[0];
   return { dest: '#photo-' + l.id, title: l.title, next: done.size > 0 };
 }
+function firstCanva() {
+  const done = OpsCanva.get(), L = OpsCanvaCourse.LESSONS;
+  const l = L.find(x => !done.has(x.id)) || L[0];
+  return { dest: '#canva-' + l.id, title: l.title, next: done.size > 0 };
+}
 function firstDesign() {
   const done = OpsDesign.get(), L = OpsDesignCourse.LESSONS;
   const l = L.find(x => !done.has(x.id)) || L[0];
@@ -86,6 +91,7 @@ const ICON = {
   lnx: '<path d="M5 7l4 4-4 4M11 17h8"/>',
   pho: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   gfx: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-.8.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  cnv: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16l2.5-6 2 4 1.5-2.5L16 16z"/><circle cx="9" cy="8" r="1.2"/>',
   mkt: '<path d="M3 11v2a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/>',
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -119,8 +125,8 @@ function render(root) {
     ['pho', 'pho', 'A camera you can’t break', `${nPh} lessons on a simulated camera: change the settings, take the shot and see exactly what each one did.`],
     ['cert', 'brand', 'Certificates with your name', `Finish a track or a course and download one of ${nCert} certificates as a PDF.`],
   ];
-  const card = (t, name, text, f, label, extra = '') => `<article class="wl-card${extra}" data-track="${t}">
-      <div class="wl-card-top"><span class="wl-ico">${svg(t)}</span>${extra ? '<span class="wl-badge">New? Start here</span>' : ''}</div>
+  const card = (t, name, text, f, label, extra = '', ic = t) => `<article class="wl-card${extra}" data-track="${t}">
+      <div class="wl-card-top"><span class="wl-ico">${svg(ic)}</span>${extra ? '<span class="wl-badge">New? Start here</span>' : ''}</div>
       <h3>${name}</h3><p>${esc(text)}</p>
       <p class="wl-first"><span>${f.next ? 'Next up' : label}</span>${esc(f.title)}</p>
       <button type="button" class="wl-go" data-start="${f.dest}" data-title="${esc(f.title)}" aria-label="Start here: ${name}">Start here ${arrow}</button>
@@ -165,12 +171,24 @@ function render(root) {
     <section class="pg-sec" id="wl-pick" aria-labelledby="wl-pick-h">
       <div class="pg-head"><p class="pg-eye">${user ? 'You’re signed in' : 'Choose a track'}</p><h2 class="pg-h2" id="wl-pick-h">Pick where to start</h2>
         <p class="pg-sub">Every track starts with the basics and builds up from there. Switch any time: progress in each one is kept.</p></div>
-      <div class="wl-pick">
-        ${card('lnx', 'Linux', 'Never used a terminal? Start from zero. Most lessons take under five minutes.', lx, 'First lesson', ' wl-lx')}
-        ${tracks}
-        ${card('pho', 'Photography', 'Something different: learn exposure, focus and composition on a simulated camera.', firstPhoto(), 'First lesson')}
-        ${card('mkt', 'Digital Marketing', 'Run the ads, SEO, email and analytics for a small online shop, in working tools.', firstMarketing(), 'First lesson')}
-        ${card('gfx', 'Graphic Design', 'Colour, type, layout and print-ready files for a small bakery, plus a course on designing in Canva.', firstDesign(), 'First lesson')}
+      <div class="wl-groups">
+        <section class="wl-group" data-track="it" aria-labelledby="wg-it"><div class="wl-gh"><h3 id="wg-it">IT &amp; Linux</h3><p>Real incidents on simulated machines, and the command line from zero.</p></div>
+          <div class="wl-pick g-it">
+            ${card('lnx', 'Linux', 'Never used a terminal? Start from zero. Most lessons take under five minutes.', lx, 'First lesson', ' wl-lx')}
+            ${tracks}
+          </div></section>
+        <div class="wl-gpair">
+          <section class="wl-group" data-track="gfx" aria-labelledby="wg-cr"><div class="wl-gh"><h3 id="wg-cr">Creative</h3><p>Design, Canva and photography in working tools.</p></div>
+            <div class="wl-pick g-cr">
+              ${card('gfx', 'Graphic Design', 'Colour, type, layout and print-ready files, designed for a small bakery.', firstDesign(), 'First lesson')}
+              ${card('gfx', 'Designing in Canva', 'Templates, layers, BG Remover, Brand Kit and resizing, in a practice editor.', firstCanva(), 'First lesson', '', 'cnv')}
+              ${card('pho', 'Photography', 'Learn exposure, focus and composition on a simulated camera.', firstPhoto(), 'First lesson')}
+            </div></section>
+          <section class="wl-group" data-track="mkt" aria-labelledby="wg-bz"><div class="wl-gh"><h3 id="wg-bz">Business</h3><p>Marketing for a small online shop.</p></div>
+            <div class="wl-pick g-bz">
+              ${card('mkt', 'Digital Marketing', 'Run the ads, SEO, email and analytics for a small online shop, in working tools.', firstMarketing(), 'First lesson')}
+            </div></section>
+        </div>
       </div>
       <p class="wl-all"><a href="#board">Or browse all ${CASES.length} cases on the incident board ${arrow}</a></p>
     </section>

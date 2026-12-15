@@ -125,10 +125,6 @@ code { font-family: var(--f-mono); font-size: .88em; background: var(--panel-2);
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 24px/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
 .logo .flap { font-size: 13px; }
 .tabs-top { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-.tabs-top a { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14.5px; color: #ffffffd9; white-space: nowrap; }
-.tabs-top a i { width: 9px; height: 9px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 0 1.5px #ffffff; }
-.tabs-top a:hover { background: #ffffff26; color: #ffffff; }
-.tabs-top a[aria-current="page"] { background: #ffffff; color: var(--ink); }
 .theme-wrap { position: relative; flex: none; }
 .theme-btn { display: flex; align-items: center; gap: 8px; border: 1px solid #ffffff66; background: #ffffff1f; border-radius: 99px; height: 38px; padding: 0 12px 0 6px; cursor: pointer; color: #ffffff; font-weight: 600; font-size: 14px; }
 .theme-btn:hover { background: #ffffff33; }
@@ -144,7 +140,7 @@ code { font-family: var(--f-mono); font-size: .88em; background: var(--panel-2);
 .palettes button:hover { background: var(--panel-2); }
 .palettes button[aria-checked="true"] { background: var(--panel-2); box-shadow: inset 0 0 0 1.5px var(--ink-3); }
 .palettes b { display: block; font-size: 14.5px; } .palettes small { display: block; font-size: 12.5px; color: var(--ink-3); }
-@media (max-width: 640px) { .tabs-top a span.long { display: none; } .logo span.word { display: none; } .bar .wrap { gap: 10px; } .tabs-top a { padding: 8px 8px; font-size: 14px; } .tabs-top a i { display: none; } }
+@media (max-width: 640px) { .logo span.word { display: none; } .bar .wrap { gap: 10px; } }
 
 /* ── Home ───────────────────────────────── */
 .hero { padding-block: 44px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 36px 56px; align-items: center; }
@@ -603,6 +599,8 @@ table.cmp { width: 100%; min-width: 860px; border-collapse: collapse; font-size:
 .foot-prog .big small { font: 500 14px var(--f-body); color: var(--fink-2); letter-spacing: 0; }
 .foot-prog .lv { margin-top: 6px; color: var(--fink-2); font-size: 13.5px; }
 .foot-bars { display: grid; gap: 7px; margin-top: 16px; }
+.foot-bars .fb-g { margin: 8px 0 -1px; font: 600 10.5px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fink-3); } .foot-bars .fb-g:first-child { margin-top: 0; }
+.foot-col .ft-g > span { display: block; margin: 12px 0 4px; font: 600 10.5px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fink-3); } .foot-col .ft-g:first-child > span { margin-top: 0; }
 .foot-bars div { display: grid; grid-template-columns: 74px 1fr 38px; align-items: center; gap: 10px; font: 500 12px var(--f-mono); color: var(--fink-2); }
 .foot-bars span.track { height: 7px; border-radius: 99px; background: #ffffff1a; overflow: hidden; }
 .foot-bars span.track i { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--acc) 82%, #ffffff); }
@@ -766,11 +764,6 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
 .foot-strip i:nth-child(5) { background: var(--lnx); }
 .ach-b[data-c="lnx"] { --c: var(--lnx); } .ach-b[data-c="pho"] { --c: var(--pho); } .ach-b[data-c="mkt"] { --c: var(--mkt); } .ach-b[data-c="gfx"] { --c: var(--gfx); }
 /* Five tabs need short labels sooner than four did. */
-@media (max-width: 1180px) { .tabs-top a span.long { display: none; } .tabs-top a { padding: 8px 9px; } }
-@media (max-width: 900px) { .tabs-top a i { display: none; } }
-.tabs-top a.lx-nav { margin-left: 6px; position: relative; }
-@media (max-width: 420px) { .tabs-top { gap: 0; } .tabs-top a { padding: 8px 6px; font-size: 13.5px; } .tabs-top a.lx-nav { margin-left: 4px; } .tabs-top a.lx-nav::before { left: -3px; } }
-.tabs-top a.lx-nav::before { content: ""; position: absolute; left: -6px; top: 8px; bottom: 8px; width: 1px; background: #ffffff40; }
 .lx-head .thead-row h1 { letter-spacing: .01em; }
 .lx-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-block: 26px 30px; }
 .lx-prog { display: grid; gap: 8px; min-width: min(100%, 360px); flex: 1; max-width: 520px; }
@@ -1012,6 +1005,12 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
 .hb-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; }
 .hb-chips li { font-size: 13px; padding: 4px 10px; border-radius: 99px; background: var(--panel-2); color: var(--ink-3); }
 .hb-tracks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hb-group + .hb-group { margin-top: 48px; }
+.hb-gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--soft); }
+.hb-gh h3 { display: flex; align-items: center; gap: 10px; font: 700 20px var(--f-body); letter-spacing: -.015em; }
+.hb-gh h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--acc); }
+.hb-gh p { color: var(--ink-3); font-size: 14.5px; }
+.hb-group > [id$="-promo"]:first-of-type .lx-promo, .hb-group .hb-gh + [id$="-promo"] .lx-promo { margin-top: 0; }
 .hb-track { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 20px; background: var(--panel); border: 1px solid var(--soft); box-shadow: var(--lift); text-decoration: none; color: var(--ink); transition: transform .15s ease; }
 .hb-track:hover { transform: translateY(-2px); }
 .hb-track h3 { margin-top: 8px; font: 700 20px var(--f-body); letter-spacing: -.015em; }
@@ -1090,6 +1089,16 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
 .wl-feat h3 { margin-top: 18px; font: 650 18px/1.3 var(--f-body); letter-spacing: -.01em; }
 .wl-feat p { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
 .wl-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.wl-groups { display: grid; gap: 44px; }
+.wl-gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--soft); }
+.wl-gh h3 { display: flex; align-items: center; gap: 10px; font: 700 20px var(--f-body); letter-spacing: -.015em; }
+.wl-gh h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--acc); }
+.wl-gh p { color: var(--ink-3); font-size: 14.5px; }
+.wl-pick.g-it { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wl-pick.g-it .wl-lx { grid-column: span 2; }
+.wl-gpair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 16px; }
+.wl-gpair .wl-gh { flex-direction: column; align-items: flex-start; }
+.wl-pick.g-cr { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wl-pick.g-bz { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1180px) { .wl-gpair { grid-template-columns: minmax(0, 1fr); gap: 44px; } .wl-pick.g-bz { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .wl-card { display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 20px; border-radius: 20px; background: var(--panel); border: 1px solid var(--soft); box-shadow: var(--lift); min-width: 0; transition: transform .15s ease; }
 .wl-card:hover { transform: translateY(-2px); }
 .wl-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
@@ -1117,6 +1126,7 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
 @media (max-width: 960px) {
   .wl-hero, .hb-hero { grid-template-columns: minmax(0, 1fr); padding-top: 44px; }
   .wl-feats, .wl-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wl-pick.g-it, .wl-pick.g-cr, .wl-pick.g-bz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 32px; } .wl-steps li::after { display: none; }
   :is(.hb, #v-track) .row { grid-template-columns: 90px minmax(0, 1fr) 52px 96px; } :is(.hb, #v-track) .row .host { display: none; }
 }
@@ -1124,6 +1134,7 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
 @media (max-width: 640px) {
   .pg { padding-bottom: 64px; } .pg-sec { padding-top: 72px; }
   .wl-feats, .wl-pick, .wl-steps, .hb-tracks, .hb .cert-grid { grid-template-columns: minmax(0, 1fr); }
+  .wl-pick.g-it, .wl-pick.g-cr, .wl-pick.g-bz { grid-template-columns: minmax(0, 1fr); } .wl-pick.g-it .wl-lx { grid-column: auto; }
   .wl-feats { gap: 28px; }
   .wl-first { min-height: 0; }
   .wl-feat { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; } .wl-feat .wl-ico { grid-row: span 2; } .wl-feat h3 { margin-top: 2px; }
@@ -1787,7 +1798,6 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
 .acct-btn:not([data-state="off"]) .long { display: none; }
 .acct-btn:not([data-state="off"]) .av { width: 32px; height: 32px; font-size: 15px; }
 .bar .tabs-top { gap: 2px; }
-.bar .tabs-top a { padding: 7px 10px; }
 .menu-btn { display: none; place-items: center; width: 38px; height: 34px; border-radius: 10px; border: 1px solid #ffffff66; background: #ffffff1f; color: #ffffff; cursor: pointer; }
 .menu-btn:hover { background: #ffffff33; }
 .menu-btn span { display: grid; gap: 4px; width: 18px; }
@@ -1813,28 +1823,57 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
   .menu-btn { display: grid; }
   .acct-btn, .acct-btn[data-state="off"] { width: 34px; padding: 0; justify-content: center; }
   .acct-btn .long { display: none; }
-  .bar .tabs-top { order: 3; flex: 0 0 calc(100% + 32px); margin: 8px -16px 0; padding: 0 16px 10px; gap: 6px; overflow-x: auto; scroll-padding-inline: 16px; }
-  .bar .tabs-top a { gap: 7px; padding: 7px 13px; border-radius: 99px; background: #ffffff1f; font-size: 14px; }
-  .bar .tabs-top a span.long { display: inline; }
-  .bar .tabs-top a i { display: inline-block; }
-  .bar .tabs-top a.lx-nav { margin-left: 0; }
-  .bar .tabs-top a.lx-nav::before { display: none; }
-  .bar .tabs-top a[aria-current="page"] { background: #ffffff; }
+  .bar .tabs-top { order: 3; flex: 0 0 100%; margin: 8px 0 0; padding: 0 0 10px; gap: 6px; }
+  .bar .tg { flex: 1 1 0; position: static; min-width: 0; }
+  .bar .tg-btn { width: 100%; justify-content: center; padding: 7px 8px; border-radius: 99px; background: #ffffff1f; font-size: 14px; }
+  .bar .tg-dots { display: none; }
+  .tg-menu { left: 12px; right: 12px; top: calc(100% - 4px); width: auto; }
 }
+/* ── Track groups in the top bar: IT & Linux, Creative, Business ─────────────── */
+.bar .tabs-top { overflow: visible; gap: 4px; }
+.tg { position: relative; }
+.tg-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: 9px; background: none; color: #ffffffe0; font: 600 14.5px var(--f-body); cursor: pointer; white-space: nowrap; }
+.tg-btn:hover, .tg-btn[aria-expanded="true"] { background: #ffffff26; color: #ffffff; }
+.tg.on > .tg-btn { background: #ffffff; color: var(--ink); }
+.tg-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.tg-caret { width: 12px; height: 12px; transition: transform .15s ease; } .tg-btn[aria-expanded="true"] .tg-caret { transform: rotate(180deg); }
+.tg-dots { display: inline-flex; } .tg-dots i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); box-shadow: 0 0 0 1.5px #ffffff; } .tg-dots i + i { margin-left: -3px; }
+.tg-menu { position: absolute; z-index: 40; top: calc(100% + 10px); right: 0; width: 320px; display: grid; gap: 2px; padding: 10px; border-radius: 16px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 24px 48px -20px #0007, 0 2px 6px #0001; }
+.tg-menu[hidden] { display: none; }
+.tg-h { display: grid; gap: 2px; padding: 6px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--soft); font: 700 14px var(--f-body); }
+.tg-h small { font-weight: 400; font-size: 12.5px; color: var(--ink-3); }
+.tg-menu a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.tg-menu a i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--acc); }
+.tg-menu a span { display: grid; gap: 1px; } .tg-menu a b { font: 600 14.5px var(--f-body); } .tg-menu a small { font-size: 12.5px; color: var(--ink-3); }
+.tg-menu a:hover { background: var(--panel-2); }
+.tg-menu a[aria-current="page"] { background: color-mix(in srgb, var(--acc) 12%, var(--panel)); }
+.tg-menu a[aria-current="page"] b { color: var(--acc); }
+@media (max-width: 900px) and (min-width: 681px) { .tg-dots { display: none; } .tg-btn { padding: 8px 10px; } }
+
 </style>
 
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Ops Lab home"><span class="flap" aria-hidden="true"><i>O</i><i>P</i><i>S</i></span><span class="word">Lab</span></a>
     <nav class="tabs-top" aria-label="Tracks">
-      <a href="#support" data-track="it" data-nav="it"><i></i><span>IT<span class="long"> Support</span></span></a>
-      <a href="#sysadmin" data-track="sys" data-nav="sys"><i></i><span>Sys<span class="long">admin</span></span></a>
-      <a href="#network" data-track="net" data-nav="net"><i></i><span>Net<span class="long">work</span></span></a>
-      <a href="#security" data-track="sec" data-nav="sec"><i></i><span>Sec<span class="long">urity</span></span></a>
-      <a href="#linux" data-track="lnx" data-nav="lnx" class="lx-nav"><i></i><span><span class="long">Learn </span>Linux</span></a>
-      <a href="#photo" data-track="pho" data-nav="pho"><i></i><span><span class="long">Learn </span>Photo</span></a>
-      <a href="#marketing" data-track="mkt" data-nav="mkt"><i></i><span>Marketing</span></a>
-      <a href="#design" data-track="gfx" data-nav="gfx"><i></i><span>Design</span></a>
+      <div class="tg" data-group="it"><button type="button" class="tg-btn" id="tgb-it" aria-expanded="false" aria-controls="tg-it"><span class="tg-dots" aria-hidden="true"><i style="--c:var(--it)"></i><i style="--c:var(--sys)"></i><i style="--c:var(--net)"></i><i style="--c:var(--lnx)"></i></span><span>IT &amp; Linux</span><svg class="tg-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="tg-menu" id="tg-it" hidden><p class="tg-h">IT &amp; Linux<small>Fix real incidents on simulated machines, or learn the command line.</small></p>
+          <a href="#support" data-track="it" data-nav="it"><i></i><span><b>IT Support</b><small>Helpdesk tickets, accounts and printers</small></span></a>
+          <a href="#sysadmin" data-track="sys" data-nav="sys"><i></i><span><b>Sysadmin</b><small>Linux servers, services and disks</small></span></a>
+          <a href="#network" data-track="net" data-nav="net"><i></i><span><b>Network</b><small>Routing, DNS, VLANs and firewalls</small></span></a>
+          <a href="#security" data-track="sec" data-nav="sec"><i></i><span><b>Security</b><small>Attacks, logs and incident response</small></span></a>
+          <a href="#linux" data-track="lnx" data-nav="lnx"><i></i><span><b>Learn Linux</b><small>36 lessons from your first command</small></span></a>
+        </div></div>
+      <div class="tg" data-group="cr"><button type="button" class="tg-btn" id="tgb-cr" aria-expanded="false" aria-controls="tg-cr"><span class="tg-dots" aria-hidden="true"><i style="--c:var(--gfx)"></i><i style="--c:var(--pho)"></i></span><span>Creative</span><svg class="tg-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="tg-menu" id="tg-cr" hidden><p class="tg-h">Creative<small>Design, Canva and photography in working tools.</small></p>
+          <a href="#design" data-track="gfx" data-nav="gfx"><i></i><span><b>Graphic Design</b><small>Colour, type, layout and print files</small></span></a>
+          <a href="#canva" data-track="gfx" data-nav="cnv"><i></i><span><b>Designing in Canva</b><small>Templates, Brand Kit, resizing and sharing</small></span></a>
+          <a href="#photo" data-track="pho" data-nav="pho"><i></i><span><b>Photography</b><small>Exposure, focus and composition</small></span></a>
+        </div></div>
+      <div class="tg" data-group="bz"><button type="button" class="tg-btn" id="tgb-bz" aria-expanded="false" aria-controls="tg-bz"><span class="tg-dots" aria-hidden="true"><i style="--c:var(--mkt)"></i></span><span>Business</span><svg class="tg-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="tg-menu" id="tg-bz" hidden><p class="tg-h">Business<small>Marketing for a small online shop.</small></p>
+          <a href="#marketing" data-track="mkt" data-nav="mkt"><i></i><span><b>Digital Marketing</b><small>Ads, SEO, email and analytics</small></span></a>
+        </div></div>
     </nav>
     <div class="bar-end">
     <button type="button" class="sync-btn acct-btn" id="acct-btn" hidden aria-haspopup="dialog" aria-label="Sign in or create an account"><span class="av" aria-hidden="true"></span><span class="long">Sign in</span></button>
@@ -1896,13 +1935,16 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
       </section>
 
       <section class="pg-sec" aria-labelledby="tracks-h">
-        <div class="pg-head"><p class="pg-eye">Tracks</p><h2 class="pg-h2" id="tracks-h">Four ways into IT</h2></div>
-        <div class="hb-tracks" id="track-cards"></div>
-        <div id="lx-promo"></div>
-        <div id="ph-promo"></div>
-        <div id="mk-promo"></div>
-        <div id="gd-promo"></div>
-        <div id="cv-promo"></div>
+        <div class="pg-head"><p class="pg-eye">Tracks</p><h2 class="pg-h2" id="tracks-h">Three groups, nine ways in</h2></div>
+        <section class="hb-group" data-track="it" aria-labelledby="hg-it"><div class="hb-gh"><h3 id="hg-it">IT &amp; Linux</h3><p>Fix real incidents on simulated machines, or learn the Linux command line from zero.</p></div>
+          <div class="hb-tracks" id="track-cards"></div>
+          <div id="lx-promo"></div></section>
+        <section class="hb-group" data-track="gfx" aria-labelledby="hg-cr"><div class="hb-gh"><h3 id="hg-cr">Creative</h3><p>Graphic design, Canva and photography, learned in working tools.</p></div>
+          <div id="gd-promo"></div>
+          <div id="cv-promo"></div>
+          <div id="ph-promo"></div></section>
+        <section class="hb-group" data-track="mkt" aria-labelledby="hg-bz"><div class="hb-gh"><h3 id="hg-bz">Business</h3><p>Run the marketing for a small online shop: ads, search, email and analytics.</p></div>
+          <div id="mk-promo"></div></section>
       </section>
 
       <p class="hb-new">New here? <a href="#welcome">See how Ops Lab works →</a></p>

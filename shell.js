@@ -108,10 +108,14 @@ const FOOT_TRACKS = [['it', 'support', 'IT Support'], ['sys', 'sysadmin', 'Sysad
 const footer = () => {
   const done = solved(), per = FOOT_TRACKS.map(([t, slug, name]) => { const all = CASES.filter(c => c.track === t); return { t, slug, name, n: all.filter(c => done.has(c.id)).length, of: all.length }; });
   const lx = OpsLinuxCourse.count(), lxOf = OpsLinuxCourse.LESSONS.length, ph = OpsPhotoCourse.count(), phOf = OpsPhotoCourse.LESSONS.length, mk = OpsMarketingCourse.count(), mkOf = OpsMarketingCourse.LESSONS.length, gd = OpsDesignCourse.count(), gdOf = OpsDesignCourse.LESSONS.length, cv = OpsCanvaCourse.count(), cvOf = OpsCanvaCourse.LESSONS.length;
-  $('#foot-tracks').innerHTML = per.map(p => `<li><a href="#${p.slug}" data-track="${p.t}"><i class="dot" aria-hidden="true"></i><span class="t">${p.name}</span><span class="n">${p.n}/${p.of}</span></a></li>`).join('') + `<li><a href="#linux" data-track="lnx"><i class="dot" aria-hidden="true"></i><span class="t">Learn Linux</span><span class="n">${lx}/${lxOf}</span></a></li><li><a href="#photo" data-track="pho"><i class="dot" aria-hidden="true"></i><span class="t">Learn Photography</span><span class="n">${ph}/${phOf}</span></a></li><li><a href="#marketing" data-track="mkt"><i class="dot" aria-hidden="true"></i><span class="t">Learn Digital Marketing</span><span class="n">${mk}/${mkOf}</span></a></li><li><a href="#design" data-track="gfx"><i class="dot" aria-hidden="true"></i><span class="t">Learn Graphic Design</span><span class="n">${gd}/${gdOf}</span></a></li><li><a href="#canva" data-track="gfx"><i class="dot" aria-hidden="true"></i><span class="t">Designing in Canva</span><span class="n">${cv}/${cvOf}</span></a></li>`;
+  // Footer lists and progress bars follow the same three groups as the top bar.
+  const GROUPS = [['IT & Linux', [...per.map(p => [`#${p.slug}`, p.t, p.name, p.name.replace(' Support', ''), p.n, p.of]), ['#linux', 'lnx', 'Learn Linux', 'Linux', lx, lxOf]]],
+    ['Creative', [['#design', 'gfx', 'Learn Graphic Design', 'Design', gd, gdOf], ['#canva', 'gfx', 'Designing in Canva', 'Canva', cv, cvOf], ['#photo', 'pho', 'Learn Photography', 'Photo', ph, phOf]]],
+    ['Business', [['#marketing', 'mkt', 'Learn Digital Marketing', 'Marketing', mk, mkOf]]]];
+  $('#foot-tracks').innerHTML = GROUPS.map(([g, items]) => `<li class="ft-g"><span>${esc(g)}</span><ul>${items.map(([href, t, name, , n, of]) => `<li><a href="${href}" data-track="${t}"><i class="dot" aria-hidden="true"></i><span class="t">${name}</span><span class="n">${n}/${of}</span></a></li>`).join('')}</ul></li>`).join('');
   const open = OpsCases.unlockedLevels();
   $('#foot-progress').innerHTML = `<p class="big">${done.size}<small>of ${CASES.length} cases solved</small></p><p class="lv">Level ${open} of ${LEVELS.length} · ${esc(LEVELS[open - 1].name)}</p><p class="lv"><span class="stars">★</span> ${OpsScores.totalStars()} of ${CASES.length * 3} stars · ${OpsAch.get().size} of ${window.OpsAchievements?.list.length || 18} achievements</p>
-    <div class="foot-bars">${per.map(p => `<div data-track="${p.t}"><span>${p.name.replace(' Support', '')}</span><span class="track"><i style="width:${p.of ? p.n / p.of * 100 : 0}%"></i></span><b>${p.n}/${p.of}</b></div>`).join('')}<div data-track="lnx"><span>Linux</span><span class="track"><i style="width:${lx / lxOf * 100}%"></i></span><b>${lx}/${lxOf}</b></div><div data-track="pho"><span>Photo</span><span class="track"><i style="width:${ph / phOf * 100}%"></i></span><b>${ph}/${phOf}</b></div><div data-track="mkt"><span>Marketing</span><span class="track"><i style="width:${mk / mkOf * 100}%"></i></span><b>${mk}/${mkOf}</b></div><div data-track="gfx"><span>Design</span><span class="track"><i style="width:${gd / gdOf * 100}%"></i></span><b>${gd}/${gdOf}</b></div><div data-track="gfx"><span>Canva</span><span class="track"><i style="width:${cv / cvOf * 100}%"></i></span><b>${cv}/${cvOf}</b></div></div>`;
+    <div class="foot-bars">${GROUPS.map(([g, items]) => `<p class="fb-g">${esc(g)}</p>${items.map(([, t, , short, n, of]) => `<div data-track="${t}"><span>${short}</span><span class="track"><i style="width:${of ? n / of * 100 : 0}%"></i></span><b>${n}/${of}</b></div>`).join('')}`).join('')}</div>`;
 };
 $('#foot-sync')?.addEventListener('click', () => $('#sync-btn')?.click());
 $('#to-top')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -216,7 +220,10 @@ function route() {
   }
   $$('.view').forEach(v => { v.hidden = v.id !== 'v-' + view; });
   if (t) document.body.dataset.track = t; else document.body.removeAttribute('data-track');
-  $$('[data-nav]').forEach(a => { if (a.dataset.nav === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  // The Canva course shares the design track's colour but has its own entry in the Creative menu.
+  const navId = view === 'canva' ? 'cnv' : t;
+  $$('[data-nav]').forEach(a => { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $$('.tabs-top .tg').forEach(g => g.classList.toggle('on', !!g.querySelector('[aria-current="page"]')));
   // On narrow screens the tab row scrolls sideways: keep the current tab in view.
   { const cur = $('.tabs-top [aria-current="page"]'), nav = $('.tabs-top'); if (cur && nav.scrollWidth > nav.clientWidth) { const a = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); if (a.right > b.right) nav.scrollLeft += a.right - b.right + 8; else if (a.left < b.left) nav.scrollLeft -= b.left - a.left + 8; } }
   const locked = view === 'case' && !OpsCases.isUnlocked(caseId);
@@ -328,7 +335,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidd
 // ── Menu panel (tablets and phones): every section, the profile, and the theme colours ──
 const ICON = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const panel = $('#nav-panel'), mbtn = $('#menu-btn');
-// The tracks and courses are the swipeable tab row on phones, so the menu holds everything else.
+// The tracks and courses are in the grouped menus in the top bar, so this menu holds everything else.
 panel.innerHTML = `<div class="wrap np">
   <div class="np-g"><ul>
     <li><a href="#profile" data-np="profile">${ICON('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.8 4.4-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/>')}Your profile</a></li>
@@ -356,6 +363,27 @@ document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setMenu(false); mbtn.focus(); } });
 window.addEventListener('hashchange', () => setMenu(false));
 matchMedia('(min-width: 901px)').addEventListener?.('change', m => { if (m.matches) setMenu(false); });
+
+// ── Track groups in the top bar: each group button opens a menu of its tracks ──
+const groups = $$('.tabs-top .tg');
+const openGroup = (g, focusFirst) => {
+  groups.forEach(x => { const on = x === g; x.querySelector('.tg-menu').hidden = !on; x.querySelector('.tg-btn').setAttribute('aria-expanded', String(on)); });
+  if (g) { setMenu(false); if (focusFirst) g.querySelector('.tg-menu a')?.focus(); }
+};
+groups.forEach(g => {
+  const btn = g.querySelector('.tg-btn'), menu = g.querySelector('.tg-menu');
+  btn.addEventListener('click', e => { e.stopPropagation(); openGroup(menu.hidden ? g : null); });
+  btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); openGroup(g, true); } });
+  menu.addEventListener('keydown', e => {
+    const links = [...menu.querySelectorAll('a')], i = links.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); links[(i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length]?.focus(); }
+  });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) openGroup(null); });
+});
+document.addEventListener('click', e => { if (!e.target.closest('.tabs-top .tg')) openGroup(null); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const open = groups.find(g => !g.querySelector('.tg-menu').hidden); if (open) { openGroup(null); open.querySelector('.tg-btn').focus(); } });
+window.addEventListener('hashchange', () => openGroup(null));
+mbtn.addEventListener('click', () => openGroup(null));
 
 animateFlap();
 route();
