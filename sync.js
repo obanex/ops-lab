@@ -32,7 +32,7 @@ const cloud = { state: 'none', note: '', ref: null, remote: null, writing: false
 const setCloud = (state, note = '') => { cloud.state = state; cloud.note = note; paintBadge(); if (!$('#sync-dlg').hidden) render(); };
 async function push() {
   if (!cloud.ref || cloud.state === 'readonly') return;
-  const local = OpsProgress.get(), doc = { solved: [...local].sort(), scores: OpsScores.get(), ach: [...OpsAch.get()].sort(), linux: [...OpsLinux.get()].sort(), photo: [...OpsPhoto.get()].sort(), marketing: [...OpsMarketing.get()].sort(), design: [...OpsDesign.get()].sort(), canva: [...OpsCanva.get()].sort(), certs: OpsCerts.get(), profile: OpsProfile.get() };
+  const local = OpsProgress.get(), doc = { solved: [...local].sort(), scores: OpsScores.get(), ach: [...OpsAch.get()].sort(), linux: [...OpsLinux.get()].sort(), photo: [...OpsPhoto.get()].sort(), marketing: [...OpsMarketing.get()].sort(), design: [...OpsDesign.get()].sort(), canva: [...OpsCanva.get()].sort(), entre: [...OpsEntre.get()].sort(), certs: OpsCerts.get(), profile: OpsProfile.get() };
   const sig = JSON.stringify(doc);
   if (cloud.remote === sig) return;
   if (cloud.writing) { cloud.again = true; return; }
@@ -53,13 +53,14 @@ async function startCloud() {
   const slow = setTimeout(() => { if (cloud.state === 'connecting') setCloud('connecting', 'Still reaching your account… progress is safe on this device meanwhile.'); }, 10000);
   cloud.ref.onSnapshot(snap => {
     const d = snap.exists ? snap.data() : {}, ids = Array.isArray(d.solved) ? d.solved : [];
-    cloud.remote = JSON.stringify({ solved: [...ids].sort(), scores: d.scores || {}, ach: Array.isArray(d.ach) ? [...d.ach].sort() : [], linux: Array.isArray(d.linux) ? [...d.linux].sort() : [], photo: Array.isArray(d.photo) ? [...d.photo].sort() : [], marketing: Array.isArray(d.marketing) ? [...d.marketing].sort() : [], design: Array.isArray(d.design) ? [...d.design].sort() : [], canva: Array.isArray(d.canva) ? [...d.canva].sort() : [], certs: d.certs && typeof d.certs === 'object' ? d.certs : {}, profile: d.profile && typeof d.profile === 'object' ? { name: d.profile.name || '', avatar: d.profile.avatar || '', updated: d.profile.updated || '' } : OpsProfile.get() });
+    cloud.remote = JSON.stringify({ solved: [...ids].sort(), scores: d.scores || {}, ach: Array.isArray(d.ach) ? [...d.ach].sort() : [], linux: Array.isArray(d.linux) ? [...d.linux].sort() : [], photo: Array.isArray(d.photo) ? [...d.photo].sort() : [], marketing: Array.isArray(d.marketing) ? [...d.marketing].sort() : [], design: Array.isArray(d.design) ? [...d.design].sort() : [], canva: Array.isArray(d.canva) ? [...d.canva].sort() : [], entre: Array.isArray(d.entre) ? [...d.entre].sort() : [], certs: d.certs && typeof d.certs === 'object' ? d.certs : {}, profile: d.profile && typeof d.profile === 'object' ? { name: d.profile.name || '', avatar: d.profile.avatar || '', updated: d.profile.updated || '' } : OpsProfile.get() });
     if (OpsCerts.merge(d.certs)) window.dispatchEvent(new CustomEvent('ops-certs', { detail: { source: 'cloud' } }));
     if (Array.isArray(d.linux) && OpsLinux.add(...d.linux.filter(x => typeof x === 'string'))) window.dispatchEvent(new CustomEvent('ops-linux', { detail: { source: 'cloud' } }));
     if (Array.isArray(d.photo) && OpsPhoto.add(...d.photo.filter(x => typeof x === 'string'))) window.dispatchEvent(new CustomEvent('ops-photo', { detail: { source: 'cloud' } }));
     if (Array.isArray(d.marketing) && OpsMarketing.add(...d.marketing.filter(x => typeof x === 'string'))) window.dispatchEvent(new CustomEvent('ops-marketing', { detail: { source: 'cloud' } }));
     if (Array.isArray(d.design) && OpsDesign.add(...d.design.filter(x => typeof x === 'string'))) window.dispatchEvent(new CustomEvent('ops-design', { detail: { source: 'cloud' } }));
     if (Array.isArray(d.canva) && OpsCanva.add(...d.canva.filter(x => typeof x === 'string'))) window.dispatchEvent(new CustomEvent('ops-canva', { detail: { source: 'cloud' } }));
+    if (Array.isArray(d.entre) && OpsEntre.add(...d.entre.filter(x => typeof x === 'string'))) window.dispatchEvent(new CustomEvent('ops-entre', { detail: { source: 'cloud' } }));
     OpsProfile.merge(d.profile, 'cloud');
     OpsScores.merge(d.scores, 'cloud');
     if (Array.isArray(d.ach) && OpsAch.add(...d.ach.filter(x => typeof x === 'string'))) window.dispatchEvent(new CustomEvent('ops-ach', { detail: { source: 'cloud' } }));
@@ -78,6 +79,7 @@ window.addEventListener('ops-photo', e => { if (e.detail?.source !== 'cloud') pu
 window.addEventListener('ops-marketing', e => { if (e.detail?.source !== 'cloud') push(); });
 window.addEventListener('ops-design', e => { if (e.detail?.source !== 'cloud') push(); });
 window.addEventListener('ops-canva', e => { if (e.detail?.source !== 'cloud') push(); });
+window.addEventListener('ops-entre', e => { if (e.detail?.source !== 'cloud') push(); });
 window.addEventListener('ops-profile', e => { if (e.detail?.source !== 'cloud') push(); });
 window.addEventListener('ops-certs', e => { if (e.detail?.source !== 'cloud') push(); });
 // The Progress dialog shows the Ops Lab account state, so redraw it when that changes.
@@ -138,7 +140,7 @@ dlg.addEventListener('click', e => {
   if (a === 'skip-in') { incoming = null; render(); }
   if (a === 'reset') { confirmReset = true; render(); }
   if (a === 'reset-no') { confirmReset = false; render(); }
-  if (a === 'reset-yes') { confirmReset = false; OpsProgress.clear(); if (cloud.ref && cloud.state === 'on') { cloud.remote = null; cloud.ref.set({ solved: [], scores: {}, ach: [], linux: [], photo: [], marketing: [], design: [], canva: [], certs: {}, profile: OpsProfile.get(), updated: new Date().toISOString(), v: 2 }).catch(() => {}); } msg = ['ok', 'Progress cleared.']; render(); }
+  if (a === 'reset-yes') { confirmReset = false; OpsProgress.clear(); if (cloud.ref && cloud.state === 'on') { cloud.remote = null; cloud.ref.set({ solved: [], scores: {}, ach: [], linux: [], photo: [], marketing: [], design: [], canva: [], entre: [], certs: {}, profile: OpsProfile.get(), updated: new Date().toISOString(), v: 2 }).catch(() => {}); } msg = ['ok', 'Progress cleared.']; render(); }
 });
 let lastFocus = null;
 function open() { lastFocus = document.activeElement; msg = null; confirmReset = false; render(); dlg.hidden = false; $('.sync-x', dlg).focus(); }

@@ -19,7 +19,7 @@ window.OpsProgress = (() => {
     merge(ids, source = 'sync') { const s = new Set(this.get()); const before = s.size; for (const id of ids || []) if (typeof id === 'string') s.add(id); if (s.size === before) return 0; write([...s]); emit('ops-progress', source); return s.size - before; },
     // Starting over clears scores, achievements and saved cases too.
     clear() {
-      write([]); OpsScores.clear(); OpsAch.clear(); OpsLinux.clear(); OpsPhoto.clear(); OpsMarketing.clear(); OpsDesign.clear(); OpsCanva.clear(); OpsCerts.clear();
+      write([]); OpsScores.clear(); OpsAch.clear(); OpsLinux.clear(); OpsPhoto.clear(); OpsMarketing.clear(); OpsDesign.clear(); OpsCanva.clear(); OpsEntre.clear(); OpsCerts.clear();
       try { Object.keys(localStorage).filter(k => k.startsWith('ops-run:')).forEach(drop); } catch (e) { /* ignore */ }
       emit('ops-progress', 'reset');
     },
@@ -79,6 +79,8 @@ window.OpsMarketing = idSet('ops-marketing');
 window.OpsDesign = idSet('ops-design');
 // Canva lessons finished (part of the graphic design track).
 window.OpsCanva = idSet('ops-canva');
+// Entrepreneurship lessons finished.
+window.OpsEntre = idSet('ops-entre');
 // Certificates earned: { id: 'YYYY-MM-DD' }. Merging keeps the earliest date.
 window.OpsCerts = (() => {
   const KEY = 'ops-certs'; let mem = {};

@@ -2,7 +2,7 @@
 
 *A [Franex Solutions](https://franexsolutions.com) project.*
 
-Learn IT support, Linux administration, networking, security, graphic design, digital marketing and photography by doing the real thing in simulations.
+Learn IT support, Linux administration, networking, security, graphic design, photography, digital marketing and entrepreneurship by doing the real thing in simulations.
 Everything runs in the browser: no backend, no build step, no dependencies.
 
 **Live:** <https://opslab.franexsolutions.com/>
@@ -90,6 +90,12 @@ Templates, Elements and layers, text Effects, Position (align, Tidy up, group), 
 resize, Download (PNG with transparency, PDF Print with crop marks and bleed, MP4) and Share permissions. The
 course page says Ops Lab is independent and not affiliated with Canva.
 
+**Learn Entrepreneurship.** A 10-lesson course (`#entrepreneur`) in the Business group, planning Bloom Bowls, a
+made-up smoothie-bowl stall: a lean canvas, customer interviews that avoid leading questions, TAM/SAM/SOM, a
+pricing model with a demand curve, break-even, a six-month cash-flow plan, an experiment board with a pass mark set
+in advance, a 30-second pitch builder, reading a P&L, and a funding calculator for equity and dilution. The course
+page notes it is not financial, legal or tax advice.
+
 **Welcome page.** First-time visitors land on a welcome page that explains what Ops Lab is, shows what a
 case looks like and lets them pick where to start (the Linux course or any of the four tracks). On the website,
 picking a start offers a free account first, with a link to skip it; after signing up they go straight to the case
@@ -152,6 +158,8 @@ Then open <http://localhost:8000>.
 | `design.js` | The design tools, the course page and lesson screen |
 | `canva-lessons.js` | The Canva course: the practice editor's operations, templates and the 10 lessons |
 | `canva.js` | The practice editor, the Canva course page and lesson screen |
+| `entre-lessons.js` | The entrepreneurship course: Bloom Bowls' numbers, the business models and the 10 lessons |
+| `entre.js` | The business tools, the course page and lesson screen |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
 | `progress.js`, `sync.js` | Solved cases, best scores, achievements and finished lessons; progress codes, sync links and Claude account sync |
 | `achieve.js` | Achievement rules, unlock toasts and the achievements grid |

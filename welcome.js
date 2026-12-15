@@ -19,7 +19,7 @@ const PICK = {
 function started() {
   if (store.get('ops-welcomed')) return true;
   if (window.OpsAccount?.user) return true;
-  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || OpsCanva.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
+  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || OpsCanva.get().size > 0 || OpsEntre.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
 }
 // Accounts exist on the public site only (inside Claude, the Claude account keeps progress). accounts.js loads after
 // this page first renders, so decide from where we are rather than whether OpsAccount is there yet.
@@ -45,6 +45,11 @@ function firstPhoto() {
   const done = OpsPhoto.get(), L = OpsPhotoCourse.LESSONS;
   const l = L.find(x => !done.has(x.id)) || L[0];
   return { dest: '#photo-' + l.id, title: l.title, next: done.size > 0 };
+}
+function firstEntre() {
+  const done = OpsEntre.get(), L = OpsEntreCourse.LESSONS;
+  const l = L.find(x => !done.has(x.id)) || L[0];
+  return { dest: '#entrepreneur-' + l.id, title: l.title, next: done.size > 0 };
 }
 function firstCanva() {
   const done = OpsCanva.get(), L = OpsCanvaCourse.LESSONS;
@@ -92,6 +97,7 @@ const ICON = {
   pho: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   gfx: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-.8.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   cnv: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16l2.5-6 2 4 1.5-2.5L16 16z"/><circle cx="9" cy="8" r="1.2"/>',
+  ent: '<path d="M5 19l3-1 8-8a7 7 0 0 0 3-7 7 7 0 0 0-7 3l-8 8-1 3z"/><path d="M14 6l4 4M8 12l-3 1-2-2 4-3M12 16l-1 3 2 2 3-4"/>',
   mkt: '<path d="M3 11v2a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/>',
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -99,7 +105,7 @@ const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function render(root) {
   const a = offersAccounts(), user = window.OpsAccount?.user || null;
   const nCert = OpsCertsUI.CERTS.length, nLessons = OpsLinuxCourse.LESSONS.length, nMods = OpsLinuxCourse.MODULES.length;
-  const nPh = OpsPhotoCourse.LESSONS.length, nMk = OpsMarketingCourse.LESSONS.length, nGd = OpsDesignCourse.LESSONS.length, nCv = OpsCanvaCourse.LESSONS.length;
+  const nPh = OpsPhotoCourse.LESSONS.length, nMk = OpsMarketingCourse.LESSONS.length, nGd = OpsDesignCourse.LESSONS.length, nCv = OpsCanvaCourse.LESSONS.length, nEn = OpsEntreCourse.LESSONS.length;
   const demo = CASES.find(c => c.id === 'disk-full') || CASES[0];
   const first = firstFor(demo.track);
   const lx = firstLesson();
@@ -138,7 +144,7 @@ function render(root) {
       <div class="wl-intro">
         <p class="wl-pill"><i aria-hidden="true"></i>Free · runs in your browser · nothing to install</p>
         <h1 class="pg-h1">Learn real skills by <em>doing the job.</em></h1>
-        <p class="pg-lede">Free, hands-on courses that run in your browser. Fix broken servers in IT support, Linux, networking and security, design for a small bakery, run the marketing for an online shop, or learn to use a camera properly. Every lesson is a working simulation, so you practise instead of just watching.</p>
+        <p class="pg-lede">Free, hands-on courses that run in your browser. Fix broken servers in IT support, Linux, networking and security, design for a small bakery, run the marketing for an online shop, plan a business of your own, or learn to use a camera properly. Every lesson is a working simulation, so you practise instead of just watching.</p>
         <div class="pg-cta">${cta}</div>
         <p class="wl-note">${note}</p>
       </div>
@@ -160,7 +166,7 @@ function render(root) {
     </header>
 
     <dl class="wl-stats">
-      <div><dt>tracks and courses</dt><dd>9</dd></div><div><dt>IT cases</dt><dd>${CASES.length}</dd></div><div><dt>lessons</dt><dd>${nLessons + nPh + nMk + nGd + nCv}</dd></div><div><dt>certificates</dt><dd>${nCert}</dd></div>
+      <div><dt>tracks and courses</dt><dd>10</dd></div><div><dt>IT cases</dt><dd>${CASES.length}</dd></div><div><dt>lessons</dt><dd>${nLessons + nPh + nMk + nGd + nCv + nEn}</dd></div><div><dt>certificates</dt><dd>${nCert}</dd></div>
     </dl>
 
     <section class="pg-sec" aria-labelledby="wl-what-h">
@@ -184,8 +190,9 @@ function render(root) {
               ${card('gfx', 'Designing in Canva', 'Templates, layers, BG Remover, Brand Kit and resizing, in a practice editor.', firstCanva(), 'First lesson', '', 'cnv')}
               ${card('pho', 'Photography', 'Learn exposure, focus and composition on a simulated camera.', firstPhoto(), 'First lesson')}
             </div></section>
-          <section class="wl-group" data-track="mkt" aria-labelledby="wg-bz"><div class="wl-gh"><h3 id="wg-bz">Business</h3><p>Marketing for a small online shop.</p></div>
+          <section class="wl-group" data-track="mkt" aria-labelledby="wg-bz"><div class="wl-gh"><h3 id="wg-bz">Business</h3><p>Start a business and market it.</p></div>
             <div class="wl-pick g-bz">
+              ${card('ent', 'Entrepreneurship', 'Take a small business idea from a one-page sketch to pricing, cash flow, a pitch and funding.', firstEntre(), 'First lesson')}
               ${card('mkt', 'Digital Marketing', 'Run the ads, SEO, email and analytics for a small online shop, in working tools.', firstMarketing(), 'First lesson')}
             </div></section>
         </div>
@@ -197,7 +204,7 @@ function render(root) {
       <div class="pg-head"><p class="pg-eye">How it works</p><h2 class="pg-h2" id="wl-how-h">Four steps to get going</h2></div>
       <ol class="wl-steps">
         <li>${a ? '<b>Create a free account</b><span>An email and a password. Your progress follows you to any device.</span>' : '<b>Open a lesson</b><span>No sign-up and nothing to install. Progress saves as you go.</span>'}</li>
-        <li><b>Pick a track</b><span>IT, Linux, design, marketing or photography. Switch whenever you like.</span></li>
+        <li><b>Pick a track</b><span>IT, Linux, design, photography, marketing or starting a business. Switch whenever you like.</span></li>
         <li><b>Do the real thing</b><span>Fix the server, design the flyer, run the campaign, take the shot. Only a result that works counts.</span></li>
         <li><b>Level up</b><span>Earn stars and badges, open new levels and collect certificates.</span></li>
       </ol>
