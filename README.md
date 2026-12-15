@@ -2,7 +2,7 @@
 
 *A [Franex Solutions](https://franexsolutions.com) project.*
 
-Learn IT support, Linux administration, networking and security by fixing real incidents on simulated machines.
+Learn IT support, Linux administration, networking, security, digital marketing and photography by doing the real thing in simulations.
 Everything runs in the browser: no backend, no build step, no dependencies.
 
 **Live:** <https://opslab.franexsolutions.com/>

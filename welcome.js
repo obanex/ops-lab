@@ -86,8 +86,8 @@ const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 
 function render(root) {
   const a = offersAccounts(), user = window.OpsAccount?.user || null;
-  const guides = Object.values(OpsGuides).reduce((n, g) => n + g.length, 0);
   const nCert = OpsCertsUI.CERTS.length, nLessons = OpsLinuxCourse.LESSONS.length, nMods = OpsLinuxCourse.MODULES.length;
+  const nPh = OpsPhotoCourse.LESSONS.length, nMk = OpsMarketingCourse.LESSONS.length;
   const demo = CASES.find(c => c.id === 'disk-full') || CASES[0];
   const first = firstFor(demo.track);
   const lx = firstLesson();
@@ -95,23 +95,23 @@ function render(root) {
 
   let cta, note;
   if (user) {
-    cta = `<a class="btn" href="#board">Go to the incident board ${arrow}</a><button type="button" class="btn ghost" data-w="pick">Pick where to start</button>`;
+    cta = `<a class="btn" href="#board">Go to your board ${arrow}</a><button type="button" class="btn ghost" data-w="pick">Pick where to start</button>`;
     note = `Signed in as <b>${esc(user.email || 'your account')}</b>. Your progress is saved to your account.`;
   } else if (a) {
-    cta = `<button type="button" class="btn" data-w="signup">Create a free account</button><button type="button" class="btn ghost" data-start="${first.dest}" data-direct>Try a case first</button>`;
+    cta = `<button type="button" class="btn" data-w="signup">Create a free account</button><button type="button" class="btn ghost" data-w="pick">See the tracks</button>`;
     note = `Already have an account? <button type="button" class="acct-link" data-w="signin">Sign in</button>`;
   } else {
-    cta = `<button type="button" class="btn" data-start="${first.dest}">Take the first ticket ${arrow}</button><button type="button" class="btn ghost" data-start="${lx.dest}">Learn Linux from zero</button>`;
+    cta = `<button type="button" class="btn" data-w="pick">Pick where to start ${arrow}</button><button type="button" class="btn ghost" data-start="${first.dest}">Try a case first</button>`;
     note = 'No sign-up needed: your progress saves as you go.';
   }
 
   const feats = [
-    ['term', 'sys', 'Real incidents, simulated machines', `${CASES.length} cases, each a pretend server with a working terminal. Nothing to install, nothing you can break.`],
+    ['term', 'sys', 'Real incidents, simulated machines', `${CASES.length} IT cases, each a pretend server with a working terminal and a step-by-step walkthrough if you get stuck.`],
     ['book', 'lnx', 'Learn Linux from zero', `${nLessons} short lessons in ${nMods} modules, from your first <code>ls</code> to scripts that automate the boring parts.`],
-    ['guide', 'it', 'A guide when you’re stuck', 'Every case has a step-by-step walkthrough. Follow it, or switch it off and solve it yourself.'],
-    ['hw', 'net', 'Hardware you can take apart', `Devices drawn panel by panel, ${guides} field guides, and workbenches where you wire up a network.`],
-    ['star', 'sec', 'Stars, levels and badges', `Solve without hints for three stars. Every five cases open a new level, ${LEVELS.length} in all.`],
-    ['cert', 'brand', 'Certificates with your name', `Finish a track or the Linux course and download one of ${nCert} certificates as a PDF.`],
+    ['mkt', 'mkt', 'Marketing tools that do the maths', `Run the ads, search, email and A/B tests for a small online shop. ${nMk} lessons where every number is worked out as you go.`],
+    ['pho', 'pho', 'A camera you can’t break', `${nPh} lessons on a simulated camera: change the settings, take the shot and see exactly what each one did.`],
+    ['star', 'sec', 'Stars, levels and badges', `Earn stars for solving without hints, open new levels and collect badges in every track.`],
+    ['cert', 'brand', 'Certificates with your name', `Finish a track or a course and download one of ${nCert} certificates as a PDF.`],
   ];
   const card = (t, name, text, f, label, extra = '') => `<article class="wl-card${extra}" data-track="${t}">
       <div class="wl-card-top"><span class="wl-ico">${svg(t)}</span>${extra ? '<span class="wl-badge">New? Start here</span>' : ''}</div>
@@ -125,11 +125,12 @@ function render(root) {
     <header class="wl-hero">
       <div class="wl-intro">
         <p class="wl-pill"><i aria-hidden="true"></i>Free · runs in your browser · nothing to install</p>
-        <h1 class="pg-h1">Learn IT by fixing <em>real incidents.</em></h1>
-        <p class="pg-lede">Ops Lab teaches IT support, Linux, networking and security the way the job actually works: a ticket comes in, you open a terminal on the broken machine, find the cause and fix it.</p>
+        <h1 class="pg-h1">Learn real skills by <em>doing the job.</em></h1>
+        <p class="pg-lede">Free, hands-on courses that run in your browser. Fix broken servers in IT support, Linux, networking and security, run the marketing for a small online shop, or learn to use a camera properly. Every lesson is a working simulation, so you practise instead of just watching.</p>
         <div class="pg-cta">${cta}</div>
         <p class="wl-note">${note}</p>
       </div>
+      <div class="wl-show">
       <figure class="wl-console" aria-label="What a case looks like">
         <div class="wl-win"><span class="wl-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(demo.host)} · ${esc(demo.no)}</span></div>
         <div class="wl-ticket"><span class="wl-ticket-k"><span class="sev sev-${esc(demo.sev)}">${esc(demo.sev)}</span>${esc(NAME[demo.track])} · Level 1</span><b>${esc(demo.title)}</b><span>${esc(demo.summary)}</span></div>
@@ -141,10 +142,13 @@ function render(root) {
 <span class="p">admin@${esc(demo.host)}:~$</span> <span class="c">▍</span></pre>
         <ul class="wl-check" aria-label="Checklist">${demo.objectives.map(o => `<li>${esc(String(o.text).replace(/<[^>]+>/g, ''))}</li>`).join('')}</ul>
       </figure>
+        <div class="wl-mini wl-mini-mk" data-track="mkt" aria-label="Digital marketing lesson preview"><span class="wl-mini-k"><span class="wl-ico">${svg('mkt')}</span>Social ads · Fernhill Coffee</span><b>Cost per order <s>$114</s> $18</b><span class="wl-mini-s">after targeting specialty coffee fans</span></div>
+        <div class="wl-mini wl-mini-ph" data-track="pho" aria-label="Photography lesson preview"><span class="wl-mini-k"><span class="wl-ico">${svg('pho')}</span>Camera</span><b>f/2.8 · 1/500 · ISO 400</b><span class="wl-mini-s ok">Exposure correct</span></div>
+      </div>
     </header>
 
     <dl class="wl-stats">
-      <div><dt>cases</dt><dd>${CASES.length}</dd></div><div><dt>Linux lessons</dt><dd>${nLessons}</dd></div><div><dt>field guides</dt><dd>${guides}</dd></div><div><dt>certificates</dt><dd>${nCert}</dd></div>
+      <div><dt>tracks and courses</dt><dd>7</dd></div><div><dt>IT cases</dt><dd>${CASES.length}</dd></div><div><dt>lessons</dt><dd>${nLessons + nPh + nMk}</dd></div><div><dt>certificates</dt><dd>${nCert}</dd></div>
     </dl>
 
     <section class="pg-sec" aria-labelledby="wl-what-h">
@@ -154,7 +158,7 @@ function render(root) {
 
     <section class="pg-sec" id="wl-pick" aria-labelledby="wl-pick-h">
       <div class="pg-head"><p class="pg-eye">${user ? 'You’re signed in' : 'Choose a track'}</p><h2 class="pg-h2" id="wl-pick-h">Pick where to start</h2>
-        <p class="pg-sub">Every track starts at Level 1 and gets harder as you go. Switch any time, or try something different: photography or digital marketing.</p></div>
+        <p class="pg-sub">Every track starts with the basics and builds up from there. Switch any time: progress in each one is kept.</p></div>
       <div class="wl-pick">
         ${card('lnx', 'Linux', 'Never used a terminal? Start from zero. Most lessons take under five minutes.', lx, 'First lesson', ' wl-lx')}
         ${tracks}
@@ -165,19 +169,19 @@ function render(root) {
     </section>
 
     <section class="pg-sec" aria-labelledby="wl-how-h">
-      <div class="pg-head"><p class="pg-eye">How it works</p><h2 class="pg-h2" id="wl-how-h">Four steps to your first fix</h2></div>
+      <div class="pg-head"><p class="pg-eye">How it works</p><h2 class="pg-h2" id="wl-how-h">Four steps to get going</h2></div>
       <ol class="wl-steps">
-        <li>${a ? '<b>Create a free account</b><span>An email and a password. Your progress follows you to any device.</span>' : '<b>Open a case</b><span>No sign-up and nothing to install. Progress saves as you go.</span>'}</li>
-        <li><b>Pick a track</b><span>Start with Linux if the terminal is new, or jump straight into a case.</span></li>
-        <li><b>Work the ticket</b><span>Investigate in the terminal and fix the real cause. Only a working fix counts.</span></li>
-        <li><b>Level up</b><span>Read the debrief, earn stars, open new levels and collect certificates.</span></li>
+        <li>${a ? '<b>Create a free account</b><span>An email and a password. Your progress follows you to any device.</span>' : '<b>Open a lesson</b><span>No sign-up and nothing to install. Progress saves as you go.</span>'}</li>
+        <li><b>Pick a track</b><span>IT, Linux, digital marketing or photography. Switch whenever you like.</span></li>
+        <li><b>Do the real thing</b><span>Fix the server, run the campaign, take the shot. Only a result that works counts.</span></li>
+        <li><b>Level up</b><span>Earn stars and badges, open new levels and collect certificates.</span></li>
       </ol>
     </section>
 
     <section class="wl-final" aria-labelledby="wl-final-h">
-      <h2 class="pg-h2" id="wl-final-h">Your first ticket is waiting.</h2>
-      <p>${esc(demo.title)} · ${esc(NAME[demo.track])} · Level 1</p>
-      <div class="pg-cta">${user ? `<button type="button" class="btn" data-start="${first.dest}">Open the ticket ${arrow}</button>` : a ? `<button type="button" class="btn" data-w="signup">Create a free account</button><button type="button" class="btn ghost" data-start="${first.dest}" data-direct>Just open the ticket</button>` : `<button type="button" class="btn" data-start="${first.dest}">Open the ticket ${arrow}</button>`}</div>
+      <h2 class="pg-h2" id="wl-final-h">Start in under a minute.</h2>
+      <p>No downloads and no setup: every track runs right here in your browser.</p>
+      <div class="pg-cta">${user ? `<button type="button" class="btn" data-w="pick">Pick where to start ${arrow}</button>` : a ? `<button type="button" class="btn" data-w="signup">Create a free account</button><button type="button" class="btn ghost" data-w="pick">Pick where to start</button>` : `<button type="button" class="btn" data-w="pick">Pick where to start ${arrow}</button>`}</div>
     </section>
   </div>`;
 }

@@ -144,7 +144,7 @@ function draw(canvas, c, name, date) {
   // Footer: ID and issuer
   ctx.textAlign = 'left'; ctx.fillStyle = ink3; setFont(ctx, 500, 20, F.mono); spaced(ctx, 'CERTIFICATE ID', 190, H - 250, 4, 'left');
   ctx.fillStyle = ink; setFont(ctx, 600, 30, F.mono); ctx.fillText(certId(c, name, date), 190, H - 208);
-  ctx.fillStyle = ink3; setFont(ctx, 400, 24, F.body); ctx.fillText(`Issued ${longDate(date)} by Franex Solutions · Ops Lab, hands-on IT operations training`, 190, H - 166);
+  ctx.fillStyle = ink3; setFont(ctx, 400, 24, F.body); ctx.fillText(`Issued ${longDate(date)} by Franex Solutions · Ops Lab, hands-on skills training`, 190, H - 166);
 }
 
 // A one-page A4 landscape PDF around a JPEG of the canvas.

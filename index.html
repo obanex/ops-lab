@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ops Lab: free hands-on IT, Linux and security training</title>
-<meta name="claude:search" content="Ops Lab is a hands-on IT training site: an incident board of 40 simulated server and helpdesk cases solved in a working terminal, a Linux course, a photography course on a simulated camera, badges and downloadable certificates. It looks like a light, card-based learning app with a blue top bar and split-flap lettering. Also known as an IT lab, sysadmin simulator or cybersecurity practice range.">
+<title>Ops Lab: learn IT, marketing and photography by doing</title>
+<meta name="claude:search" content="Ops Lab is a free hands-on learning site: an incident board of 40 simulated server and helpdesk cases solved in a working terminal, a Linux course, a digital marketing course in working ad, SEO, email and analytics tools, a photography course on a simulated camera, badges and downloadable certificates. It looks like a light, card-based learning app with a blue top bar and split-flap lettering. Also known as an IT lab, sysadmin simulator or cybersecurity practice range.">
 <meta name="author" content="Franex Solutions">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -14,7 +14,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ops Lab">
-<meta property="og:title" content="Ops Lab: free hands-on IT, Linux and security training">
+<meta property="og:title" content="Ops Lab: learn IT, marketing and photography by doing">
 <meta property="og:description" content="Free hands-on training in your browser: fix real IT incidents on simulated servers, learn Linux, networking and security, plus photography and digital marketing. Earn certificates.">
 <meta property="og:url" content="https://opslab.franexsolutions.com/">
 <meta property="og:image" content="https://opslab.franexsolutions.com/og-image.png">
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ops Lab: learn IT by fixing real incidents. IT Support, Sysadmin, Network, Security, Linux and Photography.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ops Lab: free hands-on IT, Linux and security training">
+<meta name="twitter:title" content="Ops Lab: learn IT, marketing and photography by doing">
 <meta name="twitter:description" content="Free hands-on training in your browser: fix real IT incidents on simulated servers, learn Linux, networking and security, plus photography and digital marketing. Earn certificates.">
 <meta name="twitter:image" content="https://opslab.franexsolutions.com/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://opslab.franexsolutions.com/#website","url":"https://opslab.franexsolutions.com/","name":"Ops Lab","description":"Free hands-on training in your browser: fix real IT incidents on simulated servers, learn Linux, networking and security, plus photography and digital marketing. Earn certificates.","inLanguage":"en","publisher":{"@id":"https://franexsolutions.com/#organization"}},{"@type":"Organization","@id":"https://franexsolutions.com/#organization","name":"Franex Solutions","url":"https://franexsolutions.com/","logo":"https://opslab.franexsolutions.com/apple-touch-icon.png"},{"@type":"Course","name":"Learn Linux","description":"36 short, hands-on lessons in a real terminal, from your first command to services, logs, cron and shell scripting.","url":"https://opslab.franexsolutions.com/#linux","provider":{"@id":"https://franexsolutions.com/#organization"},"inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT3H"}},{"@type":"Course","name":"Learn Photography","description":"12 lessons on a simulated camera: exposure, aperture, shutter speed, ISO, focus, white balance and composition.","url":"https://opslab.franexsolutions.com/#photo","provider":{"@id":"https://franexsolutions.com/#organization"},"inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT1H"}},{"@type":"Course","name":"IT operations incident cases","description":"40 realistic incidents across IT support, Linux system administration, networking and security, each on a simulated machine with a working terminal.","url":"https://opslab.franexsolutions.com/#board","provider":{"@id":"https://franexsolutions.com/#organization"},"inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT10H"}},{"@type":"Course","name":"Learn Digital Marketing","description":"12 hands-on lessons in working marketing tools: campaign metrics, customer lifetime value, funnels, SEO, keyword research, search and social ads, email, UTM tracking, A/B testing and budget planning.","url":"https://opslab.franexsolutions.com/#marketing","provider":{"@id":"https://franexsolutions.com/#organization"},"inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT1H"}}]}</script>
@@ -1059,6 +1059,24 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
 .wl-term .p { color: var(--term-ps); } .wl-term .d { color: var(--term-dim); } .wl-term .r { color: var(--term-bad); }
 .wl-term .c { color: var(--term-ok); animation: wl-blink 1.1s steps(1) infinite; }
 @keyframes wl-blink { 50% { opacity: 0; } }
+.wl-show { position: relative; min-width: 0; }
+.wl-mini { position: absolute; display: grid; gap: 3px; padding: 14px 16px; border-radius: 16px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--acc) 25%, var(--soft)); box-shadow: 0 2px 4px color-mix(in srgb, var(--ink) 5%, transparent), 0 22px 44px -22px color-mix(in srgb, var(--ink) 40%, transparent); min-width: 0; }
+.wl-mini-mk { left: -44px; bottom: -78px; }
+.wl-hero { padding-bottom: 40px; }
+.wl-mini-ph { right: -22px; top: -34px; }
+.wl-mini-k { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--acc); }
+.wl-mini-k .wl-ico { width: 26px; height: 26px; border-radius: 8px; }
+.wl-mini-k .wl-ico svg { width: 15px; height: 15px; }
+.wl-mini b { font: 700 17px/1.3 var(--f-body); letter-spacing: -.015em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wl-mini s { color: var(--ink-3); font-weight: 500; margin-right: 2px; }
+.wl-mini-s { font-size: 13px; color: var(--ink-3); } .wl-mini-s.ok { color: var(--ok); font-weight: 600; }
+@media (max-width: 1240px) { .wl-mini-ph { right: 12px; } }
+@media (max-width: 960px) {
+  .wl-show { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .wl-show .wl-console { grid-column: 1 / -1; }
+  .wl-mini { position: static; }
+}
+@media (max-width: 480px) { .wl-show { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .wl-term .c { animation: none; } }
 .wl-check { list-style: none; margin: 0; padding: 16px 22px 20px; display: grid; gap: 9px; font-size: 14.5px; color: var(--ink-2); }
 .wl-check li { display: flex; gap: 11px; align-items: baseline; }
@@ -1623,8 +1641,8 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
   </div>
   <nav class="nav-panel" id="nav-panel" aria-label="Menu" hidden></nav>
 </header>
-<noscript><div class="wrap" style="padding:32px 16px"><h1>Ops Lab: learn IT by fixing real incidents</h1>
-<p>Ops Lab is free, hands-on IT training that runs in your browser. Fix 40 realistic incidents on simulated machines across IT support, Linux system administration, networking and security, learn the Linux command line in 36 short lessons, learn photography on a simulated camera, learn digital marketing in working tools, and earn certificates. Ops Lab needs JavaScript turned on.</p>
+<noscript><div class="wrap" style="padding:32px 16px"><h1>Ops Lab: learn real skills by doing the job</h1>
+<p>Ops Lab is free, hands-on training that runs in your browser. Fix 40 realistic incidents on simulated machines across IT support, Linux system administration, networking and security, learn the Linux command line in 36 short lessons, learn photography on a simulated camera, learn digital marketing in working tools, and earn certificates. Ops Lab needs JavaScript turned on.</p>
 <ul><li>IT Support: lockouts, printers, mailboxes, onboarding and BitLocker recovery</li><li>Sysadmin: full disks, failed services, cron, certificates and backups</li><li>Network: routing, DNS, VLANs, duplex and failover</li><li>Security: brute force, phishing, SQL injection, web shells and ransomware</li><li>Learn Linux: 36 lessons from your first command to shell scripts</li><li>Learn Photography: exposure, aperture, shutter speed, ISO, focus and composition</li><li>Learn Digital Marketing: campaign metrics, SEO, keyword research, search and social ads, email, tracking, A/B tests and budgets</li></ul>
 <p>Made by <a href="https://franexsolutions.com">Franex Solutions</a>.</p></div></noscript>
 
@@ -1799,7 +1817,7 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
   <div class="wrap foot-main">
     <div class="foot-brand">
       <a class="logo" href="#home" aria-label="Ops Lab home"><span class="flap" aria-hidden="true"><i>O</i><i>P</i><i>S</i></span><span>Lab</span></a>
-      <p>Learn IT support, Linux, networking and security by fixing realistic incidents on simulated machines. Free, in your browser, nothing to install.</p>
+      <p>Learn IT support, Linux, networking, security, digital marketing and photography by doing the real thing in simulations. Free, in your browser, nothing to install.</p>
       <a class="fx" href="https://franexsolutions.com" target="_blank" rel="noopener" aria-label="Built by Franex Solutions (opens franexsolutions.com in a new tab)"><svg class="fx-sym" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><path d="M10 10 L54 54" stroke="currentColor" stroke-width="10"/><path d="M54 10 L39 25 M25 39 L10 54" stroke="#FF5A1F" stroke-width="10"/></svg><span><small>Built by</small><span class="fx-word"><b>FRANEX</b><i>SOLUTIONS</i></span></span></a>
     </div>
     <nav class="foot-col" aria-label="Tracks"><h2>Tracks</h2><ul id="foot-tracks"></ul></nav>
