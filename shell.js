@@ -1,4 +1,4 @@
-// Ops Lab shell: hash routing between the home board, the four track pages, the case view, the Linux, photography and marketing courses,
+// Ops Lab shell: hash routing between the home board, the four track pages, the case view, the Linux, photography, marketing and design courses,
 // plus the level locks and the theme picker.
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
@@ -93,6 +93,7 @@ function renderHome() {
   OpsLinuxCourse.promo($('#lx-promo'));
   OpsPhotoCourse.promo($('#ph-promo'));
   OpsMarketingCourse.promo($('#mk-promo'));
+  OpsDesignCourse.promo($('#gd-promo'));
   OpsCertsUI.renderHome();
   $('#track-cards').innerHTML = ['it', 'sys', 'net', 'sec'].map(t => {
     const cs = CASES.filter(c => c.track === t), n = cs.filter(c => done.has(c.id)).length;
@@ -105,11 +106,11 @@ $('#ach-more')?.addEventListener('click', e => { const g = $('#ach-grid'), on = 
 const FOOT_TRACKS = [['it', 'support', 'IT Support'], ['sys', 'sysadmin', 'Sysadmin'], ['net', 'network', 'Network'], ['sec', 'security', 'Security']];
 const footer = () => {
   const done = solved(), per = FOOT_TRACKS.map(([t, slug, name]) => { const all = CASES.filter(c => c.track === t); return { t, slug, name, n: all.filter(c => done.has(c.id)).length, of: all.length }; });
-  const lx = OpsLinuxCourse.count(), lxOf = OpsLinuxCourse.LESSONS.length, ph = OpsPhotoCourse.count(), phOf = OpsPhotoCourse.LESSONS.length, mk = OpsMarketingCourse.count(), mkOf = OpsMarketingCourse.LESSONS.length;
-  $('#foot-tracks').innerHTML = per.map(p => `<li><a href="#${p.slug}" data-track="${p.t}"><i class="dot" aria-hidden="true"></i><span class="t">${p.name}</span><span class="n">${p.n}/${p.of}</span></a></li>`).join('') + `<li><a href="#linux" data-track="lnx"><i class="dot" aria-hidden="true"></i><span class="t">Learn Linux</span><span class="n">${lx}/${lxOf}</span></a></li><li><a href="#photo" data-track="pho"><i class="dot" aria-hidden="true"></i><span class="t">Learn Photography</span><span class="n">${ph}/${phOf}</span></a></li><li><a href="#marketing" data-track="mkt"><i class="dot" aria-hidden="true"></i><span class="t">Learn Digital Marketing</span><span class="n">${mk}/${mkOf}</span></a></li>`;
+  const lx = OpsLinuxCourse.count(), lxOf = OpsLinuxCourse.LESSONS.length, ph = OpsPhotoCourse.count(), phOf = OpsPhotoCourse.LESSONS.length, mk = OpsMarketingCourse.count(), mkOf = OpsMarketingCourse.LESSONS.length, gd = OpsDesignCourse.count(), gdOf = OpsDesignCourse.LESSONS.length;
+  $('#foot-tracks').innerHTML = per.map(p => `<li><a href="#${p.slug}" data-track="${p.t}"><i class="dot" aria-hidden="true"></i><span class="t">${p.name}</span><span class="n">${p.n}/${p.of}</span></a></li>`).join('') + `<li><a href="#linux" data-track="lnx"><i class="dot" aria-hidden="true"></i><span class="t">Learn Linux</span><span class="n">${lx}/${lxOf}</span></a></li><li><a href="#photo" data-track="pho"><i class="dot" aria-hidden="true"></i><span class="t">Learn Photography</span><span class="n">${ph}/${phOf}</span></a></li><li><a href="#marketing" data-track="mkt"><i class="dot" aria-hidden="true"></i><span class="t">Learn Digital Marketing</span><span class="n">${mk}/${mkOf}</span></a></li><li><a href="#design" data-track="gfx"><i class="dot" aria-hidden="true"></i><span class="t">Learn Graphic Design</span><span class="n">${gd}/${gdOf}</span></a></li>`;
   const open = OpsCases.unlockedLevels();
   $('#foot-progress').innerHTML = `<p class="big">${done.size}<small>of ${CASES.length} cases solved</small></p><p class="lv">Level ${open} of ${LEVELS.length} · ${esc(LEVELS[open - 1].name)}</p><p class="lv"><span class="stars">★</span> ${OpsScores.totalStars()} of ${CASES.length * 3} stars · ${OpsAch.get().size} of ${window.OpsAchievements?.list.length || 18} achievements</p>
-    <div class="foot-bars">${per.map(p => `<div data-track="${p.t}"><span>${p.name.replace(' Support', '')}</span><span class="track"><i style="width:${p.of ? p.n / p.of * 100 : 0}%"></i></span><b>${p.n}/${p.of}</b></div>`).join('')}<div data-track="lnx"><span>Linux</span><span class="track"><i style="width:${lx / lxOf * 100}%"></i></span><b>${lx}/${lxOf}</b></div><div data-track="pho"><span>Photo</span><span class="track"><i style="width:${ph / phOf * 100}%"></i></span><b>${ph}/${phOf}</b></div><div data-track="mkt"><span>Marketing</span><span class="track"><i style="width:${mk / mkOf * 100}%"></i></span><b>${mk}/${mkOf}</b></div></div>`;
+    <div class="foot-bars">${per.map(p => `<div data-track="${p.t}"><span>${p.name.replace(' Support', '')}</span><span class="track"><i style="width:${p.of ? p.n / p.of * 100 : 0}%"></i></span><b>${p.n}/${p.of}</b></div>`).join('')}<div data-track="lnx"><span>Linux</span><span class="track"><i style="width:${lx / lxOf * 100}%"></i></span><b>${lx}/${lxOf}</b></div><div data-track="pho"><span>Photo</span><span class="track"><i style="width:${ph / phOf * 100}%"></i></span><b>${ph}/${phOf}</b></div><div data-track="mkt"><span>Marketing</span><span class="track"><i style="width:${mk / mkOf * 100}%"></i></span><b>${mk}/${mkOf}</b></div><div data-track="gfx"><span>Design</span><span class="track"><i style="width:${gd / gdOf * 100}%"></i></span><b>${gd}/${gdOf}</b></div></div>`;
 };
 $('#foot-sync')?.addEventListener('click', () => $('#sync-btn')?.click());
 $('#to-top')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -202,6 +203,7 @@ function route() {
   if (h === 'linux' || h.startsWith('linux-')) { view = 'linux'; t = 'lnx'; lesson = h.slice(6) || null; }
   else if (h === 'photo' || h.startsWith('photo-')) { view = 'photo'; t = 'pho'; lesson = h.slice(6) || null; }
   else if (h === 'marketing' || h.startsWith('marketing-')) { view = 'marketing'; t = 'mkt'; lesson = h.slice(10) || null; }
+  else if (h === 'design' || h.startsWith('design-')) { view = 'design'; t = 'gfx'; lesson = h.slice(7) || null; }
   else if (h === 'profile') view = 'profile';
   else if (h === 'certificates' || h.startsWith('cert-')) { view = 'cert'; cert = h === 'certificates' ? null : h.slice(5); }
   else if (h.startsWith('case-')) { caseId = h.slice(5); view = CASES.some(c => c.id === caseId) ? 'case' : 'home'; t = CASES.find(c => c.id === caseId)?.track; }
@@ -216,15 +218,16 @@ function route() {
   // On narrow screens the tab row scrolls sideways: keep the current tab in view.
   { const cur = $('.tabs-top [aria-current="page"]'), nav = $('.tabs-top'); if (cur && nav.scrollWidth > nav.clientWidth) { const a = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); if (a.right > b.right) nav.scrollLeft += a.right - b.right + 8; else if (a.left < b.left) nav.scrollLeft -= b.left - a.left + 8; } }
   const locked = view === 'case' && !OpsCases.isUnlocked(caseId);
-  const key = view + '|' + t + '|' + (view === 'case' ? caseId + locked : view === 'linux' || view === 'photo' || view === 'marketing' ? lesson : view === 'cert' ? cert : '');
-  if (view === 'home') { renderHome(); document.title = 'Ops Lab: learn IT, marketing and photography by doing'; }
-  if (view === 'welcome') { OpsWelcome.render($('#welcome-root')); document.title = 'Ops Lab: learn IT, marketing and photography by doing'; }
-  if (view === 'case' || ((view === 'linux' || view === 'photo' || view === 'marketing') && lesson)) store.set('ops-welcomed', '1');
+  const key = view + '|' + t + '|' + (view === 'case' ? caseId + locked : view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' ? lesson : view === 'cert' ? cert : '');
+  if (view === 'home') { renderHome(); document.title = 'Ops Lab: learn IT, design, marketing and photography'; }
+  if (view === 'welcome') { OpsWelcome.render($('#welcome-root')); document.title = 'Ops Lab: learn IT, design, marketing and photography'; }
+  if (view === 'case' || ((view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design') && lesson)) store.set('ops-welcomed', '1');
   if (view === 'track') { renderTrack(t, tab, topic); document.title = `${INFO[t].name} · Ops Lab`; if (topic && OpsSeen.guides.add(t + ':' + topic)) window.dispatchEvent(new CustomEvent('ops-seen')); }
   if (view === 'cert' && key !== last) document.title = `${OpsCertsUI.render($('#cert-root'), cert)} · Ops Lab`;
   if (view === 'linux' && key !== last) document.title = `${OpsLinuxCourse.render($('#linux-root'), lesson)} · Ops Lab`;
   if (view === 'profile') document.title = `${OpsProfileUI.render()} · Ops Lab`;
   if (view === 'photo' && key !== last) document.title = `${OpsPhotoCourse.render($('#photo-root'), lesson)} · Ops Lab`;
+  if (view === 'design' && key !== last) document.title = `${OpsDesignCourse.render($('#design-root'), lesson)} · Ops Lab`;
   if (view === 'marketing' && key !== last) document.title = `${OpsMarketingCourse.render($('#marketing-root'), lesson)} · Ops Lab`;
   if (view === 'case' && key !== last) {
     const c = CASES.find(x => x.id === caseId);
@@ -254,6 +257,11 @@ window.addEventListener('ops-ach', footer);
 window.addEventListener('ops-profile', () => { if (!$('#v-home').hidden) renderHome(); });
 // A finished lesson (here or synced from another device) updates the footer, the home banner and the course page.
 // A finished photography lesson updates the footer, the home banner and the course page.
+window.addEventListener('ops-design', () => {
+  footer();
+  if (!$('#v-home').hidden) OpsDesignCourse.promo($('#gd-promo'));
+  if (!$('#v-design').hidden && !$('#design-root .gd-lesson')) OpsDesignCourse.render($('#design-root'));
+});
 window.addEventListener('ops-marketing', () => {
   footer();
   if (!$('#v-home').hidden) OpsMarketingCourse.promo($('#mk-promo'));

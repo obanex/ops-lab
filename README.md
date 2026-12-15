@@ -2,7 +2,7 @@
 
 *A [Franex Solutions](https://franexsolutions.com) project.*
 
-Learn IT support, Linux administration, networking, security, digital marketing and photography by doing the real thing in simulations.
+Learn IT support, Linux administration, networking, security, graphic design, digital marketing and photography by doing the real thing in simulations.
 Everything runs in the browser: no backend, no build step, no dependencies.
 
 **Live:** <https://opslab.franexsolutions.com/>
@@ -77,6 +77,13 @@ lifetime-value sheet, a checkout funnel, a search results preview, a keyword pla
 builder, an A/B test with real significance maths, and a budget planner with diminishing returns. Tasks are
 checked each time the tool runs. Finishing it earns the Digital Marketing certificate.
 
+**Learn Graphic Design.** A 12-lesson course (`#design`) in four modules, designing for Juniper Bakery, a made-up
+bakery: colour (WCAG contrast ratios, colour harmony on a wheel, the 60-30-10 rule), typography (a modular type
+scale, line height and line length, font pairing, rendered with real fonts), layout (a real 12-column CSS grid,
+spacing on an 8-point scale, cropping the café photo for 4:5, 9:16 and 16:9) and production (pixels per inch for
+print, bleed, CMYK and PDF/X preflight, and web export formats against a 500 KB budget). Finishing it earns the
+Graphic Design certificate.
+
 **Welcome page.** First-time visitors land on a welcome page that explains what Ops Lab is, shows what a
 case looks like and lets them pick where to start (the Linux course or any of the four tracks). On the website,
 picking a start offers a free account first, with a link to skip it; after signing up they go straight to the case
@@ -135,6 +142,8 @@ Then open <http://localhost:8000>.
 | `photo.js` | The simulated camera, the photography course page and lesson screen |
 | `marketing-lessons.js` | The marketing course: Fernhill Coffee's data, the model behind each tool and the 12 lessons |
 | `marketing.js` | The marketing tools, the course page and lesson screen |
+| `design-lessons.js` | The design course: colour, type, layout, crop, resolution, print and export models and the 12 lessons |
+| `design.js` | The design tools, the course page and lesson screen |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
 | `progress.js`, `sync.js` | Solved cases, best scores, achievements and finished lessons; progress codes, sync links and Claude account sync |
 | `achieve.js` | Achievement rules, unlock toasts and the achievements grid |

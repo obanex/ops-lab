@@ -19,7 +19,7 @@ const PICK = {
 function started() {
   if (store.get('ops-welcomed')) return true;
   if (window.OpsAccount?.user) return true;
-  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
+  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
 }
 // Accounts exist on the public site only (inside Claude, the Claude account keeps progress). accounts.js loads after
 // this page first renders, so decide from where we are rather than whether OpsAccount is there yet.
@@ -45,6 +45,11 @@ function firstPhoto() {
   const done = OpsPhoto.get(), L = OpsPhotoCourse.LESSONS;
   const l = L.find(x => !done.has(x.id)) || L[0];
   return { dest: '#photo-' + l.id, title: l.title, next: done.size > 0 };
+}
+function firstDesign() {
+  const done = OpsDesign.get(), L = OpsDesignCourse.LESSONS;
+  const l = L.find(x => !done.has(x.id)) || L[0];
+  return { dest: '#design-' + l.id, title: l.title, next: done.size > 0 };
 }
 function firstMarketing() {
   const done = OpsMarketing.get(), L = OpsMarketingCourse.LESSONS;
@@ -80,6 +85,7 @@ const ICON = {
   sec: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
   lnx: '<path d="M5 7l4 4-4 4M11 17h8"/>',
   pho: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  gfx: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-.8.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   mkt: '<path d="M3 11v2a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/>',
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -87,7 +93,7 @@ const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function render(root) {
   const a = offersAccounts(), user = window.OpsAccount?.user || null;
   const nCert = OpsCertsUI.CERTS.length, nLessons = OpsLinuxCourse.LESSONS.length, nMods = OpsLinuxCourse.MODULES.length;
-  const nPh = OpsPhotoCourse.LESSONS.length, nMk = OpsMarketingCourse.LESSONS.length;
+  const nPh = OpsPhotoCourse.LESSONS.length, nMk = OpsMarketingCourse.LESSONS.length, nGd = OpsDesignCourse.LESSONS.length;
   const demo = CASES.find(c => c.id === 'disk-full') || CASES[0];
   const first = firstFor(demo.track);
   const lx = firstLesson();
@@ -109,8 +115,8 @@ function render(root) {
     ['term', 'sys', 'Real incidents, simulated machines', `${CASES.length} IT cases, each a pretend server with a working terminal and a step-by-step walkthrough if you get stuck.`],
     ['book', 'lnx', 'Learn Linux from zero', `${nLessons} short lessons in ${nMods} modules, from your first <code>ls</code> to scripts that automate the boring parts.`],
     ['mkt', 'mkt', 'Marketing tools that do the maths', `Run the ads, search, email and A/B tests for a small online shop. ${nMk} lessons where every number is worked out as you go.`],
+    ['gfx', 'gfx', 'Design with real rules', `Contrast ratios, type scales, grids and print files for a small bakery. ${nGd} lessons where the tool checks your work.`],
     ['pho', 'pho', 'A camera you can’t break', `${nPh} lessons on a simulated camera: change the settings, take the shot and see exactly what each one did.`],
-    ['star', 'sec', 'Stars, levels and badges', `Earn stars for solving without hints, open new levels and collect badges in every track.`],
     ['cert', 'brand', 'Certificates with your name', `Finish a track or a course and download one of ${nCert} certificates as a PDF.`],
   ];
   const card = (t, name, text, f, label, extra = '') => `<article class="wl-card${extra}" data-track="${t}">
@@ -126,7 +132,7 @@ function render(root) {
       <div class="wl-intro">
         <p class="wl-pill"><i aria-hidden="true"></i>Free · runs in your browser · nothing to install</p>
         <h1 class="pg-h1">Learn real skills by <em>doing the job.</em></h1>
-        <p class="pg-lede">Free, hands-on courses that run in your browser. Fix broken servers in IT support, Linux, networking and security, run the marketing for a small online shop, or learn to use a camera properly. Every lesson is a working simulation, so you practise instead of just watching.</p>
+        <p class="pg-lede">Free, hands-on courses that run in your browser. Fix broken servers in IT support, Linux, networking and security, design for a small bakery, run the marketing for an online shop, or learn to use a camera properly. Every lesson is a working simulation, so you practise instead of just watching.</p>
         <div class="pg-cta">${cta}</div>
         <p class="wl-note">${note}</p>
       </div>
@@ -148,7 +154,7 @@ function render(root) {
     </header>
 
     <dl class="wl-stats">
-      <div><dt>tracks and courses</dt><dd>7</dd></div><div><dt>IT cases</dt><dd>${CASES.length}</dd></div><div><dt>lessons</dt><dd>${nLessons + nPh + nMk}</dd></div><div><dt>certificates</dt><dd>${nCert}</dd></div>
+      <div><dt>tracks and courses</dt><dd>8</dd></div><div><dt>IT cases</dt><dd>${CASES.length}</dd></div><div><dt>lessons</dt><dd>${nLessons + nPh + nMk + nGd}</dd></div><div><dt>certificates</dt><dd>${nCert}</dd></div>
     </dl>
 
     <section class="pg-sec" aria-labelledby="wl-what-h">
@@ -164,6 +170,7 @@ function render(root) {
         ${tracks}
         ${card('pho', 'Photography', 'Something different: learn exposure, focus and composition on a simulated camera.', firstPhoto(), 'First lesson')}
         ${card('mkt', 'Digital Marketing', 'Run the ads, SEO, email and analytics for a small online shop, in working tools.', firstMarketing(), 'First lesson')}
+        ${card('gfx', 'Graphic Design', 'Colour, type, layout and print-ready files, designed for a small bakery in working tools.', firstDesign(), 'First lesson')}
       </div>
       <p class="wl-all"><a href="#board">Or browse all ${CASES.length} cases on the incident board ${arrow}</a></p>
     </section>
@@ -172,8 +179,8 @@ function render(root) {
       <div class="pg-head"><p class="pg-eye">How it works</p><h2 class="pg-h2" id="wl-how-h">Four steps to get going</h2></div>
       <ol class="wl-steps">
         <li>${a ? '<b>Create a free account</b><span>An email and a password. Your progress follows you to any device.</span>' : '<b>Open a lesson</b><span>No sign-up and nothing to install. Progress saves as you go.</span>'}</li>
-        <li><b>Pick a track</b><span>IT, Linux, digital marketing or photography. Switch whenever you like.</span></li>
-        <li><b>Do the real thing</b><span>Fix the server, run the campaign, take the shot. Only a result that works counts.</span></li>
+        <li><b>Pick a track</b><span>IT, Linux, design, marketing or photography. Switch whenever you like.</span></li>
+        <li><b>Do the real thing</b><span>Fix the server, design the flyer, run the campaign, take the shot. Only a result that works counts.</span></li>
         <li><b>Level up</b><span>Earn stars and badges, open new levels and collect certificates.</span></li>
       </ol>
     </section>
