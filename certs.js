@@ -1,4 +1,4 @@
-// Ops Lab certificates: earned by finishing the Linux or photography course, by solving every case in a track,
+// Ops Lab certificates: earned by finishing the Linux, photography or digital marketing course, by solving every case in a track,
 // and (the Ops Lab certificate) by doing all of it. The date each was earned is kept with your
 // progress; the name printed on it stays on this device. Certificates are drawn on a canvas and can be
 // saved as PNG or as a one-page A4 PDF built here in the browser.
@@ -6,6 +6,7 @@
 const { CASES } = OpsCases;
 const LESSONS = OpsLinuxData.LESSONS, MODULES = OpsLinuxData.MODULES;
 const PH = OpsPhotoData.LESSONS, PH_MODULES = OpsPhotoData.MODULES;
+const MK = OpsMarketingData.LESSONS, MK_MODULES = OpsMarketingData.MODULES;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAME_KEY = 'ops-cert-name';
@@ -16,7 +17,7 @@ const shortDate = iso => { const [y, m, d] = String(iso).split('-').map(Number);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 // ── What each certificate asks for ──────────────────────────────────────────
-const solved = () => new Set(OpsProgress.get()), lessons = () => OpsLinux.get(), photos = () => OpsPhoto.get();
+const solved = () => new Set(OpsProgress.get()), lessons = () => OpsLinux.get(), photos = () => OpsPhoto.get(), mkt = () => OpsMarketing.get();
 const trackCases = t => CASES.filter(c => c.track === t);
 const starsIn = list => { const sc = OpsScores.get(); return list.reduce((n, c) => n + (sc[c.id]?.stars || 0), 0); };
 const track = (id, code, name, colour, desc) => ({
@@ -43,6 +44,12 @@ const CERTS = [
     progress: () => ({ have: PH.filter(l => photos().has(l.id)).length, of: PH.length, unit: 'lessons' }),
     stats: () => [[`${PH.length}/${PH.length}`, 'Lessons'], [String(PH_MODULES.length), 'Modules']],
     todo: () => PH.filter(l => !photos().has(l.id)).map(l => [`#photo-${l.id}`, `${l.no} ${l.title}`]) },
+  { id: 'marketing', code: 'MKT', colour: '#4f7d00', title: 'Digital Marketing', kicker: 'Course', verb: 'has completed the course',
+    desc: `${MK.length} hands-on lessons in working tools: campaign metrics, customer value, funnels, SEO, keyword research, search and social ads, email, tracking links, A/B testing and budgets.`,
+    need: `Finish all ${MK.length} marketing lessons.`,
+    progress: () => ({ have: MK.filter(l => mkt().has(l.id)).length, of: MK.length, unit: 'lessons' }),
+    stats: () => [[`${MK.length}/${MK.length}`, 'Lessons'], [String(MK_MODULES.length), 'Modules']],
+    todo: () => MK.filter(l => !mkt().has(l.id)).map(l => [`#marketing-${l.id}`, `${l.no} ${l.title}`]) },
   { id: 'master', code: 'OPS', colour: '#a8741a', title: 'Ops Lab', kicker: 'The full programme', verb: 'has completed the full programme',
     desc: `All ${CASES.length} incidents across IT Support, Sysadmin, Network and Security, and all ${LESSONS.length} lessons of the Linux command line course.`,
     need: `Solve all ${CASES.length} cases and finish the Linux course.`,
@@ -258,6 +265,7 @@ const refresh = () => { renderHome(); if (current && !$('#v-cert')?.hidden) rend
 window.addEventListener('ops-solved', () => { setTimeout(() => { check(false); refresh(); }, 0); });
 window.addEventListener('ops-linux', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-photo', e => { check(e.detail?.source !== 'local'); refresh(); });
+window.addEventListener('ops-marketing', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-progress', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-certs', e => { if (e.detail?.source !== 'local') refresh(); });
 })();

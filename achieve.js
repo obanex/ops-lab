@@ -11,13 +11,13 @@ const TRACK = { it: 'IT Support', sys: 'Sysadmin', net: 'Network', sec: 'Securit
 function ctx() {
   const solved = new Set(OpsProgress.get()), sc = OpsScores.get();
   const runs = Object.entries(sc).map(([id, s]) => ({ ...s, cs: caseOf(id) })).filter(r => r.cs);
-  return { solved, runs, n: solved.size, threeStars: runs.filter(r => r.stars === 3).length, guides: OpsSeen.guides.get().size, devices: OpsSeen.devices.get().size, lx: OpsLinux.get().size, ph: OpsPhoto.get().size };
+  return { solved, runs, n: solved.size, threeStars: runs.filter(r => r.stars === 3).length, guides: OpsSeen.guides.get().size, devices: OpsSeen.devices.get().size, lx: OpsLinux.get().size, ph: OpsPhoto.get().size, mk: OpsMarketing.get().size };
 }
 const trackDone = (c, t) => CASES.filter(x => x.track === t).every(x => c.solved.has(x.id));
 const solvedWhere = (c, f) => CASES.filter(x => c.solved.has(x.id) && f(x)).length;
 
 // [id, name, how to earn it, badge text, colour, test, progress text]
-const LX = OpsLinuxData.LESSONS.length, PHN = OpsPhotoData.LESSONS.length;
+const LX = OpsLinuxData.LESSONS.length, PHN = OpsPhotoData.LESSONS.length, MKN = OpsMarketingData.LESSONS.length;
 const LIST = [
   ['lx-first', 'Hello, shell', 'Finish your first Linux lesson.', '>_', 'lnx', c => c.lx >= 1],
   ['first', 'First ticket', 'Solve your first case.', '1', 'brand', c => c.n >= 1],
@@ -37,6 +37,8 @@ const LIST = [
   ['lx-all', 'Fluent in shell', `Finish all ${LX} Linux lessons.`, '$', 'lnx', c => c.lx >= LX, c => `${Math.min(c.lx, LX)}/${LX}`],
   ['ph-first', 'First frame', 'Finish your first photography lesson.', '◉', 'pho', c => c.ph >= 1],
   ['ph-all', 'Behind the lens', `Finish all ${PHN} photography lessons.`, 'f/', 'pho', c => c.ph >= PHN, c => `${Math.min(c.ph, PHN)}/${PHN}`],
+  ['mk-first', 'First campaign', 'Finish your first digital marketing lesson.', '%', 'mkt', c => c.mk >= 1],
+  ['mk-all', 'Growth engine', `Finish all ${MKN} digital marketing lessons.`, '↗', 'mkt', c => c.mk >= MKN, c => `${Math.min(c.mk, MKN)}/${MKN}`],
   ['reader', 'Well read', 'Open 10 field guides.', '¶', 'brand', c => c.guides >= 10, c => `${Math.min(c.guides, 10)}/10`],
   ['hardware', 'Hands on the hardware', 'Open 8 devices in the hardware viewer.', '⚙', 'brand', c => c.devices >= 8, c => `${Math.min(c.devices, 8)}/8`],
   ['all', 'Incident lead', `Solve all ${CASES.length} cases.`, String(CASES.length), 'gold', c => c.n >= CASES.length, c => `${c.n}/${CASES.length}`],
@@ -72,6 +74,7 @@ window.addEventListener('ops-solved', () => { check(false); render(); });
 window.addEventListener('ops-seen', () => { check(false); render(); });
 window.addEventListener('ops-linux', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-photo', e => { check(e.detail?.source !== 'local'); render(); });
+window.addEventListener('ops-marketing', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-progress', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-scores', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-ach', render);

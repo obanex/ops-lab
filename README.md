@@ -70,6 +70,13 @@ depth of field the thin-lens circle of confusion, and motion blur, camera shake,
 the settings. Tasks are checked against each photo, from metering and depth of field to the rule of thirds and the
 histogram. Finishing it earns the Photography Fundamentals certificate.
 
+**Learn Digital Marketing.** A 12-lesson course (`#marketing`) in four modules where learners run the marketing
+for Fernhill Coffee, a made-up online roaster. Each lesson opens a working tool: an ads report, a profit and
+lifetime-value sheet, a checkout funnel, a search results preview, a keyword planner, the search ad auction
+(ad rank = bid × Quality Score), a social ads manager, an email sender with segments and spam checks, a UTM link
+builder, an A/B test with real significance maths, and a budget planner with diminishing returns. Tasks are
+checked each time the tool runs. Finishing it earns the Digital Marketing certificate.
+
 **Welcome page.** First-time visitors land on a welcome page that explains what Ops Lab is, shows what a
 case looks like and lets them pick where to start (the Linux course or any of the four tracks). On the website,
 picking a start offers a free account first, with a link to skip it; after signing up they go straight to the case
@@ -126,6 +133,8 @@ Then open <http://localhost:8000>.
 | `linux.js` | The course page, the lesson screen and the home-page banner |
 | `photo-lessons.js` | Photography scenes, the camera maths (exposure, depth of field, motion) and the 12 lessons |
 | `photo.js` | The simulated camera, the photography course page and lesson screen |
+| `marketing-lessons.js` | The marketing course: Fernhill Coffee's data, the model behind each tool and the 12 lessons |
+| `marketing.js` | The marketing tools, the course page and lesson screen |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
 | `progress.js`, `sync.js` | Solved cases, best scores, achievements and finished lessons; progress codes, sync links and Claude account sync |
 | `achieve.js` | Achievement rules, unlock toasts and the achievements grid |
