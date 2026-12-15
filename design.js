@@ -299,7 +299,7 @@ function renderCourse(root) {
   root.innerHTML = `<div class="lx gd-course" data-track="gfx">
     <div class="thead lx-head"><div class="wrap">
       <div class="thead-row"><span class="hb-ico t-ico">${palette}</span>
-        <div class="t-text"><p class="pg-eye">Course</p><h1>Learn Graphic Design</h1><p>Design for a small bakery and learn the rules professionals use. ${LESSONS.length} short lessons in working tools: colour and contrast, type, grids and spacing, cropping, print files and web images.</p></div>
+        <div class="t-text"><p class="pg-eye">Graphic Design track · Course</p><h1>Learn Graphic Design</h1><p>Design for a small bakery and learn the rules professionals use. ${LESSONS.length} short lessons in working tools: colour and contrast, type, grids and spacing, cropping, print files and web images.</p></div>
         <dl class="t-stats"><div><dt>lessons done</dt><dd>${n}/${LESSONS.length}</dd></div><div><dt>modules</dt><dd>${MODULES.length}</dd></div><div><dt>minutes in all</dt><dd>${LESSONS.reduce((x, l) => x + l.mins, 0)}</dd></div></dl></div>
       <div class="lx-sum">
         <div class="lx-prog"><div class="lx-bar" aria-hidden="true">${MODULES.map(md => { const ls = LESSONS.filter(l => l.mod === md.id); return `<span><i style="width:${ls.filter(l => d.has(l.id)).length / ls.length * 100}%"></i></span>`; }).join('')}</div>
@@ -313,6 +313,7 @@ function renderCourse(root) {
         return `<li class="lx-mod${k === ls.length ? ' full' : ''}"><header><span class="lx-mn">${String(i + 1).padStart(2, '0')}</span><div><h2>${esc(md.name)}</h2><p>${esc(md.blurb)}</p></div><span class="lx-mc">${k}/${ls.length}</span></header>
           <ol class="lx-ls">${ls.map(l => { const ok = d.has(l.id), isNext = next && l.id === next.id; return `<li><a href="#design-${l.id}" class="${ok ? 'ok' : ''}${isNext ? ' next' : ''}"><span class="no">${l.no}</span><b>${esc(l.title)}</b><span class="min">${l.mins} min</span><span class="st">${ok ? tick + '<span class="vh">done</span>' : isNext ? 'Next' : ''}</span></a></li>`; }).join('')}</ol></li>`;
       }).join('')}</ol>
+      <div class="gd-cvpromo" data-cvpromo></div>
       <section class="lx-cheat" id="gd-ref" aria-labelledby="gd-ref-h">
         <div class="tpanel-intro"><h2 id="gd-ref-h">Quick reference</h2><p>The numbers and rules of thumb from the course.</p></div>
         <div class="lx-cheat-grid">${REF.map(([h, rows]) => `<div class="g-cmds"><table><caption>${esc(h)}</caption><tbody>${rows.map(([c, t]) => `<tr><td>${esc(c)}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
@@ -322,6 +323,7 @@ function renderCourse(root) {
         <div class="lx-after-go"><a class="btn" href="#cert-design">Graphic Design certificate</a><a class="btn ghost" href="#certificates">All certificates</a></div>
       </section>
     </div></div>`;
+  window.OpsCanvaCourse?.promo(root.querySelector('[data-cvpromo]'));
   root.querySelector('[data-ref]').addEventListener('click', () => $('#gd-ref').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }));
 }
 

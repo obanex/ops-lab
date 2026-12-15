@@ -84,6 +84,12 @@ spacing on an 8-point scale, cropping the café photo for 4:5, 9:16 and 16:9) an
 print, bleed, CMYK and PDF/X preflight, and web export formats against a 500 KB budget). Finishing it earns the
 Graphic Design certificate.
 
+**Designing in Canva.** A 10-lesson course (`#canva`) in the graphic design track. Canva cannot be embedded, so
+lessons run in a practice editor that works like it and uses its menu names: Create a design and custom sizes,
+Templates, Elements and layers, text Effects, Position (align, Tidy up, group), BG Remover, Brand Kit, Copy &
+resize, Download (PNG with transparency, PDF Print with crop marks and bleed, MP4) and Share permissions. The
+course page says Ops Lab is independent and not affiliated with Canva.
+
 **Welcome page.** First-time visitors land on a welcome page that explains what Ops Lab is, shows what a
 case looks like and lets them pick where to start (the Linux course or any of the four tracks). On the website,
 picking a start offers a free account first, with a link to skip it; after signing up they go straight to the case
@@ -144,6 +150,8 @@ Then open <http://localhost:8000>.
 | `marketing.js` | The marketing tools, the course page and lesson screen |
 | `design-lessons.js` | The design course: colour, type, layout, crop, resolution, print and export models and the 12 lessons |
 | `design.js` | The design tools, the course page and lesson screen |
+| `canva-lessons.js` | The Canva course: the practice editor's operations, templates and the 10 lessons |
+| `canva.js` | The practice editor, the Canva course page and lesson screen |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
 | `progress.js`, `sync.js` | Solved cases, best scores, achievements and finished lessons; progress codes, sync links and Claude account sync |
 | `achieve.js` | Achievement rules, unlock toasts and the achievements grid |

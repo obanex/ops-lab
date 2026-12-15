@@ -19,7 +19,7 @@ const PICK = {
 function started() {
   if (store.get('ops-welcomed')) return true;
   if (window.OpsAccount?.user) return true;
-  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
+  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || OpsCanva.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
 }
 // Accounts exist on the public site only (inside Claude, the Claude account keeps progress). accounts.js loads after
 // this page first renders, so decide from where we are rather than whether OpsAccount is there yet.
@@ -93,7 +93,7 @@ const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function render(root) {
   const a = offersAccounts(), user = window.OpsAccount?.user || null;
   const nCert = OpsCertsUI.CERTS.length, nLessons = OpsLinuxCourse.LESSONS.length, nMods = OpsLinuxCourse.MODULES.length;
-  const nPh = OpsPhotoCourse.LESSONS.length, nMk = OpsMarketingCourse.LESSONS.length, nGd = OpsDesignCourse.LESSONS.length;
+  const nPh = OpsPhotoCourse.LESSONS.length, nMk = OpsMarketingCourse.LESSONS.length, nGd = OpsDesignCourse.LESSONS.length, nCv = OpsCanvaCourse.LESSONS.length;
   const demo = CASES.find(c => c.id === 'disk-full') || CASES[0];
   const first = firstFor(demo.track);
   const lx = firstLesson();
@@ -115,7 +115,7 @@ function render(root) {
     ['term', 'sys', 'Real incidents, simulated machines', `${CASES.length} IT cases, each a pretend server with a working terminal and a step-by-step walkthrough if you get stuck.`],
     ['book', 'lnx', 'Learn Linux from zero', `${nLessons} short lessons in ${nMods} modules, from your first <code>ls</code> to scripts that automate the boring parts.`],
     ['mkt', 'mkt', 'Marketing tools that do the maths', `Run the ads, search, email and A/B tests for a small online shop. ${nMk} lessons where every number is worked out as you go.`],
-    ['gfx', 'gfx', 'Design with real rules', `Contrast ratios, type scales, grids and print files for a small bakery. ${nGd} lessons where the tool checks your work.`],
+    ['gfx', 'gfx', 'Design with real rules', `Contrast ratios, type scales, grids and print files, then ${nCv} lessons on designing in Canva. The tools check your work.`],
     ['pho', 'pho', 'A camera you can’t break', `${nPh} lessons on a simulated camera: change the settings, take the shot and see exactly what each one did.`],
     ['cert', 'brand', 'Certificates with your name', `Finish a track or a course and download one of ${nCert} certificates as a PDF.`],
   ];
@@ -154,7 +154,7 @@ function render(root) {
     </header>
 
     <dl class="wl-stats">
-      <div><dt>tracks and courses</dt><dd>8</dd></div><div><dt>IT cases</dt><dd>${CASES.length}</dd></div><div><dt>lessons</dt><dd>${nLessons + nPh + nMk + nGd}</dd></div><div><dt>certificates</dt><dd>${nCert}</dd></div>
+      <div><dt>tracks and courses</dt><dd>9</dd></div><div><dt>IT cases</dt><dd>${CASES.length}</dd></div><div><dt>lessons</dt><dd>${nLessons + nPh + nMk + nGd + nCv}</dd></div><div><dt>certificates</dt><dd>${nCert}</dd></div>
     </dl>
 
     <section class="pg-sec" aria-labelledby="wl-what-h">
@@ -170,7 +170,7 @@ function render(root) {
         ${tracks}
         ${card('pho', 'Photography', 'Something different: learn exposure, focus and composition on a simulated camera.', firstPhoto(), 'First lesson')}
         ${card('mkt', 'Digital Marketing', 'Run the ads, SEO, email and analytics for a small online shop, in working tools.', firstMarketing(), 'First lesson')}
-        ${card('gfx', 'Graphic Design', 'Colour, type, layout and print-ready files, designed for a small bakery in working tools.', firstDesign(), 'First lesson')}
+        ${card('gfx', 'Graphic Design', 'Colour, type, layout and print-ready files for a small bakery, plus a course on designing in Canva.', firstDesign(), 'First lesson')}
       </div>
       <p class="wl-all"><a href="#board">Or browse all ${CASES.length} cases on the incident board ${arrow}</a></p>
     </section>

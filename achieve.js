@@ -11,13 +11,13 @@ const TRACK = { it: 'IT Support', sys: 'Sysadmin', net: 'Network', sec: 'Securit
 function ctx() {
   const solved = new Set(OpsProgress.get()), sc = OpsScores.get();
   const runs = Object.entries(sc).map(([id, s]) => ({ ...s, cs: caseOf(id) })).filter(r => r.cs);
-  return { solved, runs, n: solved.size, threeStars: runs.filter(r => r.stars === 3).length, guides: OpsSeen.guides.get().size, devices: OpsSeen.devices.get().size, lx: OpsLinux.get().size, ph: OpsPhoto.get().size, mk: OpsMarketing.get().size, gd: OpsDesign.get().size };
+  return { solved, runs, n: solved.size, threeStars: runs.filter(r => r.stars === 3).length, guides: OpsSeen.guides.get().size, devices: OpsSeen.devices.get().size, lx: OpsLinux.get().size, ph: OpsPhoto.get().size, mk: OpsMarketing.get().size, gd: OpsDesign.get().size, cv: OpsCanva.get().size };
 }
 const trackDone = (c, t) => CASES.filter(x => x.track === t).every(x => c.solved.has(x.id));
 const solvedWhere = (c, f) => CASES.filter(x => c.solved.has(x.id) && f(x)).length;
 
 // [id, name, how to earn it, badge text, colour, test, progress text]
-const LX = OpsLinuxData.LESSONS.length, PHN = OpsPhotoData.LESSONS.length, MKN = OpsMarketingData.LESSONS.length, GDN = OpsDesignData.LESSONS.length;
+const LX = OpsLinuxData.LESSONS.length, PHN = OpsPhotoData.LESSONS.length, MKN = OpsMarketingData.LESSONS.length, GDN = OpsDesignData.LESSONS.length, CVN = OpsCanvaData.LESSONS.length;
 const LIST = [
   ['lx-first', 'Hello, shell', 'Finish your first Linux lesson.', '>_', 'lnx', c => c.lx >= 1],
   ['first', 'First ticket', 'Solve your first case.', '1', 'brand', c => c.n >= 1],
@@ -41,6 +41,8 @@ const LIST = [
   ['mk-all', 'Growth engine', `Finish all ${MKN} digital marketing lessons.`, '↗', 'mkt', c => c.mk >= MKN, c => `${Math.min(c.mk, MKN)}/${MKN}`],
   ['gd-first', 'First draft', 'Finish your first graphic design lesson.', '✎', 'gfx', c => c.gd >= 1],
   ['gd-all', 'Pixel perfect', `Finish all ${GDN} graphic design lessons.`, '◐', 'gfx', c => c.gd >= GDN, c => `${Math.min(c.gd, GDN)}/${GDN}`],
+  ['cv-first', 'First layout', 'Finish your first Canva lesson.', '▦', 'gfx', c => c.cv >= 1],
+  ['cv-all', 'Canva confident', `Finish all ${CVN} Canva lessons.`, '★', 'gfx', c => c.cv >= CVN, c => `${Math.min(c.cv, CVN)}/${CVN}`],
   ['reader', 'Well read', 'Open 10 field guides.', '¶', 'brand', c => c.guides >= 10, c => `${Math.min(c.guides, 10)}/10`],
   ['hardware', 'Hands on the hardware', 'Open 8 devices in the hardware viewer.', '⚙', 'brand', c => c.devices >= 8, c => `${Math.min(c.devices, 8)}/8`],
   ['all', 'Incident lead', `Solve all ${CASES.length} cases.`, String(CASES.length), 'gold', c => c.n >= CASES.length, c => `${c.n}/${CASES.length}`],
@@ -78,6 +80,7 @@ window.addEventListener('ops-linux', e => { check(e.detail?.source !== 'local');
 window.addEventListener('ops-photo', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-marketing', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-design', e => { check(e.detail?.source !== 'local'); render(); });
+window.addEventListener('ops-canva', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-progress', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-scores', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-ach', render);

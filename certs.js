@@ -1,4 +1,4 @@
-// Ops Lab certificates: earned by finishing the Linux, photography, digital marketing or graphic design course, by solving every case in a track,
+// Ops Lab certificates: earned by finishing the Linux, photography, digital marketing, graphic design or Canva course, by solving every case in a track,
 // and (the Ops Lab certificate) by doing all of it. The date each was earned is kept with your
 // progress; the name printed on it stays on this device. Certificates are drawn on a canvas and can be
 // saved as PNG or as a one-page A4 PDF built here in the browser.
@@ -8,6 +8,7 @@ const LESSONS = OpsLinuxData.LESSONS, MODULES = OpsLinuxData.MODULES;
 const PH = OpsPhotoData.LESSONS, PH_MODULES = OpsPhotoData.MODULES;
 const MK = OpsMarketingData.LESSONS, MK_MODULES = OpsMarketingData.MODULES;
 const GD = OpsDesignData.LESSONS, GD_MODULES = OpsDesignData.MODULES;
+const CV = OpsCanvaData.LESSONS, CV_MODULES = OpsCanvaData.MODULES;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAME_KEY = 'ops-cert-name';
@@ -18,7 +19,7 @@ const shortDate = iso => { const [y, m, d] = String(iso).split('-').map(Number);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 // ── What each certificate asks for ──────────────────────────────────────────
-const solved = () => new Set(OpsProgress.get()), lessons = () => OpsLinux.get(), photos = () => OpsPhoto.get(), mkt = () => OpsMarketing.get(), gfx = () => OpsDesign.get();
+const solved = () => new Set(OpsProgress.get()), lessons = () => OpsLinux.get(), photos = () => OpsPhoto.get(), mkt = () => OpsMarketing.get(), gfx = () => OpsDesign.get(), cnv = () => OpsCanva.get();
 const trackCases = t => CASES.filter(c => c.track === t);
 const starsIn = list => { const sc = OpsScores.get(); return list.reduce((n, c) => n + (sc[c.id]?.stars || 0), 0); };
 const track = (id, code, name, colour, desc) => ({
@@ -57,6 +58,12 @@ const CERTS = [
     progress: () => ({ have: GD.filter(l => gfx().has(l.id)).length, of: GD.length, unit: 'lessons' }),
     stats: () => [[`${GD.length}/${GD.length}`, 'Lessons'], [String(GD_MODULES.length), 'Modules']],
     todo: () => GD.filter(l => !gfx().has(l.id)).map(l => [`#design-${l.id}`, `${l.no} ${l.title}`]) },
+  { id: 'canva', code: 'CNV', colour: '#c2410c', title: 'Designing in Canva', kicker: 'Course', verb: 'has completed the course',
+    desc: `${CV.length} hands-on lessons in a practice editor: design sizes, templates, layers, text effects, alignment, background removal, brand kits, resizing, downloads and sharing. An independent course, not affiliated with Canva.`,
+    need: `Finish all ${CV.length} Canva lessons.`,
+    progress: () => ({ have: CV.filter(l => cnv().has(l.id)).length, of: CV.length, unit: 'lessons' }),
+    stats: () => [[`${CV.length}/${CV.length}`, 'Lessons'], [String(CV_MODULES.length), 'Modules']],
+    todo: () => CV.filter(l => !cnv().has(l.id)).map(l => [`#canva-${l.id}`, `${l.no} ${l.title}`]) },
   { id: 'master', code: 'OPS', colour: '#a8741a', title: 'Ops Lab', kicker: 'The full programme', verb: 'has completed the full programme',
     desc: `All ${CASES.length} incidents across IT Support, Sysadmin, Network and Security, and all ${LESSONS.length} lessons of the Linux command line course.`,
     need: `Solve all ${CASES.length} cases and finish the Linux course.`,
@@ -274,6 +281,7 @@ window.addEventListener('ops-linux', e => { check(e.detail?.source !== 'local');
 window.addEventListener('ops-photo', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-marketing', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-design', e => { check(e.detail?.source !== 'local'); refresh(); });
+window.addEventListener('ops-canva', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-progress', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-certs', e => { if (e.detail?.source !== 'local') refresh(); });
 })();

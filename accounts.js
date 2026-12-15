@@ -15,8 +15,8 @@ if (typeof window.claude?.use === 'function') return; // inside Claude: Claude a
 const st = { client: null, user: null, state: 'loading', mode: 'signin', msg: null, busy: false, recovery: false, lastSync: null, remoteSig: null, pushing: false, again: false, then: null, skip: null, intro: null };
 
 // ── Progress <-> account ────────────────────────────────────────────────────
-const snapshot = () => ({ v: 1, solved: [...OpsProgress.get()].sort(), scores: OpsScores.get(), ach: [...OpsAch.get()].sort(), linux: [...OpsLinux.get()].sort(), photo: [...OpsPhoto.get()].sort(), marketing: [...OpsMarketing.get()].sort(), design: [...OpsDesign.get()].sort(), certs: OpsCerts.get(), profile: OpsProfile.get() });
-const sig = d => JSON.stringify({ solved: d.solved, scores: d.scores, ach: d.ach, linux: d.linux, photo: d.photo, marketing: d.marketing, design: d.design, certs: d.certs, profile: d.profile?.updated || '' });
+const snapshot = () => ({ v: 1, solved: [...OpsProgress.get()].sort(), scores: OpsScores.get(), ach: [...OpsAch.get()].sort(), linux: [...OpsLinux.get()].sort(), photo: [...OpsPhoto.get()].sort(), marketing: [...OpsMarketing.get()].sort(), design: [...OpsDesign.get()].sort(), canva: [...OpsCanva.get()].sort(), certs: OpsCerts.get(), profile: OpsProfile.get() });
+const sig = d => JSON.stringify({ solved: d.solved, scores: d.scores, ach: d.ach, linux: d.linux, photo: d.photo, marketing: d.marketing, design: d.design, canva: d.canva, certs: d.certs, profile: d.profile?.updated || '' });
 function mergeIn(d) {
   if (!d || typeof d !== 'object') return;
   const fire = name => window.dispatchEvent(new CustomEvent(name, { detail: { source: 'account' } }));
@@ -26,6 +26,7 @@ function mergeIn(d) {
   if (Array.isArray(d.photo) && OpsPhoto.add(...d.photo.filter(x => typeof x === 'string'))) fire('ops-photo');
   if (Array.isArray(d.marketing) && OpsMarketing.add(...d.marketing.filter(x => typeof x === 'string'))) fire('ops-marketing');
   if (Array.isArray(d.design) && OpsDesign.add(...d.design.filter(x => typeof x === 'string'))) fire('ops-design');
+  if (Array.isArray(d.canva) && OpsCanva.add(...d.canva.filter(x => typeof x === 'string'))) fire('ops-canva');
   if (OpsCerts.merge(d.certs)) fire('ops-certs');
   OpsProfile.merge(d.profile, 'account');
   if (Array.isArray(d.solved)) OpsProgress.merge(d.solved, 'account');
@@ -51,7 +52,7 @@ async function push(force) {
 }
 let timer = null;
 const schedule = () => { clearTimeout(timer); timer = setTimeout(() => push(), 1200); };
-for (const ev of ['ops-progress', 'ops-scores', 'ops-ach', 'ops-linux', 'ops-photo', 'ops-marketing', 'ops-design', 'ops-certs', 'ops-profile']) window.addEventListener(ev, e => { if (st.user && e.detail?.source !== 'account') schedule(); });
+for (const ev of ['ops-progress', 'ops-scores', 'ops-ach', 'ops-linux', 'ops-photo', 'ops-marketing', 'ops-design', 'ops-canva', 'ops-certs', 'ops-profile']) window.addEventListener(ev, e => { if (st.user && e.detail?.source !== 'account') schedule(); });
 
 async function syncNow() {
   setState('syncing');
