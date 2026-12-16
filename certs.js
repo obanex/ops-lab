@@ -1,4 +1,4 @@
-// Ops Lab certificates: earned by finishing the Linux, photography, digital marketing, graphic design, Canva, entrepreneurship or leadership course, by solving every case in a track,
+// Ops Lab certificates: earned by finishing the Linux, photography, digital marketing, graphic design, Canva, entrepreneurship, business leadership or project management course, by solving every case in a track,
 // and (the Ops Lab certificate) by doing all of it. The date each was earned is kept with your
 // progress; the name printed on it stays on this device. Certificates are drawn on a canvas and can be
 // saved as PNG or as a one-page A4 PDF built here in the browser.
@@ -11,6 +11,7 @@ const GD = OpsDesignData.LESSONS, GD_MODULES = OpsDesignData.MODULES;
 const CV = OpsCanvaData.LESSONS, CV_MODULES = OpsCanvaData.MODULES;
 const EN = OpsEntreData.LESSONS, EN_MODULES = OpsEntreData.MODULES;
 const LD = OpsLeadData.LESSONS, LD_MODULES = OpsLeadData.MODULES;
+const PMS = OpsPMData.LESSONS, PM_MODULES = OpsPMData.MODULES;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAME_KEY = 'ops-cert-name';
@@ -21,7 +22,7 @@ const shortDate = iso => { const [y, m, d] = String(iso).split('-').map(Number);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 // ── What each certificate asks for ──────────────────────────────────────────
-const solved = () => new Set(OpsProgress.get()), lessons = () => OpsLinux.get(), photos = () => OpsPhoto.get(), mkt = () => OpsMarketing.get(), gfx = () => OpsDesign.get(), cnv = () => OpsCanva.get(), ent = () => OpsEntre.get(), ldr = () => OpsLead.get();
+const solved = () => new Set(OpsProgress.get()), lessons = () => OpsLinux.get(), photos = () => OpsPhoto.get(), mkt = () => OpsMarketing.get(), gfx = () => OpsDesign.get(), cnv = () => OpsCanva.get(), ent = () => OpsEntre.get(), ldr = () => OpsLead.get(), pmd = () => OpsPM.get();
 const trackCases = t => CASES.filter(c => c.track === t);
 const starsIn = list => { const sc = OpsScores.get(); return list.reduce((n, c) => n + (sc[c.id]?.stars || 0), 0); };
 const track = (id, code, name, colour, desc) => ({
@@ -72,12 +73,18 @@ const CERTS = [
     progress: () => ({ have: EN.filter(l => ent().has(l.id)).length, of: EN.length, unit: 'lessons' }),
     stats: () => [[`${EN.length}/${EN.length}`, 'Lessons'], [String(EN_MODULES.length), 'Modules']],
     todo: () => EN.filter(l => !ent().has(l.id)).map(l => [`#entrepreneur-${l.id}`, `${l.no} ${l.title}`]) },
-  { id: 'lead', code: 'LDR', colour: '#a16207', title: 'Leadership Essentials', kicker: 'Course', verb: 'has completed the course',
+  { id: 'lead', code: 'LDR', colour: '#a16207', title: 'Business Leadership', kicker: 'Course', verb: 'has completed the course',
     desc: `${LD.length} hands-on lessons leading a team: situational leadership, priorities, SBI feedback, one-to-ones, meetings, delegation, OKRs, fair hiring, resolving conflict and RACI roles.`,
-    need: `Finish all ${LD.length} leadership lessons.`,
+    need: `Finish all ${LD.length} business leadership lessons.`,
     progress: () => ({ have: LD.filter(l => ldr().has(l.id)).length, of: LD.length, unit: 'lessons' }),
     stats: () => [[`${LD.length}/${LD.length}`, 'Lessons'], [String(LD_MODULES.length), 'Modules']],
     todo: () => LD.filter(l => !ldr().has(l.id)).map(l => [`#leadership-${l.id}`, `${l.no} ${l.title}`]) },
+  { id: 'pm', code: 'PM', colour: '#4338ca', title: 'Project Management', kicker: 'Course', verb: 'has completed the course',
+    desc: `${PMS.length} hands-on lessons running a project from start to finish: scope, stakeholders, three-point estimates, the critical path, budgets and contingency, risk, Kanban, earned value, status reporting and change control.`,
+    need: `Finish all ${PMS.length} project management lessons.`,
+    progress: () => ({ have: PMS.filter(l => pmd().has(l.id)).length, of: PMS.length, unit: 'lessons' }),
+    stats: () => [[`${PMS.length}/${PMS.length}`, 'Lessons'], [String(PM_MODULES.length), 'Modules']],
+    todo: () => PMS.filter(l => !pmd().has(l.id)).map(l => [`#projects-${l.id}`, `${l.no} ${l.title}`]) },
   { id: 'master', code: 'OPS', colour: '#a8741a', title: 'Ops Lab', kicker: 'The full programme', verb: 'has completed the full programme',
     desc: `All ${CASES.length} incidents across IT Support, Sysadmin, Network and Security, and all ${LESSONS.length} lessons of the Linux command line course.`,
     need: `Solve all ${CASES.length} cases and finish the Linux course.`,
@@ -298,6 +305,7 @@ window.addEventListener('ops-design', e => { check(e.detail?.source !== 'local')
 window.addEventListener('ops-canva', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-entre', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-lead', e => { check(e.detail?.source !== 'local'); refresh(); });
+window.addEventListener('ops-pm', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-progress', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-certs', e => { if (e.detail?.source !== 'local') refresh(); });
 })();

@@ -1,4 +1,4 @@
-// Ops Lab · Learn Leadership: the lessons and the models behind each tool.
+// Ops Lab · Learn Business Leadership: the lessons and the models behind each tool.
 // Bloom Bowls has grown, and the learner is the new manager of its newest shop, leading Amara, Ben, Chloe and Dev.
 // The tools are small and generic: assign (match each row to a choice), compose (build a message from parts),
 // a one-to-one conversation, pick lists, a step sequencer and a RACI chart. Everything is plain data, so the

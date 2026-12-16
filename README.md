@@ -2,7 +2,7 @@
 
 *A [Franex Solutions](https://franexsolutions.com) project.*
 
-Learn IT support, Linux administration, networking, security, graphic design, photography, entrepreneurship, leadership and digital marketing by doing the real thing in simulations.
+Learn IT support, Linux administration, networking, security, graphic design, photography, entrepreneurship, business leadership, project management and digital marketing by doing the real thing in simulations.
 Everything runs in the browser: no backend, no build step, no dependencies.
 
 **Live:** <https://opslab.franexsolutions.com/>
@@ -96,10 +96,15 @@ pricing model with a demand curve, break-even, a six-month cash-flow plan, an ex
 in advance, a 30-second pitch builder, reading a P&L, and a funding calculator for equity and dilution. The course
 page notes it is not financial, legal or tax advice.
 
-**Learn Leadership.** A 10-lesson course (`#leadership`) in the Business group: the learner manages Bloom Bowls' newest
+**Learn Business Leadership.** A 10-lesson course (`#leadership`) in the Business group: the learner manages Bloom Bowls' newest
 shop and its four staff. Tools: match a leadership style to each person, sort a week with the Eisenhower matrix,
 build SBI feedback, a one-to-one conversation where listening builds trust, a meeting planner, a delegation board
 with capacity, OKRs, a structured hiring plan and scorecard, a conflict-resolution sequence, and a RACI chart.
+
+**Learn Project Management.** A 10-lesson course (`#projects`) in the Business group: opening Bloom Bowls' Riverside
+shop by 1 March on $60,000. Tools: scope and a SMART objective, a power/interest stakeholder grid, PERT three-point
+estimates, a live critical-path Gantt with speed-ups, a budget with contingency, a risk register with responses, a
+Kanban board with a WIP limit, earned value (SPI and CPI), an honest RAG status report, and a change request.
 
 **Welcome page.** First-time visitors land on a welcome page that explains what Ops Lab is, shows what a
 case looks like and lets them pick where to start (the Linux course or any of the four tracks). On the website,
@@ -165,8 +170,10 @@ Then open <http://localhost:8000>.
 | `canva.js` | The practice editor, the Canva course page and lesson screen |
 | `entre-lessons.js` | The entrepreneurship course: Bloom Bowls' numbers, the business models and the 10 lessons |
 | `entre.js` | The business tools, the course page and lesson screen |
-| `lead-lessons.js` | The leadership course: the team, the generic tool models and the 10 lessons |
-| `lead.js` | The leadership tools, the course page and lesson screen |
+| `lead-lessons.js` | The business leadership course: the team, the generic tool models and the 10 lessons |
+| `lead.js` | The business leadership tools, the course page and lesson screen |
+| `pm-lessons.js` | The project management course: the Riverside project's data, the schedule maths and the 10 lessons |
+| `pm.js` | The project tools, the course page and lesson screen |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
 | `progress.js`, `sync.js` | Solved cases, best scores, achievements and finished lessons; progress codes, sync links and Claude account sync |
 | `achieve.js` | Achievement rules, unlock toasts and the achievements grid |

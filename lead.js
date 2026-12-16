@@ -1,4 +1,4 @@
-// Ops Lab · Learn Leadership: the leadership tools, the course page (#leadership) and the lesson screen
+// Ops Lab · Learn Business Leadership: the leadership tools, the course page (#leadership) and the lesson screen
 // (#leadership-ID). Each lesson opens one tool; press its button and the lesson's tasks are checked.
 (() => {
 const D = OpsLeadData;
@@ -172,7 +172,7 @@ function renderCourse(root) {
   root.innerHTML = `<div class="lx ld-course" data-track="ldr">
     <div class="thead lx-head"><div class="wrap">
       <div class="thead-row"><span class="hb-ico t-ico">${flag}</span>
-        <div class="t-text"><p class="pg-eye">Business · Course</p><h1>Learn Leadership</h1><p>Become the manager your team needs. ${LESSONS.length} hands-on lessons leading a real-feeling team of four: adapting your style, priorities, feedback, one-to-ones, meetings, delegation, goals, fair hiring, conflict and clear roles.</p></div>
+        <div class="t-text"><p class="pg-eye">Business · Course</p><h1>Learn Business Leadership</h1><p>Become the manager your team needs. ${LESSONS.length} hands-on lessons leading a real-feeling team of four: adapting your style, priorities, feedback, one-to-ones, meetings, delegation, goals, fair hiring, conflict and clear roles.</p></div>
         <dl class="t-stats"><div><dt>lessons done</dt><dd>${n}/${LESSONS.length}</dd></div><div><dt>modules</dt><dd>${MODULES.length}</dd></div><div><dt>minutes in all</dt><dd>${LESSONS.reduce((x, l) => x + l.mins, 0)}</dd></div></dl></div>
       <div class="lx-sum">
         <div class="lx-prog"><div class="lx-bar" aria-hidden="true">${MODULES.map(md => { const ls = LESSONS.filter(l => l.mod === md.id); return `<span><i style="width:${ls.filter(l => d.has(l.id)).length / ls.length * 100}%"></i></span>`; }).join('')}</div>
@@ -191,8 +191,8 @@ function renderCourse(root) {
         <div class="lx-cheat-grid">${REF.map(([h, rows]) => `<div class="g-cmds"><table><caption>${esc(h)}</caption><tbody>${rows.map(([c, t]) => `<tr><td>${esc(c)}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
       </section>
       <section class="lx-after">
-        <div><p class="kick">After the course</p><h2>Try it with a real team</h2><p>Book a one-to-one with each person you work with, give one piece of SBI feedback this week, and put your important-but-not-urgent work in the diary. Also in Business: <a href="#entrepreneur">Learn Entrepreneurship</a> and <a href="#marketing">Learn Digital Marketing</a>. Finish all ${LESSONS.length} lessons to earn your Leadership certificate.</p></div>
-        <div class="lx-after-go"><a class="btn" href="#cert-lead">Leadership certificate</a><a class="btn ghost" href="#certificates">All certificates</a></div>
+        <div><p class="kick">After the course</p><h2>Try it with a real team</h2><p>Book a one-to-one with each person you work with, give one piece of SBI feedback this week, and put your important-but-not-urgent work in the diary. Also in Business: <a href="#entrepreneur">Learn Entrepreneurship</a> and <a href="#marketing">Learn Digital Marketing</a>. Finish all ${LESSONS.length} lessons to earn your Business Leadership certificate.</p></div>
+        <div class="lx-after-go"><a class="btn" href="#cert-lead">Business Leadership certificate</a><a class="btn ghost" href="#certificates">All certificates</a></div>
       </section>
       <p class="en-note">Employment law (including what you may ask in interviews) differs by country. This course teaches general good practice, not legal advice.</p>
     </div></div>`;
@@ -223,7 +223,7 @@ function openLesson(l, root) {
       <nav class="lx-pn" aria-label="Lessons">${prev ? `<a href="#leadership-${prev.id}"><small>Previous</small>${prev.no} ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="nx" href="#leadership-${next.id}"><small>Next</small>${next.no} ${esc(next.title)}</a>` : ''}</nav>
       <div class="tk-actions"><button type="button" class="btn ghost sm" id="ld-reset">Reset the tool</button></div>
     </aside>
-    <section class="mk-wrap" aria-label="Leadership tool" id="ld-tool"></section>
+    <section class="mk-wrap" aria-label="Business leadership tool" id="ld-tool"></section>
   </div></div>`;
   const list = root.querySelector('#ld-tasks');
   let tool = null;
@@ -238,7 +238,7 @@ function openLesson(l, root) {
     if (!done().has(l.id)) {
       OpsLead.add(l.id); emit(l.id);
       const ls = LESSONS.filter(x => x.mod === l.mod);
-      if (ls.every(x => done().has(x.id))) window.OpsShell?.toast(`Module ${l.modIndex + 1} complete · ${md.name}`, next ? `${LESSONS.filter(x => done().has(x.id)).length} of ${LESSONS.length} lessons done.` : 'You finished every leadership lesson.', { tag: 'DONE', link: ['#leadership', 'See the course'], ms: 8000 });
+      if (ls.every(x => done().has(x.id))) window.OpsShell?.toast(`Module ${l.modIndex + 1} complete · ${md.name}`, next ? `${LESSONS.filter(x => done().has(x.id)).length} of ${LESSONS.length} lessons done.` : 'You finished every business leadership lesson.', { tag: 'DONE', link: ['#leadership', 'See the course'], ms: 8000 });
     }
     setTimeout(() => { const t = root.querySelector('.ticket'), d = root.querySelector('#ld-done'); if (t && d && t.scrollHeight > t.clientHeight + 4) t.scrollTo({ top: d.offsetTop - t.offsetTop - 12, behavior: 'smooth' }); }, 60);
   };
@@ -255,7 +255,7 @@ function promo(el) {
   if (!el) return;
   const n = LESSONS.filter(l => done().has(l.id)).length, next = nextUp();
   el.innerHTML = `<a class="lx-promo" data-track="ldr" href="#leadership${next && n ? '-' + next.id : ''}">
-    <div class="lx-pt"><div><h2>${n ? (next ? 'Keep learning leadership' : 'Leadership course complete') : 'New: learn leadership'}</h2>
+    <div class="lx-pt"><div><h2>${n ? (next ? 'Keep learning business leadership' : 'Business leadership course complete') : 'New: learn business leadership'}</h2>
       <p>${n ? (next ? `${n} of ${LESSONS.length} lessons done. Next: <b>${next.no} ${esc(next.title)}</b>.` : `All ${LESSONS.length} lessons done. The quick reference is always there.`) : `${LESSONS.length} lessons leading a team of four: style, priorities, feedback, one-to-ones, meetings, delegation, goals, hiring and conflict.`}</p></div></div>
     <div class="lx-pm"><span class="lx-bar" aria-hidden="true">${MODULES.map(md => { const ls = LESSONS.filter(l => l.mod === md.id); return `<span><i style="width:${ls.filter(l => done().has(l.id)).length / ls.length * 100}%"></i></span>`; }).join('')}</span><span class="btn">${n ? (next ? 'Continue' : 'Open the course') : 'Start lesson 1'}</span></div>
   </a>`;
@@ -264,7 +264,7 @@ function promo(el) {
 function render(root, id) {
   const l = id && LESSONS.find(x => x.id === id);
   if (l) openLesson(l, root); else renderCourse(root);
-  return l ? `${l.title} · Learn Leadership` : 'Learn Leadership';
+  return l ? `${l.title} · Learn Business Leadership` : 'Learn Business Leadership';
 }
 window.OpsLeadCourse = { render, promo, LESSONS, MODULES, count: () => LESSONS.filter(l => done().has(l.id)).length, Tool };
 })();
