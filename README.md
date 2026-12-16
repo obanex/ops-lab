@@ -106,11 +106,13 @@ shop by 1 March on $60,000. Tools: scope and a SMART objective, a power/interest
 estimates, a live critical-path Gantt with speed-ups, a budget with contingency, a risk register with responses, a
 Kanban board with a WIP limit, earned value (SPI and CPI), an honest RAG status report, and a change request.
 
-**Welcome page.** First-time visitors land on a welcome page that explains what Ops Lab is, shows what a
-case looks like and lets them pick where to start (the Linux course or any of the four tracks). On the website,
-picking a start offers a free account first, with a link to skip it; after signing up they go straight to the case
-or lesson they picked. Returning learners go to the incident board, which also lives at `#board`; the welcome page
-is always at `#welcome`.
+**Welcome page (home page).** First-time visitors land on a welcome page (`#welcome`) that explains what Ops Lab
+is and everything it offers: a preview window for each of the three groups, the headline numbers, an "About" section
+with who it is for (and where each kind of learner should start), a "Resources" grid linking every free resource
+(cases, walkthroughs, course lessons, Linux lessons, field guides, hardware teardowns, the network workbench, drills,
+device comparisons, certificates, badges and accounts), the course picker by group, how it works, and a short FAQ.
+On the website, picking a start offers a free account first, with a link to skip it; after signing up they go
+straight to the case or lesson they picked. Returning learners go to the incident board, which also lives at `#board`.
 
 **Profile.** `#profile` shows your photo and display name, a summary of everything earned, stars by track,
 your badges and certificates, and account settings: change password, sync, progress codes and sign out. The name
@@ -121,6 +123,16 @@ artifact). The display name greets you on the board and pre-fills your certifica
 Their progress (solved cases, stars, achievements, lessons and certificates) is saved to the account and
 merges with whatever is on the device when they sign in, so it follows them to any browser. Each
 learner's row is protected by row-level security: only they can read or change it.
+
+**Admin dashboard.** `#admin` is a learner dashboard for site admins, on the website only. Overview: learners,
+active this week, enrolments, completions, certificates, average IT level, new and active learners per week, and
+enrolled versus completed for each course. Courses: enrolled, in progress, completed, completion rate, average
+progress and average stars per course, then each course's learners and how many reached each lesson. Learners:
+search, filters and sorting, and a page per learner with their IT level, stars, badges, certificates and progress
+in every course. Export CSV downloads the whole list. Access is enforced in the database: run
+[`supabase/admin.sql`](supabase/admin.sql) once in the Supabase SQL editor with your email in step 4. It adds a
+private `admins` table and an `ops_admin_learners()` function that refuses anyone not in that table. Admins see an
+Admin button in the top bar. Only learners with accounts appear; people who never sign in keep progress in their browser.
 
 **Progress across devices.** In the Claude artifact, progress is saved to your Claude account
 automatically. Anywhere, the Progress button gives a short code (like `OPS-A000-07Y`) and a sync link;
@@ -175,6 +187,8 @@ Then open <http://localhost:8000>.
 | `pm-lessons.js` | The project management course: the Riverside project's data, the schedule maths and the 10 lessons |
 | `pm.js` | The project tools, the course page and lesson screen |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
+| `admin.js` | The admin learner dashboard (`#admin`), website only |
+| `supabase/admin.sql` | One-time database setup for the admin dashboard: the admins table and its two functions |
 | `progress.js`, `sync.js` | Solved cases, best scores, achievements and finished lessons; progress codes, sync links and Claude account sync |
 | `achieve.js` | Achievement rules, unlock toasts and the achievements grid |
 | `certs.js` | Certificate rules, the certificate drawing, and the PNG and PDF downloads |

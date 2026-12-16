@@ -218,5 +218,7 @@ window.OpsAccount = {
   get user() { return st.user; }, get state() { return st.state; }, get note() { return st.note; }, get lastSync() { return st.lastSync; },
   async changePassword(pw) { if ((pw || '').length < 8) throw { code: 'weak_password' }; const { error } = await st.client.auth.updateUser({ password: pw }); if (error) throw error; },
   async signOut() { await st.client.auth.signOut(); },
+  // Call a database function as the signed-in user (the admin dashboard uses this). `range` pages through long results.
+  rpc(fn, args, range) { if (!st.client) return Promise.resolve({ data: null, error: { message: 'Accounts aren’t ready yet.' } }); let q = st.client.rpc(fn, args); if (range) q = q.range(range[0], range[1]); return q; },
 };
 })();

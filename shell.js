@@ -217,6 +217,7 @@ function route() {
   else if (h === 'leadership' || h.startsWith('leadership-')) { view = 'lead'; t = 'ldr'; lesson = h.slice(11) || null; }
   else if (h === 'projects' || h.startsWith('projects-')) { view = 'pm'; t = 'pm'; lesson = h.slice(9) || null; }
   else if (h === 'profile') view = 'profile';
+  else if (h === 'admin' || h.startsWith('admin-')) view = 'admin';
   else if (h === 'certificates' || h.startsWith('cert-')) { view = 'cert'; cert = h === 'certificates' ? null : h.slice(5); }
   else if (h.startsWith('case-')) { caseId = h.slice(5); view = CASES.some(c => c.id === caseId) ? 'case' : 'home'; t = CASES.find(c => c.id === caseId)?.track; }
   else if (h.startsWith('hw-')) { view = 'track'; t = DEVICES.find(d => d.id === h.slice(3))?.track || 'net'; tab = 'hardware'; window.NetLab?.setDevice(h.slice(3)); }
@@ -233,7 +234,7 @@ function route() {
   // On narrow screens the tab row scrolls sideways: keep the current tab in view.
   { const cur = $('.tabs-top [aria-current="page"]'), nav = $('.tabs-top'); if (cur && nav.scrollWidth > nav.clientWidth) { const a = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); if (a.right > b.right) nav.scrollLeft += a.right - b.right + 8; else if (a.left < b.left) nav.scrollLeft -= b.left - a.left + 8; } }
   const locked = view === 'case' && !OpsCases.isUnlocked(caseId);
-  const key = view + '|' + t + '|' + (view === 'case' ? caseId + locked : view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' || view === 'lead' || view === 'pm' ? lesson : view === 'cert' ? cert : '');
+  const key = view + '|' + t + '|' + (view === 'case' ? caseId + locked : view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' || view === 'lead' || view === 'pm' ? lesson : view === 'cert' ? cert : view === 'admin' ? h : '');
   if (view === 'home') { renderHome(); document.title = 'Ops Lab: learn IT, design, business and photography'; }
   if (view === 'welcome') { OpsWelcome.render($('#welcome-root')); document.title = 'Ops Lab: learn IT, design, business and photography'; }
   if (view === 'case' || ((view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' || view === 'lead' || view === 'pm') && lesson)) store.set('ops-welcomed', '1');
@@ -241,6 +242,7 @@ function route() {
   if (view === 'cert' && key !== last) document.title = `${OpsCertsUI.render($('#cert-root'), cert)} · Ops Lab`;
   if (view === 'linux' && key !== last) document.title = `${OpsLinuxCourse.render($('#linux-root'), lesson)} · Ops Lab`;
   if (view === 'profile') document.title = `${OpsProfileUI.render()} · Ops Lab`;
+  if (view === 'admin') document.title = `${window.OpsAdmin ? OpsAdmin.render($('#admin-root'), h.slice(6)) : 'Admin'} · Ops Lab`;
   if (view === 'photo' && key !== last) document.title = `${OpsPhotoCourse.render($('#photo-root'), lesson)} · Ops Lab`;
   if (view === 'pm' && key !== last) document.title = `${OpsPMCourse.render($('#pm-root'), lesson)} · Ops Lab`;
   if (view === 'lead' && key !== last) document.title = `${OpsLeadCourse.render($('#lead-root'), lesson)} · Ops Lab`;
