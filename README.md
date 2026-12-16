@@ -106,11 +106,11 @@ shop by 1 March on $60,000. Tools: scope and a SMART objective, a power/interest
 estimates, a live critical-path Gantt with speed-ups, a budget with contingency, a risk register with responses, a
 Kanban board with a WIP limit, earned value (SPI and CPI), an honest RAG status report, and a change request.
 
-**Welcome page (home page).** First-time visitors land on a welcome page (`#welcome`) that explains what Ops Lab
-is and everything it offers: a preview window for each of the three groups, the headline numbers, an "About" section
-with who it is for (and where each kind of learner should start), a "Resources" grid linking every free resource
-(cases, walkthroughs, course lessons, Linux lessons, field guides, hardware teardowns, the network workbench, drills,
-device comparisons, certificates, badges and accounts), the course picker by group, how it works, and a short FAQ.
+**Welcome page (home page).** First-time visitors land on a short welcome page (`#welcome`): one line on what
+Ops Lab is, then all twelve courses straight away, grouped IT & Linux / Creative / Business with filter tabs. Each
+course card shows its size, your progress and a Start / Continue button. Below that is a row of other free tools
+(incident cases, field guides, hardware teardowns, the network workbench, drills, certificates) and, for visitors
+who aren't signed in, a sign-up strip.
 On the website, picking a start offers a free account first, with a link to skip it; after signing up they go
 straight to the case or lesson they picked. Returning learners go to the incident board, which also lives at `#board`.
 
