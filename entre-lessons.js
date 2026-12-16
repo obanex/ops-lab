@@ -102,21 +102,21 @@ const rightCall = r => r.result != null && r.barSet && (r.result >= r.bar ? r.de
 // ── 3.2 Pitch builder ───────────────────────────────────────────────────────
 const PITCH = [
   ['hook', 'Hook', [
-    ['h1', 'Every morning, thousands of people train hungry.'],
     ['h2', 'Hi, my name is Sam and I have always been passionate about food, health, cooking and the wonderful world of fruit since I was a small child growing up.'],
-    ['h3', 'Smoothies.']]],
+    ['h3', 'Smoothies.'],
+    ['h1', 'Every morning, thousands of people train hungry.']]],
   ['problem', 'Problem', [
-    ['p1', 'Gym-goers who train before work have nowhere to get a quick, healthy breakfast at 7 a.m.'],
-    ['p2', 'There are so many different problems in the food industry today, including prices, quality, supply chains, packaging, waste, staffing, regulation and much more, and we want to help with all of them.']]],
+    ['p2', 'There are so many different problems in the food industry today, including prices, quality, supply chains, packaging, waste, staffing, regulation and much more, and we want to help with all of them.'],
+    ['p1', 'Gym-goers who train before work have nowhere to get a quick, healthy breakfast at 7 a.m.']]],
   ['solution', 'Solution', [
-    ['s1', 'Bloom Bowls lets them pre-order a fresh bowl and collect it in two minutes at the gym door.'],
-    ['s2', 'We make bowls.']]],
+    ['s2', 'We make bowls.'],
+    ['s1', 'Bloom Bowls lets them pre-order a fresh bowl and collect it in two minutes at the gym door.']]],
   ['proof', 'Proof', [
-    ['t1', 'In a one-week test at one gym, 34 people paid in advance.'],
-    ['t2', 'Everyone we talked to loved it.']]],
+    ['t2', 'Everyone we talked to loved it.'],
+    ['t1', 'In a one-week test at one gym, 34 people paid in advance.']]],
   ['ask', 'The ask', [
-    ['a1', 'We are looking for a second gym partner: could we talk next week?'],
-    ['a2', 'Let me know what you think.']]],
+    ['a2', 'Let me know what you think.'],
+    ['a1', 'We are looking for a second gym partner: could we talk next week?']]],
 ];
 function pitch(s) {
   const parts = PITCH.map(([k, , opts]) => opts.find(o => o[0] === s[k])?.[1] || '').filter(Boolean);

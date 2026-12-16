@@ -96,6 +96,7 @@ function renderHome() {
   OpsDesignCourse.promo($('#gd-promo'));
   OpsCanvaCourse.promo($('#cv-promo'));
   OpsEntreCourse.promo($('#en-promo'));
+  OpsLeadCourse.promo($('#ld-promo'));
   OpsCertsUI.renderHome();
   $('#track-cards').innerHTML = ['it', 'sys', 'net', 'sec'].map(t => {
     const cs = CASES.filter(c => c.track === t), n = cs.filter(c => done.has(c.id)).length;
@@ -108,11 +109,11 @@ $('#ach-more')?.addEventListener('click', e => { const g = $('#ach-grid'), on = 
 const FOOT_TRACKS = [['it', 'support', 'IT Support'], ['sys', 'sysadmin', 'Sysadmin'], ['net', 'network', 'Network'], ['sec', 'security', 'Security']];
 const footer = () => {
   const done = solved(), per = FOOT_TRACKS.map(([t, slug, name]) => { const all = CASES.filter(c => c.track === t); return { t, slug, name, n: all.filter(c => done.has(c.id)).length, of: all.length }; });
-  const lx = OpsLinuxCourse.count(), lxOf = OpsLinuxCourse.LESSONS.length, ph = OpsPhotoCourse.count(), phOf = OpsPhotoCourse.LESSONS.length, mk = OpsMarketingCourse.count(), mkOf = OpsMarketingCourse.LESSONS.length, gd = OpsDesignCourse.count(), gdOf = OpsDesignCourse.LESSONS.length, cv = OpsCanvaCourse.count(), cvOf = OpsCanvaCourse.LESSONS.length, en = OpsEntreCourse.count(), enOf = OpsEntreCourse.LESSONS.length;
+  const lx = OpsLinuxCourse.count(), lxOf = OpsLinuxCourse.LESSONS.length, ph = OpsPhotoCourse.count(), phOf = OpsPhotoCourse.LESSONS.length, mk = OpsMarketingCourse.count(), mkOf = OpsMarketingCourse.LESSONS.length, gd = OpsDesignCourse.count(), gdOf = OpsDesignCourse.LESSONS.length, cv = OpsCanvaCourse.count(), cvOf = OpsCanvaCourse.LESSONS.length, en = OpsEntreCourse.count(), enOf = OpsEntreCourse.LESSONS.length, ld = OpsLeadCourse.count(), ldOf = OpsLeadCourse.LESSONS.length;
   // Footer lists and progress bars follow the same three groups as the top bar.
   const GROUPS = [['IT & Linux', [...per.map(p => [`#${p.slug}`, p.t, p.name, p.name.replace(' Support', ''), p.n, p.of]), ['#linux', 'lnx', 'Learn Linux', 'Linux', lx, lxOf]]],
     ['Creative', [['#design', 'gfx', 'Learn Graphic Design', 'Design', gd, gdOf], ['#canva', 'gfx', 'Designing in Canva', 'Canva', cv, cvOf], ['#photo', 'pho', 'Learn Photography', 'Photo', ph, phOf]]],
-    ['Business', [['#entrepreneur', 'ent', 'Learn Entrepreneurship', 'Startup', en, enOf], ['#marketing', 'mkt', 'Learn Digital Marketing', 'Marketing', mk, mkOf]]]];
+    ['Business', [['#entrepreneur', 'ent', 'Learn Entrepreneurship', 'Startup', en, enOf], ['#leadership', 'ldr', 'Learn Leadership', 'Leadership', ld, ldOf], ['#marketing', 'mkt', 'Learn Digital Marketing', 'Marketing', mk, mkOf]]]];
   $('#foot-tracks').innerHTML = GROUPS.map(([g, items]) => `<li class="ft-g"><span>${esc(g)}</span><ul>${items.map(([href, t, name, , n, of]) => `<li><a href="${href}" data-track="${t}"><i class="dot" aria-hidden="true"></i><span class="t">${name}</span><span class="n">${n}/${of}</span></a></li>`).join('')}</ul></li>`).join('');
   const open = OpsCases.unlockedLevels();
   $('#foot-progress').innerHTML = `<p class="big">${done.size}<small>of ${CASES.length} cases solved</small></p><p class="lv">Level ${open} of ${LEVELS.length} · ${esc(LEVELS[open - 1].name)}</p><p class="lv"><span class="stars">★</span> ${OpsScores.totalStars()} of ${CASES.length * 3} stars · ${OpsAch.get().size} of ${window.OpsAchievements?.list.length || 18} achievements</p>
@@ -212,6 +213,7 @@ function route() {
   else if (h === 'design' || h.startsWith('design-')) { view = 'design'; t = 'gfx'; lesson = h.slice(7) || null; }
   else if (h === 'canva' || h.startsWith('canva-')) { view = 'canva'; t = 'gfx'; lesson = h.slice(6) || null; }
   else if (h === 'entrepreneur' || h.startsWith('entrepreneur-')) { view = 'entre'; t = 'ent'; lesson = h.slice(13) || null; }
+  else if (h === 'leadership' || h.startsWith('leadership-')) { view = 'lead'; t = 'ldr'; lesson = h.slice(11) || null; }
   else if (h === 'profile') view = 'profile';
   else if (h === 'certificates' || h.startsWith('cert-')) { view = 'cert'; cert = h === 'certificates' ? null : h.slice(5); }
   else if (h.startsWith('case-')) { caseId = h.slice(5); view = CASES.some(c => c.id === caseId) ? 'case' : 'home'; t = CASES.find(c => c.id === caseId)?.track; }
@@ -229,15 +231,16 @@ function route() {
   // On narrow screens the tab row scrolls sideways: keep the current tab in view.
   { const cur = $('.tabs-top [aria-current="page"]'), nav = $('.tabs-top'); if (cur && nav.scrollWidth > nav.clientWidth) { const a = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); if (a.right > b.right) nav.scrollLeft += a.right - b.right + 8; else if (a.left < b.left) nav.scrollLeft -= b.left - a.left + 8; } }
   const locked = view === 'case' && !OpsCases.isUnlocked(caseId);
-  const key = view + '|' + t + '|' + (view === 'case' ? caseId + locked : view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' ? lesson : view === 'cert' ? cert : '');
+  const key = view + '|' + t + '|' + (view === 'case' ? caseId + locked : view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' || view === 'lead' ? lesson : view === 'cert' ? cert : '');
   if (view === 'home') { renderHome(); document.title = 'Ops Lab: learn IT, design, business and photography'; }
   if (view === 'welcome') { OpsWelcome.render($('#welcome-root')); document.title = 'Ops Lab: learn IT, design, business and photography'; }
-  if (view === 'case' || ((view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre') && lesson)) store.set('ops-welcomed', '1');
+  if (view === 'case' || ((view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' || view === 'lead') && lesson)) store.set('ops-welcomed', '1');
   if (view === 'track') { renderTrack(t, tab, topic); document.title = `${INFO[t].name} · Ops Lab`; if (topic && OpsSeen.guides.add(t + ':' + topic)) window.dispatchEvent(new CustomEvent('ops-seen')); }
   if (view === 'cert' && key !== last) document.title = `${OpsCertsUI.render($('#cert-root'), cert)} · Ops Lab`;
   if (view === 'linux' && key !== last) document.title = `${OpsLinuxCourse.render($('#linux-root'), lesson)} · Ops Lab`;
   if (view === 'profile') document.title = `${OpsProfileUI.render()} · Ops Lab`;
   if (view === 'photo' && key !== last) document.title = `${OpsPhotoCourse.render($('#photo-root'), lesson)} · Ops Lab`;
+  if (view === 'lead' && key !== last) document.title = `${OpsLeadCourse.render($('#lead-root'), lesson)} · Ops Lab`;
   if (view === 'entre' && key !== last) document.title = `${OpsEntreCourse.render($('#entre-root'), lesson)} · Ops Lab`;
   if (view === 'canva' && key !== last) document.title = `${OpsCanvaCourse.render($('#canva-root'), lesson)} · Ops Lab`;
   if (view === 'design' && key !== last) document.title = `${OpsDesignCourse.render($('#design-root'), lesson)} · Ops Lab`;
@@ -270,6 +273,11 @@ window.addEventListener('ops-ach', footer);
 window.addEventListener('ops-profile', () => { if (!$('#v-home').hidden) renderHome(); });
 // A finished lesson (here or synced from another device) updates the footer, the home banner and the course page.
 // A finished photography lesson updates the footer, the home banner and the course page.
+window.addEventListener('ops-lead', () => {
+  footer();
+  if (!$('#v-home').hidden) OpsLeadCourse.promo($('#ld-promo'));
+  if (!$('#v-lead').hidden && !$('#lead-root .ld-lesson')) OpsLeadCourse.render($('#lead-root'));
+});
 window.addEventListener('ops-entre', () => {
   footer();
   if (!$('#v-home').hidden) OpsEntreCourse.promo($('#en-promo'));
