@@ -1,0 +1,13 @@
+01	Core 1 objective 3.8: Printer maintenance.
+02	Laser, inkjet, thermal and impact printers: their parts, consumables and maintenance.
+03	Parts: imaging drum, fuser (heat and pressure), transfer belt/roller, pickup rollers, separation pad, duplexing assembly.
+04	Maintenance: replace toner, apply a maintenance kit (fuser, rollers) at the page count, calibrate, and clean with a toner-rated vacuum (not a normal vacuum).
+05	Parts: ink cartridges, printhead, roller, feeder, duplexing assembly, carriage and belt.
+06	Maintenance: clean the printheads (nozzle cleaning cycle), replace cartridges, calibrate (alignment), clear jams.
+07	Thermal printers (receipts, labels) use a feed assembly, a heating element and special heat-sensitive paper. Maintenance: replace paper, clean the heating element with isopropyl alcohol and remove debris from the feed path.
+08	Impact (dot-matrix) printers strike a ribbon with a print head onto multipart (carbon-copy) paper, often tractor-fed. Maintenance: replace the ribbon, the printhead and the paper.
+09	Here are the key facts for objective 3.8. Pause here if you want to note them down.
+10	Exam tip. Toner rubs off the page? Fuser.
+11	Exam tip. Need carbon copies of invoices? Impact printer.
+12	Exam tip. Receipts fading or going grey? Thermal paper heat or the heating element.
+13	That is objective 3.8. Now try the quick check below. Score eighty percent to complete it.

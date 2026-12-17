@@ -1,0 +1,18 @@
+01	Core 1 objective 2.5: Networking hardware devices.
+02	What each box in the rack does: routers, switches, access points, firewalls, PoE and the rest.
+03	Router: connects different networks and forwards packets by IP address; the default gateway for a LAN.
+04	Switch: connects devices in one network and forwards frames by MAC address. Unmanaged = plug and play; managed = VLANs, port settings, monitoring.
+05	Hub: obsolete; repeats every frame out of every port (one collision domain).
+06	Access point (AP): connects wireless clients to the wired network.
+07	Patch panel: a passive panel where cable runs end, so you can patch them to switch ports neatly.
+08	Firewall: filters traffic by rules (ports, addresses, applications); hardware or software.
+09	Power over Ethernet (PoE): power and data on one cable for APs, IP phones and cameras. A PoE switch powers many ports; a PoE injector adds power to one cable.
+10	PoE standards: 802.3af (PoE, about 15.4 W), 802.3at (PoE+, about 30 W), 802.3bt (PoE++, 60–100 W).
+11	Cable modem (coax from a cable provider), DSL modem (phone line), optical network terminal (ONT) where fibre ends at the premises.
+12	Network interface card (NIC): wired or wireless adapter in each computer. Each has a burned-in physical MAC address: 48 bits written as six pairs of hex digits, for example 3C:52:82:1A:9F:04. Switches forward frames by MAC address.
+13	Software-defined networking (SDN): control of the network is separated from the hardware and done centrally in software.
+14	Here are the key facts for objective 2.5. Pause here if you want to note them down.
+15	Exam tip. Need VLANs? Managed switch.
+16	Exam tip. One PoE device and a non-PoE switch? Injector.
+17	Exam tip. Fibre to the home ends at an ONT.
+18	That is objective 2.5. Now try the quick check below. Score eighty percent to complete it.

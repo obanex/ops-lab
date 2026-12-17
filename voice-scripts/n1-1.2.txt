@@ -1,0 +1,14 @@
+01	Network+ objective 1.2: Networking appliances, applications and functions.
+02	Routers, switches, firewalls, IDS/IPS, load balancers, proxies, storage and wireless gear, plus CDN, VPN, QoS and TTL.
+03	Each can be a box or a virtual appliance: router, switch, firewall (filters by rules; next-generation firewalls inspect applications).
+04	IDS (intrusion detection system) watches traffic and alerts; it sits out of band, often on a mirrored port. IPS (prevention) sits inline and can block traffic.
+05	Load balancer: spreads requests across servers and checks their health. Proxy: makes requests for clients (forward proxy) or in front of servers (reverse proxy); caches and filters.
+06	NAS (network-attached storage): a file server appliance sharing files over SMB/NFS. SAN (storage area network): block storage for servers over Fibre Channel or iSCSI.
+07	Wireless: access points (APs) and a wireless LAN controller that manages many lightweight APs centrally.
+08	CDN (content delivery network): copies of content cached on servers around the world, close to users.
+09	VPN: an encrypted tunnel across an untrusted network. QoS (quality of service): prioritise voice and video traffic.
+10	TTL (time to live): an IP packet's hop limit, reduced by one at each router so packets cannot loop forever (also the cache lifetime of a DNS record).
+11	Here are the key facts for objective 1.2. Pause here if you want to note them down.
+12	Exam tip. Must stop attacks automatically: IPS. Only report them: IDS.
+13	Exam tip. Files over SMB = NAS; disks for servers = SAN.
+14	That is objective 1.2. Now try the quick check below. Score eighty percent to complete it.

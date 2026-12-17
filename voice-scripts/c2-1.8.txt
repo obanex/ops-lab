@@ -1,0 +1,15 @@
+01	Core 2 objective 1.8: macOS features and tools.
+02	Installing apps, settings, built-in features and the macOS tools a technician uses.
+03	Install from the App Store, or from downloaded .dmg (disk image: drag the app to Applications), .pkg (installer package) or .app files.
+04	Uninstall by dragging the app to the Trash (or the vendor's uninstaller). Apple ID is needed for the App Store; companies may restrict it with MDM.
+05	Time Machine backups to an external or network drive; updates and patches (including Rapid Security Responses); antivirus as policy requires.
+06	System Settings: Displays, Network, Printers & Scanners, Privacy & Security, Accessibility, Time Machine.
+07	Mission Control and multiple desktops (Spaces). Keychain: stores passwords and certificates. Spotlight: search. iCloud: sync and storage
+08	Gestures on the trackpad. Finder: the file manager. Dock. Remote Disc: use another computer's optical drive
+09	System folders: /Applications (apps), /Users (home folders), /Library (shared settings and support files), /System (the OS itself, protected) and /Users/name/Library (one user’s settings).
+10	iCloud also covers iMessage, FaceTime and iCloud Drive. Continuity hands work between Apple devices: Handoff, the universal clipboard and taking iPhone calls on the Mac.
+11	Disk Utility: format, partition, First Aid repairs. FileVault: full-disk encryption. Terminal: command line. Force Quit (Cmd+Option+Esc) for frozen apps.
+12	Here are the key facts for objective 1.8. Pause here if you want to note them down.
+13	Exam tip. Mac version of BitLocker? FileVault.
+14	Exam tip. Mac version of Task Manager's End task? Force Quit (or Activity Monitor).
+15	That is objective 1.8. Now try the quick check below. Score eighty percent to complete it.

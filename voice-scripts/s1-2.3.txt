@@ -1,0 +1,15 @@
+01	Security+ objective 2.3: Types of vulnerabilities.
+02	Application, hardware, virtualization, OS, web, cloud and supply chain weaknesses.
+03	Memory injection: inserting code into a running process’s memory. Buffer overflow: writing past a buffer’s end to overwrite memory and run code.
+04	Race conditions: the result depends on timing; time-of-check/time-of-use (TOC/TOU): something changes between being checked and being used.
+05	Malicious update: a compromised update channel delivers malware.
+06	Hardware: vulnerable firmware, end-of-life and legacy devices with no patches.
+07	Virtualization: VM escape (breaking out of a VM to the host or other VMs) and resource reuse (memory or disk not cleared between tenants).
+08	OS-based flaws: unpatched kernels, services and misconfigurations.
+09	Web: SQL injection (database commands through input) and cross-site scripting (malicious script runs in other users’ browsers).
+10	Cloud-specific: misconfigured storage buckets, exposed APIs, weak identity settings.
+11	Supply chain: flaws introduced by a service provider, hardware provider or software provider.
+12	Here are the key facts for objective 2.3. Pause here if you want to note them down.
+13	Exam tip. Input with ' OR 1=1 --: SQL injection.
+14	Exam tip. Input with : cross-site scripting.
+15	That is objective 2.3. Now try the quick check below. Score eighty percent to complete it.

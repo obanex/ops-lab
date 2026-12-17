@@ -1,0 +1,14 @@
+01	Security+ objective 3.2: Securing enterprise infrastructure.
+02	Device placement and zones, failure modes, appliances, port security, firewall types and secure communication.
+03	Device placement, security zones, reducing the attack surface, and connectivity.
+04	Failure modes: fail-open (traffic flows if the device fails: keeps availability) vs fail-closed (traffic stops: keeps security).
+05	Device attributes: active (can block) vs passive (only watches); inline vs tap/monitor.
+06	Jump server, proxy server, IPS/IDS, load balancer, sensors.
+07	Port security with 802.1X and EAP (the authentication framework 802.1X uses: EAP-TLS with certificates, PEAP and others).
+08	WAF (web application firewall): inspects HTTP to block SQLi and XSS. UTM: all-in-one for small businesses. NGFW: application-aware, user-aware, with IPS.
+09	Layer 4 firewalls filter by IP and port; layer 7 firewalls understand applications and content.
+10	VPN and remote access; tunneling with TLS or IPsec; SD-WAN; SASE. Choose controls that fit the risk (selection of effective controls).
+11	Here are the key facts for objective 3.2. Pause here if you want to note them down.
+12	Exam tip. Protect a web app from SQLi at the network edge: WAF.
+13	Exam tip. A firewall that must never let unchecked traffic through: fail-closed.
+14	That is objective 3.2. Now try the quick check below. Score eighty percent to complete it.

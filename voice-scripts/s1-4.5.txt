@@ -1,0 +1,14 @@
+01	Security+ objective 4.5: Enhancing enterprise security capabilities.
+02	Firewalls, IDS/IPS, web filtering, OS security, secure protocols, DNS filtering, email security, FIM, DLP, NAC, EDR/XDR and UBA.
+03	Firewall rules and access lists by ports/protocols; screened subnets for public servers.
+04	IDS/IPS: signatures (known patterns) and trends (behaviour over time).
+05	Web filter: agent-based (on the device, works anywhere) or centralized proxy; URL scanning, content categorization, block rules, reputation.
+06	DNS filtering: block lookups of malicious domains.
+07	OS security: Group Policy (Windows) and SELinux (mandatory access control on Linux).
+08	Secure protocols: correct protocol selection (SSH not Telnet, HTTPS not HTTP, SFTP not FTP), port selection and transport method.
+09	Email security: SPF (authorised sending servers), DKIM (signs messages), DMARC (policy for failures and reporting), and an email gateway.
+10	File integrity monitoring (alerts when important files change), DLP, NAC, EDR/XDR and user behaviour analytics (spot unusual activity for a user).
+11	Here are the key facts for objective 4.5. Pause here if you want to note them down.
+12	Exam tip. Spoofed email from your domain: SPF + DKIM + DMARC.
+13	Exam tip. Someone changed a system binary: FIM alert.
+14	That is objective 4.5. Now try the quick check below. Score eighty percent to complete it.

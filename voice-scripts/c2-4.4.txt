@@ -1,0 +1,14 @@
+01	Core 2 objective 4.4: Safety procedures.
+02	Protecting components from static and yourself from electricity, weight and chemicals.
+03	ESD straps (connected to ground), ESD mats, antistatic bags for storing parts, and equipment grounding.
+04	Handle cards by the edges; store components in antistatic bags; keep humidity reasonable (dry air increases static).
+05	Disconnect power before working inside a PC; remove batteries from laptops.
+06	Lifting: bend the knees, keep the back straight, lift with the legs, get help for heavy loads.
+07	Electrical fire safety: use a Class C (US) / CO2 extinguisher on electrical fires, never water.
+08	Safety goggles when using compressed air or cutting; an air filtration mask for toner and dust.
+09	Follow government regulations and workplace safety rules (OSHA in the US).
+10	Cable management: tidy, secured cables prevent trips, damage and blocked airflow. Electrical safety: make sure equipment is properly grounded.
+11	Here are the key facts for objective 4.4. Pause here if you want to note them down.
+12	Exam tip. Never wear an ESD strap when working on high voltage such as PSUs or CRTs.
+13	Exam tip. Electrical fire: power off if safe, then CO2 / Class C.
+14	That is objective 4.4. Now try the quick check below. Score eighty percent to complete it.

@@ -1,0 +1,16 @@
+01	Core 1 objective 3.1: Display components and attributes.
+02	The kinds of screen in laptops and monitors, the parts that make them work and the numbers that describe them.
+03	LCD panels need a backlight. Three kinds: IPS (in-plane switching: best colour and viewing angles; design work), TN (twisted nematic: fastest response and cheapest, poor viewing angles; gaming and budget screens) and VA (vertical alignment: high contrast and deep blacks, between the two).
+04	OLED: each pixel makes its own light, so blacks are perfect and contrast is huge; can suffer burn-in.
+05	Mini-LED: an LCD lit by thousands of tiny LEDs in dimming zones; very bright with deep blacks and no burn-in.
+06	Touch screen / digitizer: the layer that senses touch. Picture fine but touch dead? The digitizer.
+07	Inverter: powers the CCFL backlight on older LCDs. A very dim picture you can just see with a torch means the backlight or inverter has failed.
+08	Screen resolution: pixels across by down (1920 × 1080, 2560 × 1440, 3840 × 2160). LCDs look sharpest at their native resolution.
+09	Pixel density (PPI): pixels per inch; higher looks sharper at the same size.
+10	Refresh rate (Hz): how many times a second the image updates; 60 Hz for office work, 120–240 Hz for smooth gaming.
+11	Color gamut: the range of colours a screen can show, for example sRGB or the wider DCI-P3; matters for photo and video work.
+12	Here are the key facts for objective 3.1. Pause here if you want to note them down.
+13	Exam tip. Photo editor needs accurate colour and wide angles: IPS with a wide gamut.
+14	Exam tip. Competitive gamer wants smooth motion: high refresh rate.
+15	Exam tip. Dim but visible with a torch: backlight or inverter.
+16	That is objective 3.1. Now try the quick check below. Score eighty percent to complete it.

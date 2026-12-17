@@ -1,0 +1,14 @@
+01	Network+ objective 2.2: Switching technologies and features.
+02	VLANs, SVIs, native and voice VLANs, 802.1Q trunks, link aggregation, speed and duplex, spanning tree and MTU.
+03	The VLAN database holds the VLANs on a switch (IDs 1–4094). An SVI (switch virtual interface) is a layer 3 interface for a VLAN, used for management or inter-VLAN routing on a layer 3 switch.
+04	Access ports carry one VLAN, untagged. Trunk ports carry many VLANs, using 802.1Q tagging.
+05	The native VLAN is the one VLAN sent untagged on a trunk; it must match on both ends. Change it from VLAN 1 for security.
+06	Voice VLAN: a port can carry a PC on the data VLAN and an IP phone on a separate tagged voice VLAN.
+07	Link aggregation (LACP, 802.3ad): bundle several links into one logical link for bandwidth and redundancy.
+08	Speed and duplex must match on both ends; a duplex mismatch causes late collisions and slow, error-filled links.
+09	Spanning Tree Protocol (802.1D, RSTP 802.1w) blocks redundant paths to prevent switching loops and broadcast storms. It elects a root bridge (lowest bridge ID) and puts ports into roles (root, designated, blocking/alternate).
+10	MTU: the largest frame payload, 1500 bytes by default. Jumbo frames (up to about 9000 bytes) improve storage and data-centre throughput, but every device on the path must support them.
+11	Here are the key facts for objective 2.2. Pause here if you want to note them down.
+12	Exam tip. Native VLAN mismatch: traffic leaks between VLANs and switches log errors.
+13	Exam tip. Slow link with many errors after setting speed by hand: duplex mismatch.
+14	That is objective 2.2. Now try the quick check below. Score eighty percent to complete it.

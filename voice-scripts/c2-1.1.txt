@@ -1,0 +1,15 @@
+01	Core 2 objective 1.1: Operating system types and file systems.
+02	Desktop and mobile operating systems, the file systems they use, and life-cycle limits.
+03	Workstation: Windows, macOS, Linux (many distributions) and ChromeOS (browser-centred, cloud-managed).
+04	Mobile: iOS and iPadOS (Apple), Android (Google and many manufacturers).
+05	NTFS: the Windows standard. Permissions, encryption (EFS), compression, large files and volumes, journaling.
+06	ReFS: Windows resilient file system for servers and Storage Spaces; built to resist corruption.
+07	FAT32: works almost everywhere, but files are limited to 4 GB. exFAT: for flash drives and SD cards, large files, cross-platform.
+08	ext4 and XFS: Linux file systems. APFS: Apple's file system for macOS and iOS (encryption, snapshots).
+09	End of life (EOL): no more security updates. Keep EOL systems off the network or replace them.
+10	Update limitations: older phones stop getting OS updates; apps may stop supporting them.
+11	Compatibility between OSs: file system support, file formats and app availability differ.
+12	Here are the key facts for objective 1.1. Pause here if you want to note them down.
+13	Exam tip. File too large for a USB drive? It is FAT32: reformat as exFAT (or NTFS).
+14	Exam tip. Need folder permissions on Windows? NTFS.
+15	That is objective 1.1. Now try the quick check below. Score eighty percent to complete it.

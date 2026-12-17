@@ -1,0 +1,11 @@
+01	Security+ objective 3.3: Protecting data.
+02	Data types and classifications, data states, sovereignty and geolocation, and the methods that protect data.
+03	Types: regulated (PII, health, card data), trade secret, intellectual property, legal, financial, and human- and non-human-readable data (for example encoded or binary).
+04	Classifications: public, private, sensitive, confidential, restricted, critical; the label decides how data is handled.
+05	States: at rest (stored), in transit (moving), in use (in memory being processed).
+06	Data sovereignty: data is subject to the laws of the country where it is stored. Geolocation: where data or users are physically.
+07	Geographic restrictions, encryption, hashing, masking, tokenization, obfuscation, segmentation and permission restrictions.
+08	Here are the key facts for objective 3.3. Pause here if you want to note them down.
+09	Exam tip. Data on an S3 bucket in Frankfurt is subject to German/EU law: sovereignty.
+10	Exam tip. Encrypting RAM contents: data in use (secure enclaves).
+11	That is objective 3.3. Now try the quick check below. Score eighty percent to complete it.

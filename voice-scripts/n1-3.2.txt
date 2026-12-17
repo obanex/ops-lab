@@ -1,0 +1,15 @@
+01	Network+ objective 3.2: Network monitoring technologies.
+02	SNMP, flow data, packet capture, baselines, logs and SIEM, APIs and port mirroring, and what monitoring solutions do.
+03	SNMP polls devices (UDP 161) and receives traps (alerts pushed by devices, UDP 162). Values are organised in the MIB (management information base) by OID.
+04	Versions: v2c uses community strings (plain-text passwords; change "public" and "private"). v3 adds authentication and encryption; use it where possible.
+05	Flow data (NetFlow, sFlow, IPFIX): who talked to whom, on which ports, and how much, without full packets.
+06	Packet capture: full copies of packets for deep analysis (Wireshark, tcpdump).
+07	Baseline metrics: what normal looks like, so anomaly alerting can flag unusual values.
+08	Log aggregation: a syslog collector gathers logs; a SIEM (security information and event management) correlates them and raises security alerts.
+09	API integration: pull data from or push changes to devices and cloud services programmatically.
+10	Port mirroring (SPAN): copies a switch port's traffic to a monitoring port for an analyser or IDS.
+11	Network discovery (ad hoc or scheduled), traffic analysis, performance monitoring, availability monitoring (is it up?) and configuration monitoring (did it change?).
+12	Here are the key facts for objective 3.2. Pause here if you want to note them down.
+13	Exam tip. Need secure SNMP: v3. v2c sends community strings in clear text.
+14	Exam tip. Who is using the bandwidth: flow data. What exactly was in the packets: packet capture.
+15	That is objective 3.2. Now try the quick check below. Score eighty percent to complete it.

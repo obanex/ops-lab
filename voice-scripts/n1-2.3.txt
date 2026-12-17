@@ -1,0 +1,16 @@
+01	Network+ objective 2.3: Wireless devices and technologies.
+02	Channels and widths, bands and band steering, SSID types, wireless network types, encryption, guest access, antennas and AP types.
+03	2.4 GHz: longer range, crowded; non-overlapping channels 1, 6, 11. 5 GHz: many non-overlapping channels, shorter range. 6 GHz: newest, least crowded (Wi-Fi 6E/7).
+04	Channel width: 20 MHz (most channels, least interference) up to 40/80/160/320 MHz (faster, fewer channels, more overlap).
+05	Regulatory impacts: allowed channels and power vary by country. 802.11h adds DFS (dynamic frequency selection: avoid radar on some 5 GHz channels) and TPC (transmit power control).
+06	Band steering: the AP nudges dual-band clients onto 5 or 6 GHz.
+07	SSID: the network name. BSSID: the MAC address of one AP radio. ESSID: one SSID shared by many APs so clients can roam.
+08	Infrastructure (clients through APs), ad hoc (devices directly to each other), mesh (APs connect wirelessly to each other), point to point (a wireless bridge between two sites).
+09	Encryption: WPA3 (SAE) or WPA2-AES. Authentication: PSK (one shared passphrase) vs Enterprise (802.1X with RADIUS, each user signs in).
+10	Guest networks isolated from the LAN, often with a captive portal (a web page to accept terms or sign in first).
+11	Omnidirectional antennas cover all around (offices). Directional antennas (Yagi, parabolic, patch) focus the signal for long links or corridors.
+12	Autonomous APs are configured individually. Lightweight APs are managed by a wireless LAN controller.
+13	Here are the key facts for objective 2.3. Pause here if you want to note them down.
+14	Exam tip. Dense office with many APs on 5 GHz: use 20 or 40 MHz channels.
+15	Exam tip. Point-to-point link between buildings: directional antennas.
+16	That is objective 2.3. Now try the quick check below. Score eighty percent to complete it.

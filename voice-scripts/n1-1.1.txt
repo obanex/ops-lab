@@ -1,0 +1,16 @@
+01	Network+ objective 1.1: The OSI reference model.
+02	The seven layers, what happens at each one and which devices and protocols live where.
+03	Layer 1 Physical: bits on the wire or air: cables, connectors, voltages, light, radio. Devices: hubs, repeaters, media converters, transceivers.
+04	Layer 2 Data link: frames between devices on the same network, addressed by MAC address. Switches, bridges, wireless access points; 802.3 Ethernet, 802.11.
+05	Layer 3 Network: packets between networks, addressed by IP address; routing. Routers, layer 3 switches; IP, ICMP.
+06	Layer 4 Transport: end-to-end delivery and port numbers: TCP (segments, reliable) and UDP (datagrams, fast).
+07	Layer 5 Session: sets up, manages and tears down sessions between applications.
+08	Layer 6 Presentation: data formats, character encoding, compression and encryption (for example TLS is often placed here).
+09	Layer 7 Application: the protocols applications use: HTTP, DNS, SMTP, SSH.
+10	Memory aid, top down: All People Seem To Need Data Processing (7 to 1).
+11	Encapsulation: each layer wraps the data from the layer above (data , then  segment , then  packet , then  frame , then  bits).
+12	Troubleshoot bottom-up (cable and link light first) or top-down (the application first).
+13	Here are the key facts for objective 1.1. Pause here if you want to note them down.
+14	Exam tip. MAC address = layer 2; IP address = layer 3; port number = layer 4.
+15	Exam tip. A firewall rule on port 443 works at layer 4; a URL filter works at layer 7.
+16	That is objective 1.1. Now try the quick check below. Score eighty percent to complete it.

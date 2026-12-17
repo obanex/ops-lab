@@ -1,0 +1,13 @@
+01	Security+ objective 4.1: Security techniques for computing resources.
+02	Secure baselines, hardening targets, wireless installation and security, mobile solutions, application security, sandboxing and monitoring.
+03	Secure baselines: establish (from benchmarks such as CIS), deploy (GPO, MDM, IaC) and maintain (update and check for drift).
+04	Hardening targets: mobile devices, workstations, switches, routers, cloud infrastructure, servers, ICS/SCADA, embedded systems, RTOS and IoT devices.
+05	Wireless installation: site surveys and heat maps to place APs and limit signal leaking outside.
+06	Wireless security: WPA3, AAA/RADIUS, strong cryptographic and authentication protocols (EAP-TLS).
+07	Mobile: MDM; deployment models BYOD (personal device), COPE (corporate-owned, personally enabled) and CYOD (choose your own device from an approved list); connection methods cellular, Wi-Fi, Bluetooth.
+08	Input validation (reject bad input on the server), secure cookies (Secure, HttpOnly, SameSite flags), static code analysis (check source code), code signing (prove who published code and that it is unchanged).
+09	Sandboxing: run untrusted code in isolation. Monitoring of all of the above.
+10	Here are the key facts for objective 4.1. Pause here if you want to note them down.
+11	Exam tip. Company buys the phone but lets staff use it personally: COPE.
+12	Exam tip. Best defence against injection in code: input validation.
+13	That is objective 4.1. Now try the quick check below. Score eighty percent to complete it.

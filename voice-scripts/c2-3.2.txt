@@ -1,0 +1,15 @@
+01	Core 2 objective 3.2: Troubleshoot mobile OS and app issues.
+02	Apps that will not launch, close or update, poor battery life, reboots and connectivity on phones and tablets.
+03	App fails to launch, fails to close / crashes, fails to update, slow to respond.
+04	OS fails to update (storage space, battery, compatibility).
+05	Battery life issues, randomly reboots, screen does not autorotate (rotation lock).
+06	Connectivity issues: Bluetooth, Wi-Fi, NFC.
+07	App fails to install: not enough storage, an OS version that is too old, a store or MDM restriction.
+08	Force-stop the app, restart the device, check for app and OS updates, clear the app cache/data (Android) or offload the app (iOS), reinstall the app.
+09	Free storage space; check app permissions; check battery usage by app.
+10	Connectivity: toggle the radio, forget and rejoin the network, reset network settings.
+11	Last resort: back up and factory reset.
+12	Here are the key facts for objective 3.2. Pause here if you want to note them down.
+13	Exam tip. OS update will not install? Check storage and battery level first.
+14	Exam tip. Screen will not rotate? Rotation lock.
+15	That is objective 3.2. Now try the quick check below. Score eighty percent to complete it.

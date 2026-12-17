@@ -1,0 +1,13 @@
+01	Security+ objective 4.6: Identity and access management.
+02	Provisioning, identity proofing, federation and SSO, access control models, MFA, passwords and privileged access management.
+03	Provisioning/de-provisioning accounts promptly; permission assignments and their implications (permission creep).
+04	Identity proofing: verifying someone is who they claim before giving them an account. Attestation: periodic confirmation that access is still correct.
+05	Federation: trust between organisations so one identity works across them. SSO with LDAP (directory), OAuth (delegated authorization: an app gets a token to act for you) and SAML (authentication assertions). Interoperability between systems.
+06	Mandatory (MAC: labels and clearances set by the system), discretionary (DAC: the owner decides), role-based (RBAC: by job role), rule-based (rules such as firewall or time), attribute-based (ABAC: many attributes like department, location, device), time-of-day restrictions, least privilege.
+07	MFA implementations: biometrics, hard/soft tokens, security keys (FIDO2). Factors: something you know, have, are, and somewhere you are.
+08	Passwords: length, complexity, no reuse, expiration and minimum age (stops cycling back to an old password). Password managers and passwordless sign-in (passkeys).
+09	Privileged access management: just-in-time permissions, password vaulting (admin passwords checked out from a vault and rotated), ephemeral credentials (short-lived, disappear after use).
+10	Here are the key facts for objective 4.6. Pause here if you want to note them down.
+11	Exam tip. "Allow this app to access your calendar": OAuth.
+12	Exam tip. Clearance levels like Secret/Top Secret: MAC.
+13	That is objective 4.6. Now try the quick check below. Score eighty percent to complete it.

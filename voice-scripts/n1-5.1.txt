@@ -1,0 +1,13 @@
+01	Network+ objective 5.1: The troubleshooting methodology.
+02	CompTIA’s seven-step method, with the details Network+ expects in each step.
+03	1. Identify the problem: gather information, question users, identify symptoms, determine if anything has changed, duplicate the problem if possible, and approach multiple problems individually.
+04	2. Establish a theory of probable cause: question the obvious; consider multiple approaches: top-to-bottom or bottom-to-top through the OSI model, or divide and conquer (start in the middle, for example ping).
+05	3. Test the theory to determine the cause: if confirmed, determine next steps; if not, establish a new theory or escalate.
+06	4. Establish a plan of action to resolve the problem and identify potential effects.
+07	5. Implement the solution or escalate as necessary.
+08	6. Verify full system functionality and implement preventive measures if applicable.
+09	7. Document findings, actions, outcomes and lessons learned throughout the process.
+10	Here are the key facts for objective 5.1. Pause here if you want to note them down.
+11	Exam tip. Network+ has seven steps: plan (4) and implement (5) are separate.
+12	Exam tip. Divide and conquer: start in the middle of the OSI model.
+13	That is objective 5.1. Now try the quick check below. Score eighty percent to complete it.

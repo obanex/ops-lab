@@ -1,0 +1,19 @@
+01	Core 1 objective 3.4: Storage devices and RAID.
+02	Hard drives, SSDs and their interfaces, removable storage, and the RAID levels.
+03	Hard drives: spinning platters at 5,400, 7,200, 10,000 or 15,000 RPM; faster spin = faster access. Form factors 2.5-inch (laptop) and 3.5-inch (desktop).
+04	SSDs: no moving parts, much faster, silent, more shock-resistant.
+05	SSD interfaces: SATA (about 600 MB/s max), NVMe over PCIe (several GB/s). Form factors: 2.5-inch, M.2 and the older mSATA.
+06	An M.2 slot may support SATA, NVMe or both; the key (B, M, B+M) must match. NVMe drives generally use M key.
+07	SAS (Serial Attached SCSI): enterprise drive interface for servers, faster and more reliable than SATA, supports dual ports. PCIe SSDs plug straight into an expansion slot or M.2 slot.
+08	RAID 0 (striping): fast, no redundancy; one failed drive loses everything. Minimum 2 drives.
+09	RAID 1 (mirroring): an exact copy on two drives; survives one failure; half the capacity.
+10	RAID 5 (striping with parity): minimum 3 drives; survives one failure; lose one drive's worth of capacity.
+11	RAID 6 (double parity): minimum 4 drives; survives two failures.
+12	RAID 10 (1+0, a stripe of mirrors): minimum 4 drives; fast and redundant; half the capacity.
+13	RAID is not a backup: deletion, corruption and ransomware are copied to every disk.
+14	USB flash drives, memory cards (SD, microSD), external drives and optical drives (CD, DVD, Blu-ray) for discs.
+15	Here are the key facts for objective 3.4. Pause here if you want to note them down.
+16	Exam tip. Usable RAID 5 capacity = (n − 1) × drive size.
+17	Exam tip. Most fault tolerance from 4 drives with good speed: RAID 10 (or RAID 6 for two-failure tolerance).
+18	Exam tip. RAID is never a backup.
+19	That is objective 3.4. Now try the quick check below. Score eighty percent to complete it.

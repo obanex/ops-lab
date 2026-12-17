@@ -1,0 +1,14 @@
+01	Core 2 objective 1.6: Configure Windows settings.
+02	Where common settings live in Control Panel and the Settings app.
+03	Internet Options: proxy, security zones, cookies (legacy browser settings). Devices and Printers. Programs and Features: uninstall programs, turn Windows features on or off
+04	Network and Sharing Center: adapters and sharing. System. Windows Defender Firewall. Mail (Outlook profiles). Sound. User Accounts. Device Manager
+05	Indexing Options: what Search indexes. Administrative Tools (Windows Tools)
+06	File Explorer Options: show hidden files, hide extensions (turn this off so users can spot "invoice.pdf.exe"), general and view options
+07	Power Options: sleep (RAM stays powered), hibernate (RAM saved to disk, power off), power plans, fast startup, USB selective suspend, lid close action
+08	Ease of Access (Accessibility)
+09	More power options: standby, choose what closing the lid does, and the power plans (Balanced, Power saver, High performance).
+10	System (display, sound, notifications, power), Devices / Bluetooth, Network & Internet, Personalization, Apps (default apps, startup), Accounts, Time & Language, Gaming, Privacy & Security, Windows Update.
+11	Here are the key facts for objective 1.6. Pause here if you want to note them down.
+12	Exam tip. USB device keeps disconnecting on a laptop? USB selective suspend.
+13	Exam tip. Driver change not taking effect after "Shut down"? Fast startup; use Restart.
+14	That is objective 1.6. Now try the quick check below. Score eighty percent to complete it.

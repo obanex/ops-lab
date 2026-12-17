@@ -1,0 +1,14 @@
+01	Network+ objective 1.8: Evolving use cases for modern networks.
+02	SDN and SD-WAN, VXLAN, zero trust, SASE/SSE, infrastructure as code, and IPv6 migration.
+03	SDN separates the control plane (decisions) from the data plane (forwarding) and manages the network centrally in software.
+04	SD-WAN builds a WAN over any mix of links (broadband, MPLS, 5G): transport agnostic, application aware (sends voice over the best link), zero-touch provisioning (branch devices configure themselves when plugged in) and central policy management.
+05	VXLAN carries layer 2 frames inside UDP packets across a layer 3 network (layer 2 encapsulation), with up to 16 million segments instead of 4,094 VLANs. Used for data center interconnect (DCI) and multi-tenant data centres.
+06	Zero trust architecture (ZTA): never trust because of location; every request gets policy-based authentication and authorization, with least privilege access.
+07	SASE (secure access service edge) combines SD-WAN with cloud-delivered security. SSE (security service edge) is the security part alone: secure web gateway, CASB, zero trust network access.
+08	IaC defines network and server configuration in files. Automation with playbooks/templates/reusable tasks; detects configuration drift and enforces compliance; handles upgrades; uses dynamic inventories (lists of devices pulled live from a source).
+09	Source control (for example Git): version control, a central repository, branching for changes, and conflict identification when two people change the same thing.
+10	IPv6 (128-bit) solves IPv4 address exhaustion. Compatibility: dual stack (both protocols on each device), tunneling IPv6 inside IPv4 (for example 6to4), and NAT64 (lets IPv6-only clients reach IPv4 servers).
+11	Here are the key facts for objective 1.8. Pause here if you want to note them down.
+12	Exam tip. Branch box ships to a shop and configures itself: zero-touch provisioning.
+13	Exam tip. Stretch layer 2 between data centres: VXLAN.
+14	That is objective 1.8. Now try the quick check below. Score eighty percent to complete it.

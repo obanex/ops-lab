@@ -1,0 +1,15 @@
+01	Network+ objective 1.7: IPv4 addressing and subnetting.
+02	Public and private ranges, special addresses, classes, CIDR and VLSM, and how to subnet quickly.
+03	RFC 1918 private ranges: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31), 192.168.0.0/16. Not routed on the internet.
+04	APIPA 169.254.0.0/16: self-assigned when DHCP fails. Loopback 127.0.0.0/8 (localhost, 127.0.0.1).
+05	A 1–126 (default /8). B 128–191 (/16). C 192–223 (/24). D 224–239 multicast. E 240–255 experimental.
+06	CIDR writes the mask as a prefix length: /24 = 255.255.255.0, /26 = 255.255.255.192, /30 = 255.255.255.252.
+07	Usable hosts = 2host bits − 2. /24 , then  254, /25 , then  126, /26 , then  62, /27 , then  30, /28 , then  14, /29 , then  6, /30 , then  2.
+08	Block size = 256 − the interesting mask octet. For /26 (192) the block is 64: subnets start at .0, .64, .128, .192.
+09	Example: 192.168.10.77/26 , then  network 192.168.10.64, first host .65, last host .126, broadcast .127.
+10	VLSM (variable-length subnet masking): different-size subnets from one block, for example /26 for a user LAN and /30 for point-to-point links.
+11	/31 is used for point-to-point links (no broadcast); /32 is a single host.
+12	Here are the key facts for objective 1.7. Pause here if you want to note them down.
+13	Exam tip. Find the block size, then the multiple of it at or below the address: that is the network.
+14	Exam tip. Need 50 hosts? /26 (62). Need 2 hosts on a router link? /30.
+15	That is objective 1.7. Now try the quick check below. Score eighty percent to complete it.

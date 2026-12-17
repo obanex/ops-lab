@@ -1,0 +1,14 @@
+01	Network+ objective 4.3: Security features, defences and solutions.
+02	Device hardening, NAC with port security, 802.1X and MAC filtering, key management, ACLs and filtering, and security zones.
+03	Disable unused ports and services (shut down unused switch ports, turn off Telnet and HTTP management). Change default passwords.
+04	NAC checks devices before letting them on the network (identity, patch level, antivirus) and can quarantine non-compliant ones.
+05	Port security: limit a switch port to specific or a maximum number of MAC addresses; violations shut the port or drop frames.
+06	802.1X: port-based authentication; the switch or AP (authenticator) asks a RADIUS server (authentication server) to check the device or user (supplicant) before granting access.
+07	MAC filtering: allow lists of MAC addresses; easy to bypass because MACs can be spoofed.
+08	Key management: generating, storing, rotating and revoking encryption keys and certificates securely.
+09	ACLs: permit/deny rules on routers, switches and firewalls, processed top-down with an implicit deny at the end. URL filtering and content filtering block websites or categories.
+10	Zones: trusted (internal) vs untrusted (internet). A screened subnet (DMZ) holds public-facing servers between the two.
+11	Here are the key facts for objective 4.3. Pause here if you want to note them down.
+12	Exam tip. Stop someone plugging an unknown laptop into a wall jack: 802.1X or port security.
+13	Exam tip. ACL order matters: first match wins.
+14	That is objective 4.3. Now try the quick check below. Score eighty percent to complete it.

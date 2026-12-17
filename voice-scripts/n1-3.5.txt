@@ -1,0 +1,12 @@
+01	Network+ objective 3.5: Network access and management methods.
+02	Site-to-site and client-to-site VPNs, split and full tunnels, connection methods, jump boxes and out-of-band management.
+03	Site-to-site VPN: joins two networks (offices, or an office and a cloud VPC), usually router to router with IPsec.
+04	Client-to-site VPN: one user's device joins the network. Clientless VPN runs in a web browser (TLS portal) with no installed client.
+05	Full tunnel: all the user's traffic goes through the VPN (more control and inspection). Split tunnel: only company traffic uses the VPN; internet traffic goes directly (saves bandwidth, less control).
+06	Connection methods: SSH (secure command line), a GUI (web interface), an API (automation) and the console port (direct serial or USB, works without the network).
+07	Jump box / jump host: a hardened server admins connect to first, and only from there to managed devices; centralises access and logging.
+08	In-band management uses the production network. Out-of-band management uses a separate path (management network, console server, cellular modem) that still works when the main network is down.
+09	Here are the key facts for objective 3.5. Pause here if you want to note them down.
+10	Exam tip. Reach a router when the network is down: out-of-band (console server or modem).
+11	Exam tip. Remote users saturate the VPN with video streaming: split tunnel.
+12	That is objective 3.5. Now try the quick check below. Score eighty percent to complete it.

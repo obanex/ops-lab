@@ -1,0 +1,19 @@
+01	Core 1 objective 2.2: Wireless networking technologies.
+02	Wi-Fi standards, frequencies and channels, plus Bluetooth, NFC and RFID.
+03	802.11a: 5 GHz, 54 Mbps. 802.11b: 2.4 GHz, 11 Mbps. 802.11g: 2.4 GHz, 54 Mbps
+04	802.11n (Wi-Fi 4): 2.4 and 5 GHz, MIMO, up to 600 Mbps
+05	802.11ac (Wi-Fi 5): 5 GHz only, MU-MIMO, gigabit speeds
+06	802.11ax (Wi-Fi 6 / 6E): 2.4 and 5 GHz; Wi-Fi 6E adds 6 GHz. Better in crowded places (OFDMA).
+07	802.11be (Wi-Fi 7): 2.4, 5 and 6 GHz, wider channels and multi-link operation.
+08	2.4 GHz: longer range and better through walls, but crowded and slower. Only channels 1, 6 and 11 do not overlap (in the US).
+09	5 GHz: faster, many non-overlapping channels, shorter range.
+10	6 GHz: newest and least crowded; needs Wi-Fi 6E or 7 devices.
+11	Wider channel widths (40/80/160 MHz) are faster but use more spectrum and overlap more easily. Regulations limit channels and power by country.
+12	Bluetooth: 2.4 GHz personal area network for peripherals, typically up to about 10 m.
+13	NFC: a few centimetres; payments and pairing.
+14	RFID: tags read by radio for inventory and access badges; passive tags need no battery.
+15	Here are the key facts for objective 2.2. Pause here if you want to note them down.
+16	Exam tip. Microwaves, Bluetooth and baby monitors interfere with 2.4 GHz.
+17	Exam tip. 802.11ac is the standard that is 5 GHz only.
+18	Exam tip. Need 6 GHz? Wi-Fi 6E or Wi-Fi 7.
+19	That is objective 2.2. Now try the quick check below. Score eighty percent to complete it.

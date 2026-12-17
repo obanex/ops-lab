@@ -1,0 +1,12 @@
+01	Core 2 objective 2.10: Secure SOHO wireless and wired networks.
+02	Router, wireless and firewall settings that secure a small office or home network.
+03	Change default passwords (admin account), update firmware, IP filtering, content filtering, physical placement in a secure location.
+04	Disable UPnP unless needed. Put public-facing servers in a screened subnet. Secure management access: HTTPS only, from the inside only, no remote admin from the internet.
+05	Change the default SSID (do not reveal the router model). Disabling SSID broadcast only hides the name from casual users; it is not real security.
+06	Encryption: WPA3 (or WPA2-AES) with a strong passphrase; disable WPS.
+07	Guest access on a separate network isolated from internal devices.
+08	Disable unused ports and services; only forward/map ports that are really needed, to specific internal addresses.
+09	Here are the key facts for objective 2.10. Pause here if you want to note them down.
+10	Exam tip. First thing on a new router: change the admin password.
+11	Exam tip. Visitors need internet only: guest network.
+12	That is objective 2.10. Now try the quick check below. Score eighty percent to complete it.

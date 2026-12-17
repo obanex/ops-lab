@@ -1,0 +1,13 @@
+01	Core 2 objective 4.5: Environmental impacts and controls.
+02	Safety data sheets, disposal, temperature, humidity, dust and power problems.
+03	A safety data sheet (SDS), formerly MSDS, explains how to handle, store and dispose of a product and what to do after exposure.
+04	Dispose of batteries, toner cartridges and other e-waste through approved recycling, never in general rubbish.
+05	Keep equipment within recommended temperature and humidity; low humidity raises static, high humidity causes condensation.
+06	Ensure proper ventilation and sensible equipment placement (away from heaters, windows, dust).
+07	Clean dust with compressed air (outdoors or with a vacuum to collect it) or an electronics-safe vacuum.
+08	Surge/spike: brief high voltage; use a surge suppressor. Brownout: voltage drop. Blackout: complete loss.
+09	Battery backup (UPS) handles brownouts and blackouts long enough to keep working or shut down safely.
+10	Here are the key facts for objective 4.5. Pause here if you want to note them down.
+11	Exam tip. How do I dispose of this chemical? Read the SDS.
+12	Exam tip. Server must survive a short power cut: UPS.
+13	That is objective 4.5. Now try the quick check below. Score eighty percent to complete it.

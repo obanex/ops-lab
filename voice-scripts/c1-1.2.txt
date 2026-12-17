@@ -1,0 +1,19 @@
+01	Core 1 objective 1.2: Mobile accessories and ports.
+02	Connecting phones, tablets and laptops to the things people use with them.
+03	USB-C: reversible connector used for charging (USB Power Delivery), data, video (DisplayPort alt mode) and Thunderbolt on many laptops.
+04	Lightning: Apple's older proprietary connector, replaced by USB-C on newer iPhones.
+05	Micro-USB and Mini-USB: older, smaller USB connectors on cheaper or older devices.
+06	Wireless connections: Bluetooth (personal area network), NFC (very short range) and Wi-Fi.
+07	Tethering / hotspot: share a phone’s cellular data with a laptop over USB, Bluetooth or Wi-Fi.
+08	Touch pens / styluses, headsets, speakers and webcams connect by USB or Bluetooth.
+09	Docking station: gives a laptop extra ports, monitors, network and power through one connection; often adds things the laptop lacks.
+10	Port replicator: simpler and cheaper, it copies the laptop's existing ports to one place.
+11	Trackpads and drawing pads (graphics tablets) for precise input.
+12	Track points: the small pointing stick in the middle of some laptop keyboards.
+13	Turn Bluetooth on and put the accessory in pairing (discoverable) mode.
+14	Select the device on the phone or laptop, then enter or confirm the PIN or code if asked.
+15	Test the connection. If it fails, remove ("forget") the pairing and pair again.
+16	Here are the key facts for objective 1.2. Pause here if you want to note them down.
+17	Exam tip. Bluetooth steps: enable, discoverable, select, PIN, test.
+18	Exam tip. A docking station adds; a port replicator copies.
+19	That is objective 1.2. Now try the quick check below. Score eighty percent to complete it.

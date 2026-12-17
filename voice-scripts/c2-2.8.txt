@@ -1,0 +1,15 @@
+01	Core 2 objective 2.8: Securing mobile devices.
+02	Screen locks, encryption, remote wipe and the policies that keep phones and tablets safe.
+03	Screen locks: facial recognition, fingerprint, PIN, pattern; a plain swipe offers no security.
+04	Device encryption (on by default with a passcode on modern iOS and Android) and OS updates.
+05	Failed sign-in restrictions: delays or wipe after too many attempts.
+06	Remote wipe and locator apps (Find My, Find My Device) for lost or stolen devices.
+07	Remote backup apps, antivirus/anti-malware and firewalls, and configuration profiles pushed by MDM.
+08	Patch management covers both OS updates and application updates. Endpoint security software adds antivirus, anti-malware and content filtering.
+09	BYOD (personal devices) vs corporate-owned: what the company can see and wipe differs; work profiles separate data.
+10	Profile security requirements: minimum OS version, passcode, encryption, no jailbreak/root.
+11	IoT devices: change default passwords, update firmware, put them on a separate network.
+12	Here are the key facts for objective 2.8. Pause here if you want to note them down.
+13	Exam tip. Lost phone with company data: locate, then remote wipe.
+14	Exam tip. Personal phone: wipe only the work profile.
+15	That is objective 2.8. Now try the quick check below. Score eighty percent to complete it.

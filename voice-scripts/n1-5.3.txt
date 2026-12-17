@@ -1,0 +1,13 @@
+01	Network+ objective 5.3: Troubleshoot network services.
+02	Spanning tree problems, wrong VLANs and ACLs, routing tables and default routes, DHCP exhaustion, and wrong gateways, addresses and masks.
+03	STP: a network loop (STP disabled or misconfigured) causes broadcast storms and MAC table flapping. Check root bridge selection (set the priority so the right core switch is root), port roles (root, designated, alternate/blocking) and port states (blocking, listening, learning, forwarding).
+04	Incorrect VLAN assignment: the port is in the wrong VLAN, so the device gets the wrong subnet or none.
+05	ACLs: a rule blocking legitimate traffic (check order and the implicit deny).
+06	Check the routing table for a route to the destination; a missing or wrong default route breaks internet access.
+07	Address pool exhaustion: the DHCP scope is full; new clients get APIPA. Shorten leases or enlarge the scope.
+08	Incorrect default gateway: local traffic works but remote does not. Incorrect IP address or duplicate IP address: intermittent or no connectivity, address conflict warnings.
+09	Incorrect subnet mask: the host thinks some local addresses are remote (or the reverse), so some hosts are unreachable.
+10	Here are the key facts for objective 5.3. Pause here if you want to note them down.
+11	Exam tip. New guests get 169.254 addresses but existing users are fine: DHCP pool exhausted.
+12	Exam tip. Network grinds to a halt after someone adds a cable between two switches: loop.
+13	That is objective 5.3. Now try the quick check below. Score eighty percent to complete it.

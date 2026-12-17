@@ -1,0 +1,13 @@
+01	Security+ objective 4.3: Vulnerability management.
+02	Finding, analysing, responding to, validating and reporting vulnerabilities.
+03	Vulnerability scans; application security: static analysis (source code), dynamic analysis (the running app), package monitoring (vulnerable libraries).
+04	Threat feeds: OSINT (open-source intelligence), proprietary/third-party, information-sharing organizations (ISACs), and the dark web.
+05	Penetration testing, responsible disclosure programs and bug bounties, and system/process audits.
+06	Confirm findings: false positive (reported but not real) vs false negative (real but missed, the more dangerous).
+07	Prioritize with CVSS (severity score 0–10) and CVE (unique ID for a known vulnerability), vulnerability classification, exposure factor, environmental variables, industry/organizational impact and risk tolerance.
+08	Response: patching, insurance, segmentation, compensating controls, exceptions and exemptions (documented, approved acceptance).
+09	Validation: rescanning, audit, verification. Then reporting.
+10	Here are the key facts for objective 4.3. Pause here if you want to note them down.
+11	Exam tip. CVE names it, CVSS scores it.
+12	Exam tip. After patching, rescan to validate.
+13	That is objective 4.3. Now try the quick check below. Score eighty percent to complete it.

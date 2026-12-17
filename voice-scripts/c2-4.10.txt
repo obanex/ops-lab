@@ -1,0 +1,14 @@
+01	Core 2 objective 4.10: Basic AI concepts.
+02	How AI is built into apps, acceptable use, its limits, and public vs private AI.
+03	Application integration: AI assistants inside office apps, help desks, search, coding tools and operating systems.
+04	Organisations set an appropriate use policy: which tools are approved and what data may be entered.
+05	Plagiarism: presenting AI output as your own original work may break school or company rules; check and credit sources.
+06	Bias: output reflects biases in the training data.
+07	Hallucinations: confident but false or made-up answers.
+08	Accuracy: always verify AI output before acting on it, especially commands and configuration changes.
+09	Public AI tools may keep or use what you type; never paste confidential, personal or customer data into an unapproved tool.
+10	Private (enterprise) AI keeps data within agreed boundaries. Consider data security, the data source (what the model was trained on or can access) and data privacy.
+11	Here are the key facts for objective 4.10. Pause here if you want to note them down.
+12	Exam tip. Never paste customer data into an unapproved public AI tool.
+13	Exam tip. Always test an AI-suggested command before running it on production.
+14	That is objective 4.10. Now try the quick check below. Score eighty percent to complete it.

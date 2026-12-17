@@ -1,0 +1,12 @@
+01	Security+ objective 5.5: Audits and assessments.
+02	Attestation, internal and external audits, and penetration testing types and reconnaissance.
+03	Attestation: a formal statement (often by an auditor) that controls are in place.
+04	Internal: compliance checks, an audit committee and self-assessments.
+05	External: regulatory audits, examinations, assessments and independent third-party audits.
+06	Types: physical (try to get into buildings), offensive (red team: attack), defensive (blue team: defend), integrated (purple team: both working together).
+07	Knowledge given to testers: known environment (full information, white box), partially known (grey box), unknown environment (no information, black box).
+08	Reconnaissance: passive (gather public information without touching the target: OSINT, DNS records) vs active (interact with the target: port scans).
+09	Here are the key facts for objective 5.5. Pause here if you want to note them down.
+10	Exam tip. Testers get network diagrams and source code: known environment.
+11	Exam tip. Searching LinkedIn and DNS records: passive reconnaissance.
+12	That is objective 5.5. Now try the quick check below. Score eighty percent to complete it.

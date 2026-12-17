@@ -1,0 +1,16 @@
+01	Core 1 objective 3.3: Installing RAM.
+02	Picking and fitting the right memory: generations, modules, channels and ECC.
+03	DDR3, DDR4, DDR5 are not interchangeable: the notch is in a different place and voltages differ.
+04	DIMM for desktops and servers, SODIMM for laptops and small PCs.
+05	DDR5 puts power management on the module and splits each module into two sub-channels.
+06	Single, dual, triple and quad channel: install matched modules in the slots the motherboard manual names (often colour-coded) to get the extra bandwidth.
+07	Mismatched speeds run at the speed of the slowest module.
+08	A 32-bit OS can address only about 4 GB of RAM; use a 64-bit OS for more.
+09	Virtual memory (the page file) uses disk space when RAM runs out; heavy paging makes a PC slow.
+10	ECC (error-correcting code) RAM detects and fixes single-bit errors; used in servers and workstations, and needs a board and CPU that support it.
+11	Registered/buffered memory is also server memory. Do not mix ECC and non-ECC.
+12	Install: ESD protection, line up the notch, open the clips, press firmly until the clips lock. Confirm the full amount in the BIOS/UEFI and the OS.
+13	Here are the key facts for objective 3.3. Pause here if you want to note them down.
+14	Exam tip. RAM installed but not all shown? 32-bit OS, a bad module or wrong slots.
+15	Exam tip. Server memory errors corrected silently? That is ECC.
+16	That is objective 3.3. Now try the quick check below. Score eighty percent to complete it.

@@ -1,0 +1,12 @@
+01	Security+ objective 5.1: Effective security governance.
+02	Guidelines, policies, standards and procedures, external considerations, governance structures, and data roles.
+03	Guidelines: recommended practice, optional. Policies: high-level mandatory rules: AUP, information security, business continuity, disaster recovery, incident response, SDLC, change management.
+04	Standards: specific mandatory requirements: password, access control, physical security, encryption.
+05	Procedures: step-by-step how-to: change management, onboarding/offboarding, playbooks (steps for a specific incident type).
+06	External considerations: regulatory, legal, industry, local/regional, national and global. Documents need monitoring and revision.
+07	Governance structures: boards, committees, government entities; centralized (one group decides) or decentralized (business units decide).
+08	Owner: senior person accountable for the data. Controller: decides why and how personal data is processed. Processor: processes it on the controller’s behalf. Custodian/steward: day-to-day care (backups, access, quality).
+09	Here are the key facts for objective 5.1. Pause here if you want to note them down.
+10	Exam tip. "Passwords must be at least 14 characters": standard.
+11	Exam tip. A payroll company processing your staff data: processor; you are the controller.
+12	That is objective 5.1. Now try the quick check below. Score eighty percent to complete it.

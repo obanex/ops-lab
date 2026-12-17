@@ -1,0 +1,13 @@
+01	Security+ objective 3.4: Resilience and recovery.
+02	High availability, recovery sites, platform diversity, continuity, capacity planning, testing, backups and power.
+03	Load balancing spreads work across active servers; clustering groups servers that act as one, with failover.
+04	Sites: hot (ready immediately), warm (equipment, needs data), cold (space only); geographic dispersion keeps sites far apart.
+05	Platform diversity (different OSs/vendors so one flaw does not take everything) and multi-cloud systems.
+06	Continuity of operations plans; capacity planning for people, technology and infrastructure.
+07	Testing: tabletop exercises, fail over tests, simulation, parallel processing (run the backup site alongside production to compare).
+08	Backups: onsite/offsite, frequency, encryption, snapshots, tested recovery, replication (copy data continuously to another site) and journaling (log changes so they can be replayed).
+09	Power: UPS (short-term battery, bridges the gap) and generators (long-term power once started).
+10	Here are the key facts for objective 3.4. Pause here if you want to note them down.
+11	Exam tip. UPS keeps you running until the generator starts.
+12	Exam tip. Run the DR site alongside production to compare results: parallel processing.
+13	That is objective 3.4. Now try the quick check below. Score eighty percent to complete it.

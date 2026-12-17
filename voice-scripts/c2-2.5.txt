@@ -1,0 +1,13 @@
+01	Core 2 objective 2.5: Social engineering, threats and vulnerabilities.
+02	The tricks attackers use on people, common attacks and the weaknesses they exploit.
+03	Phishing (email), spear phishing (targeted at a person), whaling (targeting executives), vishing (voice calls), smishing (SMS), QR code phishing.
+04	Shoulder surfing (watching a screen or keypad), tailgating (following someone through a door), impersonation (pretending to be IT, a courier, a manager), dumpster diving (searching rubbish).
+05	Business email compromise (BEC): a real or spoofed executive or supplier mailbox asks for payments or data.
+06	DoS / DDoS (overwhelming a service; DDoS from many machines), evil twin (fake Wi-Fi with a real name), zero-day (unknown, unpatched flaw), spoofing (faking an address or identity), on-path (intercepting traffic between two parties).
+07	Password attacks: brute force (every combination) and dictionary (common words).
+08	Insider threat, SQL injection (malicious database commands in input), cross-site scripting (XSS) (malicious script injected into a website), supply chain attacks (compromised vendors or software updates).
+09	Non-compliant systems, unpatched systems, unprotected systems (missing antivirus or firewall), EOL operating systems, and unmanaged BYOD devices.
+10	Here are the key facts for objective 2.5. Pause here if you want to note them down.
+11	Exam tip. Targeted at the CEO = whaling.
+12	Exam tip. Same SSID as the café but a different, stronger signal = evil twin.
+13	That is objective 2.5. Now try the quick check below. Score eighty percent to complete it.

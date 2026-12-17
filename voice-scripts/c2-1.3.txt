@@ -1,0 +1,17 @@
+01	Core 2 objective 1.3: Windows editions and their features.
+02	What separates Home, Pro, Pro for Workstations and Enterprise/Education.
+03	Home: for consumers. No domain join, no Group Policy Editor, no BitLocker (device encryption only on some hardware), can connect out with Remote Desktop but cannot host it.
+04	Pro: adds domain join (Active Directory and Entra ID), gpedit.msc, BitLocker, Remote Desktop host and Hyper-V.
+05	Pro for Workstations: high-end hardware, more CPUs and RAM, ReFS.
+06	Enterprise and Education: volume licensing with extra security and management features.
+07	Windows 10 editions: Home, Pro, Pro for Workstations, Enterprise. Windows 11 editions: Home, Pro, Enterprise.
+08	N versions (sold in Europe) leave out media apps such as Media Player; install the Media Feature Pack if an app needs them.
+09	Workgroup: each PC manages its own accounts. Domain: central accounts and policies.
+10	RAM support differs by edition (Home supports up to 128 GB; Pro far more).
+11	Upgrading Home to Pro is done with a product key or Microsoft Store purchase; no reinstall needed.
+12	Windows 11 requirements: 64-bit CPU on the supported list, 4 GB RAM, 64 GB storage, TPM 2.0, UEFI with Secure Boot.
+13	Desktop styles differ: Windows 11 centres the taskbar and redesigns Start and Settings.
+14	Upgrade paths: an in-place upgrade keeps apps and files where the edition and hardware allow it; otherwise a clean install.
+15	Here are the key facts for objective 1.3. Pause here if you want to note them down.
+16	Exam tip. Cannot join the domain or remote into the PC? Check for Home edition.
+17	That is objective 1.3. Now try the quick check below. Score eighty percent to complete it.

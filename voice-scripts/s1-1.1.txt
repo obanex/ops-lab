@@ -1,0 +1,13 @@
+01	Security+ objective 1.1: Types of security controls.
+02	Control categories (technical, managerial, operational, physical) and control types (preventive to directive).
+03	Technical (logical): enforced by systems: firewalls, encryption, MFA, antivirus.
+04	Managerial (administrative): decisions and oversight: policies, risk assessments, security planning.
+05	Operational: carried out by people day to day: security awareness training, guards’ patrols, configuration management.
+06	Physical: protect the physical world: fences, locks, bollards, badge readers.
+07	Preventive: stops an incident (firewall rule, door lock). Deterrent: discourages it (warning signs, visible cameras, lighting).
+08	Detective: finds it during or after (IDS, log review, motion sensors). Corrective: fixes the damage (restoring from backup, patching after an incident).
+09	Compensating: an alternative when the normal control is not possible (isolating a system that cannot be patched). Directive: tells people what to do (policies, "authorised staff only" signs).
+10	Here are the key facts for objective 1.1. Pause here if you want to note them down.
+11	Exam tip. One control can be two things: a locked door is physical (category) and preventive (type).
+12	Exam tip. Cannot patch it, so you isolate it: compensating.
+13	That is objective 1.1. Now try the quick check below. Score eighty percent to complete it.

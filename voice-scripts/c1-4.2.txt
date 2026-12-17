@@ -1,0 +1,18 @@
+01	Core 1 objective 4.2: Cloud computing concepts.
+02	Cloud service models, deployment models and the features that make the cloud useful.
+03	IaaS (infrastructure): you rent virtual machines, storage and networks; you manage the OS and everything above it.
+04	PaaS (platform): the provider runs the OS and runtime; you deploy your code and data.
+05	SaaS (software): finished applications used over the internet (webmail, Microsoft 365, CRM); the provider manages everything.
+06	Public: shared provider infrastructure (AWS, Azure, Google Cloud). Private: used by one organisation only.
+07	Hybrid: a mix of public and private (or on-premises) working together. Community: shared by organisations with common needs, for example several hospitals.
+08	Shared resources and multitenancy: many customers on the same hardware, kept apart logically.
+09	Metered utilization: pay for what you use. Rapid elasticity: scale up and down quickly with demand.
+10	High availability: redundancy across zones and regions. File synchronization: files sync across devices.
+11	Cloud-hosted desktops: VDI in the cloud (Desktop as a Service).
+12	Shared vs dedicated resources: most cloud servers share hardware with other customers; dedicated hosts are reserved for one customer (for compliance or licensing), at a higher price.
+13	Metered billing often includes ingress/egress: data coming in is usually free, data going out (egress) is often charged per GB.
+14	Availability: spread across zones and regions so a failure does not take the service down.
+15	Here are the key facts for objective 4.2. Pause here if you want to note them down.
+16	Exam tip. Who patches the OS? IaaS: you. PaaS and SaaS: the provider.
+17	Exam tip. Holiday traffic spike handled automatically = rapid elasticity.
+18	That is objective 4.2. Now try the quick check below. Score eighty percent to complete it.

@@ -1,0 +1,22 @@
+01	Core 1 objective 3.5: Motherboards, CPUs and add-on cards.
+02	Form factors, slots and headers, firmware settings, CPU features, expansion cards and cooling.
+03	Form factors: ATX (full size), microATX (smaller, fewer slots), mini-ITX (very small, one slot). The case and power supply must match.
+04	Slots and connectors: PCIe (x1, x4, x16 for graphics), legacy PCI, M.2, SATA, 24-pin and 8-pin CPU power, and front-panel, fan and USB headers.
+05	Multisocket boards hold more than one CPU (servers).
+06	CPU socket types must match: Intel uses LGA sockets (pins on the board); AMD used PGA (pins on the CPU, AM4) and now LGA too (AM5). A CPU only fits a board with its socket and a supporting chipset.
+07	Boot order and boot options, USB port permissions, fan curves and temperature alarms.
+08	Secure Boot: only signed boot loaders run. TPM: a chip that stores keys (BitLocker, Windows 11 needs TPM 2.0).
+09	Supervisor/boot passwords, virtualization support (Intel VT-x / AMD-V), and firmware updates (flashing) to fix bugs or support new CPUs.
+10	An HSM (hardware security module) is a dedicated device that stores and uses encryption keys, usually for servers.
+11	The CMOS battery keeps the clock and settings; when it dies, the date and time reset.
+12	A BIOS password protects the firmware settings; a boot password is needed before the PC starts at all. Temperature monitoring shows CPU and system temperatures and can raise alarms.
+13	Architectures: x86/x64 (Intel, AMD) and ARM (phones, tablets, Apple silicon, some laptops); software must suit the architecture.
+14	Multicore, hyperthreading/SMT (two threads per core) and virtualization support (must be enabled for hypervisors).
+15	Cooling: heat sink with thermal paste or pads, fans, or liquid cooling. Reapply paste whenever the cooler is removed.
+16	Core configurations: number of cores and threads, and on newer CPUs a mix of performance and efficiency cores.
+17	Graphics cards (PCIe x16, often need extra power), sound cards, capture cards (video input for streaming), NICs and storage controllers.
+18	Here are the key facts for objective 3.5. Pause here if you want to note them down.
+19	Exam tip. Hypervisor says virtualization not supported? Enable VT-x/AMD-V in UEFI.
+20	Exam tip. Clock resets every time the PC is unplugged? Replace the CMOS battery.
+21	Exam tip. Overheating after a cooler was refitted? Thermal paste.
+22	That is objective 3.5. Now try the quick check below. Score eighty percent to complete it.

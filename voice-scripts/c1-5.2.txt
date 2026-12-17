@@ -1,0 +1,17 @@
+01	Core 1 objective 5.2: Troubleshoot drives and RAID arrays.
+02	Recognising failing drives and broken arrays, and what to do about them.
+03	Clicking or grinding: mechanical failure of a hard drive. Back up immediately.
+04	Bootable device not found: wrong boot order, failed drive, disconnected cable or damaged boot sector.
+05	Data loss or corruption, extended read/write times and low IOPS: a failing drive, a nearly full drive or a bad cable.
+06	SMART failure warnings: the drive's self-monitoring predicts failure; replace it soon.
+07	Missing drives in the OS: unpartitioned or not initialised (check Disk Management), a cable, or a controller setting.
+08	LED status indicators on drives and servers show activity, failure (often amber) and rebuild.
+09	Degraded array: one drive has failed in a redundant array; replace it promptly and let it rebuild.
+10	RAID failure: more drives failed than the level tolerates, or a controller failure; restore from backup.
+11	Use the RAID controller utility (or OS tools) to check status; keep spares and up-to-date firmware.
+12	Array missing: the controller or OS no longer sees the array at all; check the controller, cables and its configuration (do not initialise the disks, which erases them).
+13	Audible alarms: many RAID controllers beep when an array is degraded or a drive fails.
+14	Here are the key facts for objective 5.2. Pause here if you want to note them down.
+15	Exam tip. Any sign of a failing drive: back up first.
+16	Exam tip. New drive not visible? Initialise and partition it in Disk Management.
+17	That is objective 5.2. Now try the quick check below. Score eighty percent to complete it.

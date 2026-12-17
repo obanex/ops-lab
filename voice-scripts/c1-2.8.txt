@@ -1,0 +1,14 @@
+01	Core 1 objective 2.8: Networking tools.
+02	The hand tools and testers for building and fixing cabling and Wi-Fi.
+03	Cable stripper: removes the outer jacket without nicking the wires.
+04	Crimper: attaches RJ45 (or RJ11) connectors to the end of a cable.
+05	Punchdown tool: seats wires into a patch panel or keystone jack (110 block).
+06	Cable tester: checks continuity and wiring order (opens, shorts, crossed pairs).
+07	Toner probe (tone generator and probe): finds which cable in a bundle or wall plate is which.
+08	Loopback plug: sends a port's output back into itself to test the NIC or switch port.
+09	Wi-Fi analyzer: shows nearby networks, signal strength and channel use, for choosing channels and finding interference.
+10	Network tap: copies traffic from a link to a monitoring device without disturbing it.
+11	Here are the key facts for objective 2.8. Pause here if you want to note them down.
+12	Exam tip. Unlabelled wall jacks? Toner probe.
+13	Exam tip. Terminating at a patch panel? Punchdown, not crimper.
+14	That is objective 2.8. Now try the quick check below. Score eighty percent to complete it.

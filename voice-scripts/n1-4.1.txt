@@ -1,0 +1,17 @@
+01	Network+ objective 4.1: Basic network security concepts.
+02	Encryption and certificates, identity and access management, geofencing, physical security, deception, security terms, compliance and segmentation.
+03	Encryption protects data in transit (TLS, IPsec, SSH) and data at rest (encrypted disks and databases).
+04	Certificates bind a public key to an identity. A PKI (public key infrastructure) issues and trusts them through certificate authorities; self-signed certificates are not trusted by others by default.
+05	IAM authentication: MFA, SSO, RADIUS (network access, UDP), LDAP (directory queries), SAML (SSO assertions between identity provider and app), TACACS+ (device admin, TCP, encrypts all) and time-based authentication (TOTP codes, or allowing sign-in only at certain times).
+06	Authorization: least privilege and role-based access control.
+07	Geofencing: allow or block access based on location (for example only from inside the country or building).
+08	Physical: cameras and locks.
+09	Deception: a honeypot is a decoy system; a honeynet is a network of them. They attract attackers and reveal their methods.
+10	Vulnerability: a weakness. Threat: something that could exploit it. Exploit: the method or code that does. Risk: likelihood × impact.
+11	CIA triad: confidentiality (only the right people see it), integrity (not altered), availability (there when needed).
+12	Compliance: data locality (data must stay in a country or region), PCI DSS (card payments), GDPR (EU personal data).
+13	Separate IoT/IIoT, SCADA/ICS/OT (industrial systems), guest and BYOD devices from the main network to limit what an attacker can reach.
+14	Here are the key facts for objective 4.1. Pause here if you want to note them down.
+15	Exam tip. Browser warns about a certificate on an internal device: often self-signed.
+16	Exam tip. Integrity = not altered (hashing, signatures). Availability = up (redundancy, DDoS protection).
+17	That is objective 4.1. Now try the quick check below. Score eighty percent to complete it.

@@ -1,0 +1,14 @@
+01	Network+ objective 3.1: Organizational processes and procedures.
+02	Network documentation, life-cycle management, change management and configuration management.
+03	Physical diagrams show where things are (racks, rooms, cable runs); logical diagrams show how traffic flows (subnets, VLANs, routing).
+04	Rack diagrams (what is in each U), cable maps (which port goes where), and network diagrams at layer 1 (cabling), layer 2 (switches, VLANs) and layer 3 (IP subnets, routers).
+05	Asset inventory: hardware, software, licensing and warranty support. IPAM (IP address management): tracks subnets and address use.
+06	SLA (service-level agreement): promised uptime and response times. Wireless survey / heat map: measured signal strength across a site.
+07	End of life (EOL): no longer sold. End of support (EOS): no more patches or help; replace before this.
+08	Software management: patches and bug fixes, operating system upgrades and firmware updates. Decommissioning: wipe configs and data, update inventory, dispose securely.
+09	Change management: changes go through a tracked request (service request) with approval, testing, a rollback plan and a maintenance window.
+10	Configuration management: the production configuration (what is running), a backup configuration (saved copies), and a baseline/golden configuration (the approved standard to compare against and restore).
+11	Here are the key facts for objective 3.1. Pause here if you want to note them down.
+12	Exam tip. Need to know which VLANs and subnets exist: logical diagram.
+13	Exam tip. Device no longer receives security patches: end of support.
+14	That is objective 3.1. Now try the quick check below. Score eighty percent to complete it.

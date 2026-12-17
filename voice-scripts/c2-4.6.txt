@@ -1,0 +1,17 @@
+01	Core 2 objective 4.6: Prohibited content, privacy, licensing and policy.
+02	Incident response, licences and regulated data.
+03	If you find prohibited content or evidence of a crime: do not investigate further yourself; inform management (and law enforcement as necessary).
+04	Preserve evidence: keep a chain of custody (who handled it, when and why); make a copy of the drive to protect data integrity; document everything.
+05	Collect evidence in order of volatility: the most short-lived first (CPU cache and RAM, then running processes and network connections, then disk, then backups and archives).
+06	DRM (digital rights management) and EULA (end-user licence agreement).
+07	Use only valid, non-expired licences; personal-use licences are not for business; corporate licences (volume, per-seat, subscription).
+08	Open-source licences allow use and change of source code, with conditions.
+09	A perpetual licence is paid once and never expires (though updates may need a support contract); subscriptions must be renewed.
+10	Credit card data (PCI DSS), government-issued personal information, PII (personally identifiable information) and healthcare data (for example HIPAA in the US).
+11	Data retention requirements: keep some records for a set time, and delete them when no longer allowed.
+12	NDA (non-disclosure agreement): one side promises to keep information confidential; an MNDA (mutual NDA) binds both sides.
+13	Acceptable use policy (AUP): what users may and may not do with company systems.
+14	Regulatory and business compliance: for example splash screens (log-on banners) that warn users of monitoring and authorised use before they sign in.
+15	Here are the key facts for objective 4.6. Pause here if you want to note them down.
+16	Exam tip. Found illegal content on a PC? Stop, report to management, preserve evidence.
+17	That is objective 4.6. Now try the quick check below. Score eighty percent to complete it.

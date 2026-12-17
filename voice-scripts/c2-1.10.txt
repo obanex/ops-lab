@@ -1,0 +1,12 @@
+01	Core 2 objective 1.10: Install applications to meet requirements.
+02	Checking hardware and OS requirements, how software is delivered, and the impact of installing it.
+03	CPU (32-bit or 64-bit, ARM or x64), RAM, storage, and graphics: dedicated vs integrated GPU, and VRAM for design and video tools.
+04	External hardware tokens (licence dongles) for some professional software.
+05	A 64-bit OS runs 32-bit and 64-bit apps; a 32-bit OS cannot run 64-bit apps.
+06	Physical media vs downloadable installers; ISO files can be mounted as a virtual drive.
+07	App stores, image deployment, and centrally managed installs (MDM, Intune, Group Policy).
+08	On the device (performance, conflicts, security), the network (bandwidth, ports), operations (support, training) and the business (licensing, cost, compliance).
+09	Only install from trusted sources and check licence terms before installing.
+10	Here are the key facts for objective 1.10. Pause here if you want to note them down.
+11	Exam tip. 64-bit installer fails on an old PC? Check whether the OS is 32-bit.
+12	That is objective 1.10. Now try the quick check below. Score eighty percent to complete it.

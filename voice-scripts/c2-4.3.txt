@@ -1,0 +1,14 @@
+01	Core 2 objective 4.3: Workstation backup and recovery.
+02	Backup types, rotation schemes, testing and the ways to restore.
+03	Full: everything; slowest backup, fastest restore.
+04	Incremental: changes since the last backup of any kind; fastest backup; restore needs the full plus every incremental.
+05	Differential: changes since the last full; grows each day; restore needs the full plus the latest differential.
+06	Synthetic full: a full backup built from the last full and later incrementals, without re-reading the source.
+07	3-2-1 rule: 3 copies of data, on 2 different media, with 1 offsite (and ideally one offline or immutable against ransomware).
+08	Onsite vs offsite copies. Grandfather-father-son (GFS): daily (son), weekly (father) and monthly (grandfather) backups kept for different periods.
+09	Restore in place (overwrite the original) or to an alternative location (safer, compare first).
+10	Test backups regularly by actually restoring; an untested backup may not work.
+11	Here are the key facts for objective 4.3. Pause here if you want to note them down.
+12	Exam tip. Fastest restore with only two sets: full + differential.
+13	Exam tip. Fastest nightly backup: incremental.
+14	That is objective 4.3. Now try the quick check below. Score eighty percent to complete it.

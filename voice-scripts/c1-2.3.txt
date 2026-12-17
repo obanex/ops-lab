@@ -1,0 +1,21 @@
+01	Core 1 objective 2.3: Services provided by networked hosts.
+02	The servers and appliances on a network, and what each one is for.
+03	DNS server: turns names into IP addresses. DHCP server: hands out IP settings automatically.
+04	File server and print server: shared storage and shared printers with permissions and queues.
+05	Mail server: sends and stores email (SMTP, IMAP/POP3).
+06	Syslog server: collects log messages from many devices in one place.
+07	Web server: serves websites and web apps (HTTP/HTTPS).
+08	AAA server (authentication, authorization, accounting): RADIUS or TACACS+ for network sign-in.
+09	Database server: stores and serves structured data to applications (for example SQL Server, MySQL).
+10	NTP server (Network Time Protocol, UDP 123): keeps every device’s clock in sync; sign-in (Kerberos), logs and certificates all depend on correct time.
+11	Spam gateway: filters email before it reaches users.
+12	Unified threat management (UTM): one box with firewall, IPS, antivirus, content filtering and VPN.
+13	Load balancer: spreads requests across several servers for performance and availability.
+14	Proxy server: makes requests on behalf of clients; can cache, filter content and hide internal addresses.
+15	SCADA / ICS: control systems for factories and utilities; often old, hard to patch, so keep them isolated.
+16	IoT devices (cameras, thermostats, smart speakers): put them on their own network segment and change default passwords.
+17	Here are the key facts for objective 2.3. Pause here if you want to note them down.
+18	Exam tip. "Collect logs from all switches in one place" = syslog.
+19	Exam tip. "Spread web traffic across servers" = load balancer.
+20	Exam tip. Old industrial controllers? Isolate them.
+21	That is objective 2.3. Now try the quick check below. Score eighty percent to complete it.

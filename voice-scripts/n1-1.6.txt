@@ -1,0 +1,12 @@
+01	Network+ objective 1.6: Network topologies, architectures and types.
+02	Mesh, star, hybrid and point-to-point; spine and leaf; the three-tier model and collapsed core; north-south and east-west traffic.
+03	Star / hub and spoke: everything connects to a central switch or site; simple, but the centre is a single point of failure.
+04	Mesh: many paths between nodes (full or partial); very resilient, more cabling or links. Hybrid: a mix. Point to point: one link between two endpoints.
+05	Three-tier hierarchical: core (fast backbone), distribution (routing, policy, aggregation), access (where users and devices connect).
+06	Collapsed core: core and distribution combined in one layer; common in smaller campuses.
+07	Spine and leaf: data-centre design where every leaf (top-of-rack) switch connects to every spine switch; any server is the same number of hops from any other, giving predictable latency.
+08	North-south: traffic entering or leaving the data centre (clients to servers, internet). East-west: traffic between servers inside the data centre.
+09	Here are the key facts for objective 1.6. Pause here if you want to note them down.
+10	Exam tip. Lots of server-to-server traffic in a data centre: spine and leaf.
+11	Exam tip. Small campus, two layers: collapsed core.
+12	That is objective 1.6. Now try the quick check below. Score eighty percent to complete it.

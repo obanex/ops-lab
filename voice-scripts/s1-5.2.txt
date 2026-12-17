@@ -1,0 +1,16 @@
+01	Security+ objective 5.2: The risk management process.
+02	Identifying, assessing and analysing risk, the risk register, appetite and tolerance, strategies, reporting and business impact analysis.
+03	Risk identification, then risk assessment: ad hoc, recurring, one-time or continuous.
+04	The risk register lists risks with key risk indicators (KRIs: early-warning metrics), risk owners and a risk threshold.
+05	Qualitative (high/medium/low, likelihood and impact) vs quantitative (money).
+06	SLE = asset value × exposure factor (the % lost in one event). ARO = how many times a year it happens. ALE = SLE × ARO.
+07	Example: a $200,000 server, EF 25% , then  SLE $50,000; expected every 2 years (ARO 0.5) , then  ALE $25,000 a year.
+08	Probability, likelihood and impact.
+09	Risk appetite (how much risk the organisation is willing to pursue): expansionary, conservative or neutral. Risk tolerance: how much deviation is acceptable.
+10	Strategies: transfer (insurance, outsourcing), accept (with an exemption or exception), avoid (stop the activity), mitigate (add controls).
+11	Risk reporting to leadership.
+12	Business impact analysis: RTO, RPO, MTTR, MTBF.
+13	Here are the key facts for objective 5.2. Pause here if you want to note them down.
+14	Exam tip. ALE = SLE × ARO. SLE = AV × EF.
+15	Exam tip. Buying cyber insurance: transfer.
+16	That is objective 5.2. Now try the quick check below. Score eighty percent to complete it.

@@ -1,0 +1,9 @@
+01	Security+ objective 5.6: Security awareness practices.
+02	Phishing programmes, recognising anomalous behaviour, user training topics, and running an awareness programme.
+03	Run phishing campaigns (simulations), teach staff to recognise a phishing attempt (urgency, odd sender, mismatched links), and make responding to reported suspicious messages fast and easy.
+04	Recognise behaviour that is risky (deliberately unsafe), unexpected (unusual for that person or role) or unintentional (mistakes, such as emailing the wrong person).
+05	Policy/handbooks, situational awareness, insider threat, password management, removable media and cables (malicious USB drives and charging cables), social engineering, operational security (not revealing sensitive details), and hybrid/remote work environments.
+06	Reporting and monitoring: initial and recurring training and metrics (click rates, report rates). Development of the content and execution of the programme.
+07	Here are the key facts for objective 5.6. Pause here if you want to note them down.
+08	Exam tip. Measure success by more reports, not only fewer clicks.
+09	That is objective 5.6. Now try the quick check below. Score eighty percent to complete it.

@@ -36,6 +36,12 @@ and scored against the 720 pass mark. All exam tracks run on one engine, `exampr
 set, a quantitative risk calculation, incident response order, access control models and a business email compromise) and a
 90-question mock weighted 12/22/18/28/20 and scored against the 750 pass mark.
 
+**Video lessons.** Every exam-prep lesson has a video-style player (`video.js`) above the written lesson: slides built from the
+lesson text reveal one line at a time, with chapters, seeking, speed, captions and full screen. Narration is the author's own
+(cloned) voice: `node tools/voice-scripts.mjs` exports every line to `voice-scripts/` (one file per lesson plus `all.tsv`);
+save each line as `audio/<lesson id>/<NN>.mp3` and add the lesson to `audio/manifest.json` with its line count. Lessons without
+audio play silently at a reading pace.
+
 **Cases.** Forty incidents, each a simulated machine with something wrong. You get a ticket and a
 terminal; the checklist is evaluated against the machine's live state after every command, so a fix
 only counts if it actually works. There are **40 cases, ten per track**, in **eight levels of five**: every five you solve, in any
@@ -209,6 +215,7 @@ Then open <http://localhost:8000>.
 | `pm.js` | The project tools, the course page and lesson screen |
 | `aplus-c1a.js` … `aplus-c2c.js` | A+ content: one entry per exam objective with its lesson and practice questions (Core 1 and Core 2) |
 | `aplus-pbq.js` | The 23 A+ performance-based questions |
+| `video.js` | The video lesson player; `tools/voice-scripts.mjs` exports its narration scripts |
 | `examprep.js` | The exam-prep engine: track page, lessons and quick checks, practice drills, mock exams and the PBQ simulator |
 | `aplus.js` | The A+ track's config (exams, domains, weights, pass marks) |
 | `netplus-1.js`, `netplus-2.js` | Network+ content: one entry per N10-009 objective with its lesson and practice questions |

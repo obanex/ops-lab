@@ -1,0 +1,14 @@
+01	Core 2 objective 2.3: Wireless security protocols and authentication.
+02	WPA2 and WPA3, TKIP and AES, and RADIUS, TACACS+, Kerberos and MFA.
+03	WPA2: uses AES (CCMP). Still common. WPA2-Personal uses a shared passphrase (PSK).
+04	WPA3: the current standard. SAE replaces the PSK handshake (resists offline password guessing), forward secrecy, stronger Enterprise mode.
+05	TKIP: old WPA encryption, weak; avoid. AES: strong; always choose it. (WEP is broken.)
+06	Personal = one shared passphrase; Enterprise = each user signs in with their own credentials via 802.1X and a RADIUS server.
+07	RADIUS: central authentication for Wi-Fi, VPN and network access; UDP; encrypts only the password.
+08	TACACS+: Cisco-designed, TCP, encrypts the whole session, separates authentication, authorization and accounting; common for administering network devices.
+09	Kerberos: ticket-based authentication used by Active Directory domains; needs accurate time.
+10	Multifactor: adding another factor to Wi-Fi or VPN sign-in.
+11	Here are the key facts for objective 2.3. Pause here if you want to note them down.
+12	Exam tip. Each employee signs in to Wi-Fi with their own account: WPA2/WPA3-Enterprise with RADIUS.
+13	Exam tip. Kerberos failures after a clock problem: check time sync.
+14	That is objective 2.3. Now try the quick check below. Score eighty percent to complete it.

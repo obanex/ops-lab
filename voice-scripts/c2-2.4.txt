@@ -1,0 +1,14 @@
+01	Core 2 objective 2.4: Malware: types, detection, removal and prevention.
+02	Recognise each type of malware and the tools that find, remove and prevent it.
+03	Virus: attaches to files, spreads when run. Boot sector virus: infects the boot record. Trojan: disguised as legitimate software.
+04	Rootkit: hides deep in the OS or firmware; very hard to detect and remove. Ransomware: encrypts data and demands payment.
+05	Spyware watches activity; keylogger records keystrokes; stalkerware secretly tracks a person (often on phones).
+06	Cryptominer: uses the CPU/GPU to mine cryptocurrency (slow, hot PC). Fileless malware runs in memory or uses built-in tools like PowerShell.
+07	Adware shows ads; PUP (potentially unwanted program) is bundled software such as toolbars.
+08	Anti-virus and anti-malware, software firewalls, recovery console / Windows RE, OS reinstallation (the only sure fix for rootkits).
+09	EDR (endpoint detection and response: watches behaviour on each device), MDR (EDR run by an outside security team), XDR (correlates endpoints, email, network and cloud).
+10	Email security gateway filters malicious mail. Anti-phishing training and user education stop many infections before they start.
+11	Here are the key facts for objective 2.4. Pause here if you want to note them down.
+12	Exam tip. Files renamed with a new extension and a ransom note: ransomware; isolate now.
+13	Exam tip. High CPU, fans loud, nothing open: cryptominer.
+14	That is objective 2.4. Now try the quick check below. Score eighty percent to complete it.
