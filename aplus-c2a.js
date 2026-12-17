@@ -35,12 +35,14 @@
   sec: [
     ['Boot methods', [
       '<b>USB</b> flash drive, <b>optical</b> disc, <b>network boot (PXE)</b>, <b>internal recovery partition</b>, <b>external drive</b>, <b>internet-based</b> install (e.g. macOS Recovery).',
+      'Also <b>solid-state/flash drives</b>, <b>external/hot-swappable drives</b>, and <b>multiboot</b> (a boot menu offering more than one OS on the same PC).',
     ]],
     ['Installation types', [
       '<b>Clean install</b>: wipe and install fresh. <b>Upgrade</b> (in-place): keeps apps, settings and files.',
       '<b>Image deployment</b>: copy a prepared standard image to many PCs. <b>Remote network installation</b> over PXE.',
       '<b>Repair installation</b>: reinstalls system files while keeping data. <b>Recovery partition</b>: restores the factory image.',
       '<b>Zero-touch deployment</b> (e.g. Windows Autopilot): the device configures itself from the cloud when the user signs in.',
+      '<b>Third-party drivers</b>: if setup cannot see the disk (for example behind a RAID or NVMe controller), load the vendor’s storage driver during installation.',
     ]],
     ['Partitioning', [
       '<b>MBR</b>: older; up to 4 primary partitions and 2 TB disks; used with legacy BIOS.',
@@ -62,6 +64,8 @@
     ['A PC fails the Windows 11 compatibility check. Which TWO firmware features are MOST likely missing or disabled? (Choose two.)', ['TPM 2.0', 'Secure Boot', 'Wake on LAN', 'Hyperthreading', 'Legacy USB support'], 2, 'Windows 11 requires TPM 2.0 and UEFI with Secure Boot capability.'],
     ['New laptops are shipped directly to remote employees and configure themselves with company settings when the user first signs in. What is this called?', ['Zero-touch deployment', 'Repair installation', 'Clean install', 'Remote Desktop'], 'Zero-touch deployment (e.g. Autopilot) provisions devices from the cloud without IT handling them.'],
     ['What should a technician ALWAYS do before an operating system upgrade?', ['Back up the user’s data', 'Format the drive', 'Disable the firewall', 'Convert the disk to MBR'], 'Upgrades can fail; back up data and settings first.'],
+    ['During a Windows installation on a new server, setup shows no disks to install to, although the RAID array is configured. What should the technician do?', ['Load the RAID controller’s third-party driver during setup', 'Convert the disks to MBR', 'Disable Secure Boot', 'Boot from PXE instead'], 'Setup needs the storage controller’s driver to see disks behind some RAID or NVMe controllers.'],
+    ['A developer wants both Windows and Linux on one laptop and to choose between them at start-up. What is this called?', ['Multiboot', 'Image deployment', 'Zero-touch deployment', 'Repair installation'], 'A multiboot setup offers a menu of installed operating systems at start-up.'],
   ] },
 
 { id: 'c2-1.3', title: 'Windows editions and their features', mins: 12,
@@ -72,12 +76,16 @@
       '<b>Pro</b>: adds <b>domain join</b> (Active Directory and Entra ID), <b>gpedit.msc</b>, <b>BitLocker</b>, <b>Remote Desktop host</b> and Hyper-V.',
       '<b>Pro for Workstations</b>: high-end hardware, more CPUs and RAM, ReFS.',
       '<b>Enterprise</b> and <b>Education</b>: volume licensing with extra security and management features.',
+      '<b>Windows 10</b> editions: Home, Pro, Pro for Workstations, Enterprise. <b>Windows 11</b> editions: Home, Pro, Enterprise.',
+      '<b>N versions</b> (sold in Europe) leave out media apps such as Media Player; install the Media Feature Pack if an app needs them.',
     ]],
     ['Things to remember', [
       'Workgroup: each PC manages its own accounts. Domain: central accounts and policies.',
       'RAM support differs by edition (Home supports up to 128 GB; Pro far more).',
       'Upgrading Home to Pro is done with a product key or Microsoft Store purchase; no reinstall needed.',
       'Windows 11 requirements: 64-bit CPU on the supported list, 4 GB RAM, 64 GB storage, <b>TPM 2.0</b>, <b>UEFI with Secure Boot</b>.',
+      'Desktop styles differ: Windows 11 centres the taskbar and redesigns Start and Settings.',
+      '<b>Upgrade paths</b>: an <b>in-place upgrade</b> keeps apps and files where the edition and hardware allow it; otherwise a <b>clean install</b>.',
     ]],
   ],
   key: [['Home', 'No domain, no gpedit, no RDP host'], ['Pro', 'Domain, BitLocker, gpedit, RDP host'], ['Enterprise', 'Volume licences; extra security'], ['Workgroup', 'Accounts on each PC'], ['Domain', 'Central accounts and policy'], ['Home to Pro', 'Change the product key']],
@@ -89,6 +97,7 @@
     ['A user wants to upgrade from Windows Home to Pro without reinstalling. What should the user do?', ['Enter a Pro product key or buy the upgrade in the Microsoft Store', 'Perform a clean install of Pro', 'Join a domain first', 'Convert the disk to GPT'], 'Changing the product key upgrades the edition in place.'],
     ['Which TWO features are available in Windows Pro but NOT in Windows Home? (Choose two.)', ['Group Policy Editor (gpedit.msc)', 'Joining an Active Directory domain', 'Microsoft Store', 'Windows Defender Firewall', 'Task Manager'], 2, 'Pro adds the Group Policy Editor and domain join (plus BitLocker and the Remote Desktop host).'],
     ['In a workgroup, where are user accounts stored?', ['On each individual computer', 'On a domain controller', 'In Microsoft Entra ID only', 'On the router'], 'In a workgroup each PC keeps its own local accounts; a domain stores them centrally.'],
+    ['A European user’s Windows PC cannot play videos in an app that needs Windows media components. Which edition detail is MOST likely the cause?', ['It is an N version without the media features', 'It is Windows Pro for Workstations', 'It has BitLocker enabled', 'It is joined to a workgroup'], 'N editions ship without some media components; the Media Feature Pack adds them.'],
   ] },
 
 { id: 'c2-1.4', title: 'Windows features and tools', mins: 16,
@@ -173,6 +182,7 @@
       '<b>File Explorer Options</b>: <b>show hidden files</b>, <b>hide extensions</b> (turn this off so users can spot "invoice.pdf.exe"), general and view options',
       '<b>Power Options</b>: <b>sleep</b> (RAM stays powered), <b>hibernate</b> (RAM saved to disk, power off), power plans, <b>fast startup</b>, <b>USB selective suspend</b>, lid close action',
       '<b>Ease of Access</b> (Accessibility)',
+      'More power options: <b>standby</b>, <b>choose what closing the lid does</b>, and the <b>power plans</b> (Balanced, Power saver, High performance).',
     ]],
     ['Settings app', [
       '<b>System</b> (display, sound, notifications, power), <b>Devices</b> / Bluetooth, <b>Network &amp; Internet</b>, <b>Personalization</b>, <b>Apps</b> (default apps, startup), <b>Accounts</b>, <b>Time &amp; Language</b>, <b>Gaming</b>, <b>Privacy &amp; Security</b>, <b>Windows Update</b>.',
@@ -233,6 +243,8 @@
       'System Settings: <b>Displays</b>, <b>Network</b>, <b>Printers &amp; Scanners</b>, <b>Privacy &amp; Security</b>, <b>Accessibility</b>, <b>Time Machine</b>.',
       '<b>Mission Control</b> and <b>multiple desktops</b> (Spaces) · <b>Keychain</b>: stores passwords and certificates · <b>Spotlight</b>: search · <b>iCloud</b>: sync and storage',
       '<b>Gestures</b> on the trackpad · <b>Finder</b>: the file manager · <b>Dock</b> · <b>Remote Disc</b>: use another computer\'s optical drive',
+      '<b>System folders</b>: <code>/Applications</code> (apps), <code>/Users</code> (home folders), <code>/Library</code> (shared settings and support files), <code>/System</code> (the OS itself, protected) and <code>/Users/<i>name</i>/Library</code> (one user’s settings).',
+      '<b>iCloud</b> also covers <b>iMessage</b>, <b>FaceTime</b> and <b>iCloud Drive</b>. <b>Continuity</b> hands work between Apple devices: Handoff, the universal clipboard and taking iPhone calls on the Mac.',
     ]],
     ['Tools', [
       '<b>Disk Utility</b>: format, partition, First Aid repairs · <b>FileVault</b>: full-disk encryption · <b>Terminal</b>: command line · <b>Force Quit</b> (Cmd+Option+Esc) for frozen apps.',
@@ -247,6 +259,8 @@
     ['A user downloads a .dmg file for a new app. What is the usual next step?', ['Open it and drag the app into the Applications folder', 'Run it in Terminal with sudo', 'Rename it to .exe', 'Copy it to the Dock'], 'A .dmg is a disk image; most apps are installed by dragging them into Applications.'],
     ['A Mac’s external drive shows errors. Which tool can check and repair it?', ['Disk Utility First Aid', 'Mission Control', 'Spotlight', 'Finder Tags'], 'Disk Utility’s First Aid checks and repairs disks.'],
     ['Where does macOS store saved website passwords and certificates?', ['Keychain', 'Finder', 'Dock', 'Time Machine'], 'Keychain securely stores passwords, keys and certificates.'],
+    ['On a Mac, where are applications installed for all users by default?', ['/Applications', '/System', '/Users/Library', '/Library/Logs'], '/Applications holds installed apps; /System is the protected OS.'],
+    ['A Mac user copies text on their iPhone and pastes it straight into a document on their Mac. Which feature is this?', ['Continuity (universal clipboard)', 'Time Machine', 'FileVault', 'Mission Control'], 'Continuity features such as Handoff and the universal clipboard link Apple devices signed in to the same Apple ID.'],
   ] },
 
 { id: 'c2-1.9', title: 'Linux client and desktop', mins: 16,

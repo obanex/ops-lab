@@ -6,6 +6,7 @@
     ['Physical security', [
       '<b>Bollards</b> (stop vehicles), <b>fences</b>, <b>access control vestibule</b> (two doors; only one opens at a time, stops tailgating), <b>badge readers</b>, <b>video surveillance</b>, <b>alarm systems</b>, <b>motion sensors</b>, <b>door locks</b>, <b>equipment locks</b> (cable locks), <b>security guards</b>, <b>lighting</b> and <b>magnetometers</b> (metal detectors).',
       'For people: <b>key fobs</b>, <b>smart cards</b>, <b>keys</b> and <b>biometrics</b> (fingerprint, face, retina, palm).',
+      'Also <b>mobile digital keys</b> (a phone used as a door key) and biometric types: <b>retina</b>, <b>fingerprint</b>, <b>palm print</b>, <b>facial recognition</b> (FRT) and <b>voice recognition</b>.',
     ]],
     ['Logical security', [
       '<b>Principle of least privilege</b>: only the access needed for the job. <b>Zero trust</b>: never trust by location; verify every request.',
@@ -13,6 +14,9 @@
       '<b>Multifactor authentication (MFA)</b>: something you know, have, are. Factors: <b>hard token</b>, <b>soft token</b> / <b>authenticator app</b>, <b>SMS</b>, <b>voice call</b>, <b>email</b> codes (SMS, voice and email are the weakest). <b>Passkeys</b> replace passwords with device-held keys.',
       '<b>IAM</b> (identity and access management), <b>SSO</b> (sign in once for many apps), <b>RBAC</b> (role-based access), <b>just-in-time access</b> (admin rights granted only when needed, then removed), <b>PAM</b> (privileged access management).',
       '<b>MDM</b> for mobile devices and <b>DLP</b> (data loss prevention) to block sensitive data leaving by email, USB or upload.',
+      'MFA codes: <b>TOTP</b> (time-based one-time password: a new code every 30 seconds in an authenticator app) and <b>OTP</b> (a one-time passcode sent or generated once).',
+      '<b>SAML</b> (Security Assertion Markup Language): the standard many SSO systems use to pass sign-in proof from the identity provider to an app.',
+      '<b>Directory services</b> (such as Active Directory or Entra ID) store users, groups and devices centrally.',
     ]],
     ['Active Directory', [
       '<b>Domain</b> (central accounts), <b>OUs</b> (organisational units: folders to organise objects and apply policy), <b>security groups</b> (grant access to groups, not individuals), <b>Group Policy</b> and updates, <b>login scripts</b>, <b>home folders</b> and <b>folder redirection</b> (Documents stored on a server).',
@@ -29,6 +33,8 @@
     ['Users should only be able to access the files they need for their job. Which principle is this?', ['Least privilege', 'Zero trust', 'Single sign-on', 'Defence in depth'], 'The principle of least privilege grants the minimum access required.'],
     ['Which TWO MFA methods are considered the LEAST secure? (Choose two.)', ['SMS codes', 'Voice-call codes', 'Hardware security key', 'Authenticator app push with number matching', 'Passkey'], 2, 'SMS and voice codes can be intercepted or stolen through SIM swapping.'],
     ['A company gives staff one sign-in that gives access to email, the HR system and the CRM without signing in again. What is this?', ['Single sign-on (SSO)', 'Role-based access control', 'Just-in-time access', 'Data loss prevention'], 'SSO lets users authenticate once and access many applications.'],
+    ['An authenticator app shows a new six-digit code every 30 seconds. What type of code is this?', ['TOTP', 'SMS OTP', 'SAML assertion', 'Kerberos ticket'], 'A time-based one-time password changes on a fixed time step, usually 30 seconds.'],
+    ['A company’s identity provider passes proof of sign-in to a cloud HR app so users do not sign in again. Which standard is commonly used for this?', ['SAML', 'TKIP', 'SNMP', 'SMB'], 'SAML carries authentication assertions between an identity provider and applications for SSO.'],
   ] },
 
 { id: 'c2-2.2', title: 'Windows security settings', mins: 16,
@@ -52,6 +58,10 @@
       '<b>BitLocker</b>: full volume encryption (uses TPM; keep the recovery key). <b>BitLocker To Go</b>: removable drives.',
       '<b>EFS</b> (Encrypting File System): encrypts individual files and folders for one user.',
     ]],
+    ['Active Directory tasks', [
+      '<b>Joining a domain</b> (System settings, Pro or higher), <b>assigning a log-in script</b> to a user, <b>moving objects</b> into the right <b>organizational unit</b>.',
+      '<b>Assigning home folders</b>, <b>applying Group Policy</b>, <b>selecting security groups</b> for access, and <b>configuring folder redirection</b> so Documents live on a server.',
+    ]],
   ],
   key: [['Share + NTFS', 'Most restrictive wins over the network'], ['Deny', 'Overrides Allow'], ['UAC', 'Prompt before admin changes'], ['BitLocker', 'Whole volume'], ['BitLocker To Go', 'USB drives'], ['EFS', 'Individual files'], ['Windows Hello PIN', 'Works only on that device']],
   tips: ['Share: Full Control; NTFS: Read. Over the network = Read.', 'Lost laptop and worried about data? BitLocker. Shared PC, protect one user\'s files? EFS.'],
@@ -64,6 +74,7 @@
     ['Which account should be disabled on every workstation as a hardening step?', ['Guest', 'Administrator group members who need it', 'SYSTEM', 'The user’s standard account'], 'The guest account gives anonymous-style access and should be disabled.'],
     ['A user moves a file to another folder on the same NTFS volume. What happens to its permissions?', ['It keeps its original permissions', 'It takes the destination folder’s permissions', 'All permissions are removed', 'It becomes read-only'], 'A move within the same volume keeps permissions; a copy inherits from the destination.'],
     ['Which TWO actions follow good practice for daily Windows use? (Choose two.)', ['Use a standard account for everyday work', 'Keep User Account Control enabled', 'Sign in as administrator all the time', 'Disable Defender to improve speed', 'Turn off the firewall on public networks'], 2, 'Standard accounts and UAC limit the damage from mistakes and malware.'],
+    ['A new sales laptop was joined to the domain but is not receiving the Sales Group Policy settings. What should the administrator do?', ['Move the computer object into the Sales OU where the policy is linked', 'Add the laptop to the guest account', 'Enable EFS on the laptop', 'Run chkdsk on the laptop'], 'Group Policy linked to an OU applies to objects in it; new computers often land in the default Computers container.'],
   ] },
 
 { id: 'c2-2.3', title: 'Wireless security protocols and authentication', mins: 12,
@@ -151,34 +162,38 @@
     ['Which TWO are vulnerabilities rather than attacks? (Choose two.)', ['An unpatched operating system', 'A PC with no antivirus or firewall', 'A phishing email', 'A brute-force attempt', 'A vishing call'], 2, 'Unpatched and unprotected systems are weaknesses; phishing, brute force and vishing are attacks that exploit weaknesses.'],
   ] },
 
-{ id: 'c2-2.6', title: 'The SOHO malware removal procedure', mins: 11,
-  sum: 'The seven steps for removing malware, in the order CompTIA expects.',
+{ id: 'c2-2.6', title: 'The SOHO malware removal procedure', mins: 12,
+  sum: 'The ten steps for removing malware, in the order CompTIA expects.',
   sec: [
-    ['The seven steps', [
+    ['The ten steps', [
       '<b>1. Investigate and verify</b> malware symptoms.',
       '<b>2. Quarantine</b> the infected system (disconnect it from the network, keep media away).',
-      '<b>3. Disable System Restore</b> in Windows (so infected restore points are not kept).',
-      '<b>4. Remediate</b>: update anti-malware software, then scan and remove using techniques such as <b>Safe Mode</b> and a <b>preinstallation environment</b> (boot from clean media).',
-      '<b>5. Schedule scans and run updates</b>.',
-      '<b>6. Enable System Restore</b> and create a new restore point.',
-      '<b>7. Educate the end user</b>.',
+      '<b>3. Disable System Restore</b> in Windows Home (so infected restore points are not kept).',
+      '<b>4. Remediate</b> the infected system, which means:',
+      '<b>5. Update the anti-malware software</b>, then',
+      '<b>6. Scan and remove</b>, using techniques such as <b>Safe Mode</b> or a <b>preinstallation environment</b> (boot from clean media).',
+      '<b>7. Reimage/reinstall</b> if the malware cannot be removed reliably (rootkits, persistent infections).',
+      '<b>8. Schedule scans and run updates</b>.',
+      '<b>9. Enable System Restore</b> and create a new restore point in Windows Home.',
+      '<b>10. Educate the end user</b>.',
     ]],
     ['Why this order', [
       'Quarantine before cleaning stops spread. Turning off System Restore removes restore points that may contain the malware.',
-      'Update definitions before scanning so the scanner knows the latest threats.',
-      'The new restore point is created only once the system is clean.',
+      'Update definitions before scanning so the scanner knows the latest threats; reimage when cleaning cannot be trusted.',
+      'The new restore point is created only once the system is clean, and user education always comes last.',
     ]],
   ],
-  key: [['Step 1', 'Investigate and verify'], ['Step 2', 'Quarantine'], ['Step 3', 'Disable System Restore'], ['Step 4', 'Remediate (update, scan, remove)'], ['Step 5', 'Schedule scans, run updates'], ['Step 6', 'Enable System Restore, new point'], ['Step 7', 'Educate the user']],
-  tips: ['Disable System Restore comes AFTER quarantine.', 'Education is always last.'],
+  key: [['Step 1', 'Investigate and verify'], ['Step 2', 'Quarantine'], ['Step 3', 'Disable System Restore'], ['Step 4', 'Remediate'], ['Steps 5–6', 'Update anti-malware, then scan and remove'], ['Step 7', 'Reimage/reinstall if needed'], ['Step 8', 'Schedule scans, run updates'], ['Step 9', 'Enable System Restore, new point'], ['Step 10', 'Educate the user']],
+  tips: ['Disable System Restore comes AFTER quarantine.', 'Update the anti-malware BEFORE scanning.', 'Education is always last.'],
   q: [
     ['A technician has confirmed a PC is infected with malware. What is the NEXT step?', ['Quarantine the infected system', 'Disable System Restore', 'Educate the end user', 'Schedule scans'], 'After investigating and verifying, quarantine the system to stop the spread.'],
     ['Why does the malware removal procedure disable System Restore before remediation?', ['Restore points may contain the malware and could reinfect the system', 'System Restore slows down antivirus scans', 'System Restore blocks Safe Mode', 'It frees up RAM for the scanner'], 'Infected restore points could bring the malware back; disabling System Restore deletes them.'],
     ['During remediation, what should the technician do BEFORE scanning?', ['Update the anti-malware software', 'Enable System Restore', 'Educate the user', 'Reinstall all applications'], 'Update definitions first so the scanner detects the latest threats.'],
     ['Which is the FINAL step of the malware removal procedure?', ['Educate the end user', 'Enable System Restore and create a restore point', 'Schedule scans and run updates', 'Quarantine the system'], 'User education is the last step.'],
     ['Malware keeps restarting itself when Windows runs normally. Which TWO remediation techniques can help? (Choose two.)', ['Scan from Safe Mode', 'Scan from a preinstallation (boot) environment', 'Enable System Restore first', 'Connect to the network to share files', 'Disable the antivirus'], 2, 'Safe Mode and clean boot environments stop the malware loading so it can be removed.'],
-    ['After the system is clean and updates are scheduled, what should the technician do?', ['Enable System Restore and create a new restore point', 'Disable System Restore permanently', 'Quarantine the system', 'Investigate symptoms'], 'Step 6: re-enable System Restore and create a clean restore point.'],
+    ['After the system is clean and updates are scheduled, what should the technician do?', ['Enable System Restore and create a new restore point', 'Disable System Restore permanently', 'Quarantine the system', 'Investigate symptoms'], 'Step 9: re-enable System Restore and create a clean restore point.'],
     ['Which of these is the correct order of the first three steps?', ['Investigate and verify, quarantine, disable System Restore', 'Quarantine, investigate and verify, disable System Restore', 'Disable System Restore, quarantine, remediate', 'Remediate, quarantine, educate'], 'The first three steps are investigate and verify, quarantine, then disable System Restore.'],
+    ['After updating anti-malware and scanning in Safe Mode, a rootkit keeps returning. What is the NEXT step in the procedure?', ['Reimage or reinstall the operating system', 'Educate the end user', 'Enable System Restore', 'Disable the firewall'], 'Step 7 is to reimage or reinstall when the malware cannot be removed reliably.'],
   ] },
 
 { id: 'c2-2.7', title: 'Workstation security and hardening', mins: 14,
@@ -188,6 +203,7 @@
       'Passwords: <b>length</b> matters most, mix of <b>character types</b>, <b>unique</b> per site; complexity and expiration follow policy (frequent forced expiry is discouraged by modern guidance unless compromise is suspected).',
       '<b>BIOS/UEFI passwords</b> stop changes to boot settings.',
       'Account management: <b>restrict user permissions</b>, <b>restrict sign-in times</b>, <b>disable the guest account</b>, <b>lock out after failed attempts</b>, use a <b>timeout/screen lock</b>, change the <b>default administrator</b> name and password.',
+      '<b>Use password managers</b> so every password can be long and unique, and <b>apply account expiration dates</b> to temporary and contractor accounts.',
     ]],
     ['Everyday practice', [
       'Lock the screen (Windows key + L) or use a screensaver lock; <b>log off</b> when not in use; <b>secure laptops</b> with cable locks; never leave PII or passwords on sticky notes.',
@@ -207,6 +223,7 @@
     ['Temporary staff should only be able to sign in between 08:00 and 18:00 on weekdays. Which control does this?', ['Restricting sign-in times', 'Account lockout', 'Data-at-rest encryption', 'Disabling AutoRun'], 'Sign-in hour restrictions limit when an account can be used.'],
     ['Which factor makes the BIGGEST difference to how hard a password is to crack?', ['Its length', 'Changing it every week', 'Writing it down', 'Using the same password everywhere'], 'Length adds the most resistance against guessing; passwords should also be unique.'],
     ['A technician wants to stop users from changing the boot order to start from a USB drive. What should be set?', ['A BIOS/UEFI administrator password', 'A Windows screen saver', 'A metered connection', 'An SMS code'], 'A firmware password prevents unauthorised changes to boot settings.'],
+    ['A contractor’s account must stop working automatically when the contract ends on 30 June. What should be set?', ['An account expiration date', 'A screensaver lock', 'A BIOS password', 'Disable AutoRun'], 'Account expiration dates disable temporary accounts on a set date.'],
   ] },
 
 { id: 'c2-2.8', title: 'Securing mobile devices', mins: 13,
@@ -218,6 +235,7 @@
       '<b>Failed sign-in restrictions</b>: delays or wipe after too many attempts.',
       '<b>Remote wipe</b> and <b>locator apps</b> (Find My, Find My Device) for lost or stolen devices.',
       '<b>Remote backup</b> apps, <b>antivirus/anti-malware</b> and <b>firewalls</b>, and <b>configuration profiles</b> pushed by MDM.',
+      '<b>Patch management</b> covers both <b>OS updates</b> and <b>application updates</b>. <b>Endpoint security</b> software adds antivirus, anti-malware and <b>content filtering</b>.',
     ]],
     ['Policies', [
       '<b>BYOD</b> (personal devices) vs <b>corporate-owned</b>: what the company can see and wipe differs; work profiles separate data.',
@@ -303,6 +321,7 @@
     ['Secure connections and settings', [
       '<b>Secure sites</b> use HTTPS with a <b>valid certificate</b>; never ignore certificate warnings on sites that handle sign-ins or payments.',
       '<b>Pop-up blocker</b>, <b>clearing browsing data</b> and <b>cache</b> (fixes stale pages), <b>private browsing</b> (no local history; not anonymous), <b>sign-in/browser data sync</b>, <b>ad blockers</b>, <b>proxy</b> settings and <b>secure DNS</b> (DNS over HTTPS).',
+      '<b>Browser feature management</b>: enable or disable plug-ins, extensions and individual features (often centrally, by policy).',
     ]],
   ],
   key: [['Hash', 'Verifies a download is unaltered'], ['Certificate warning', 'Stop; do not proceed'], ['Private browsing', 'No local history; not anonymous'], ['Clear cache', 'Fixes stale page content'], ['Password manager', 'Unique passwords per site'], ['Secure DNS', 'Encrypted DNS lookups']],

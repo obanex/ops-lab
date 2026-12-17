@@ -14,10 +14,10 @@ window.OpsAPlusPBQ = [
 // ── Core 1 ────────────────────────────────────────────────────────────────
 { id: 'c1-ports', exam: 'c1', obj: 'c1-2.1', mins: 4, type: 'match', title: 'Match protocols to ports',
   brief: 'A firewall change request lists the services a branch office needs. Choose the default port for each protocol.',
-  opts: ['20/21', '22', '23', '25', '53', '67/68', '80', '110', '143', '161/162', '389', '443', '445', '3389'],
-  rows: [['SSH', '22'], ['SMTP', '25'], ['DNS', '53'], ['DHCP', '67/68'], ['IMAP', '143'], ['LDAP', '389'], ['HTTPS', '443'], ['SMB', '445'], ['RDP', '3389'], ['SNMP', '161/162']] },
+  opts: ['20/21', '22', '23', '25', '53', '67/68', '80', '110', '137–139', '143', '389', '443', '445', '3389'],
+  rows: [['SSH', '22'], ['SMTP', '25'], ['DNS', '53'], ['DHCP', '67/68'], ['IMAP', '143'], ['LDAP', '389'], ['HTTPS', '443'], ['SMB', '445'], ['RDP', '3389'], ['NetBIOS/NetBT', '137–139'], ['POP3', '110'], ['FTP', '20/21']] },
 
-{ id: 'c1-cables', exam: 'c1', obj: 'c1-3.1', mins: 4, type: 'match', title: 'Pick the right cable and connector',
+{ id: 'c1-cables', exam: 'c1', obj: 'c1-3.2', mins: 4, type: 'match', title: 'Pick the right cable and connector',
   brief: 'You are kitting out a new office. Choose the best cable or connector for each job.',
   opts: ['Cat 6 with RJ45', 'Plenum-rated Cat 6', 'RG-6 coax with F-type', 'Single-mode fibre with LC', 'RJ11', 'HDMI', 'DisplayPort', 'USB-C (Thunderbolt)', 'DB9 serial'],
   rows: [
@@ -25,7 +25,7 @@ window.OpsAPlusPBQ = [
     ['Link between two buildings 2 km apart', 'Single-mode fibre with LC'], ['Fax machine / DSL filter to the phone line', 'RJ11'], ['Laptop to the meeting-room TV with sound', 'HDMI'],
     ['Daisy-chaining two PC monitors', 'DisplayPort'], ['Laptop to a dock for power, displays and data in one cable', 'USB-C (Thunderbolt)'], ['Console connection to an old switch', 'DB9 serial']] },
 
-{ id: 'c1-soho', exam: 'c1', obj: 'c1-2.5', mins: 6, type: 'config', title: 'Secure a new SOHO router',
+{ id: 'c1-soho', exam: 'c1', obj: 'c1-2.6', mins: 6, type: 'config', title: 'Secure a new SOHO router',
   brief: 'Riverside Dental has a new router. The receptionist\'s printer is fixed at 192.168.1.10 and a booking server at 192.168.1.20 must be reachable from the internet on HTTPS. Configure the router securely.',
   device: 'RT-AX55 · Admin console · 192.168.1.1',
   fields: [
@@ -42,15 +42,26 @@ window.OpsAPlusPBQ = [
   ],
   start: { pass: 'admin', sec: 'WPA2-TKIP', wps: 'On', upnp: 'On', dstart: '192.168.1.2', dend: '192.168.1.254', fwport: 'None', fwhost: '', remote: 'Enabled', fw: 'Keep factory version' } },
 
-{ id: 'c1-method', exam: 'c1', obj: 'c1-5.1', mins: 3, type: 'order', title: 'Order the troubleshooting methodology',
-  brief: 'Put CompTIA\'s troubleshooting steps in the right order.',
-  items: ['Identify the problem (and back up data if needed)', 'Establish a theory of probable cause', 'Test the theory to determine the cause', 'Establish a plan of action and implement the solution', 'Verify full system functionality and implement preventive measures', 'Document findings, actions and outcomes'] },
+{ id: 'c1-display', exam: 'c1', obj: 'c1-3.1', mins: 4, type: 'match', title: 'Choose the display',
+  brief: 'Five people need new screens. Match each need to the panel type or attribute that matters most.',
+  opts: ['IPS', 'TN', 'VA', 'OLED', 'Mini-LED', 'High refresh rate', 'Wide color gamut', 'Higher pixel density', 'Digitizer'],
+  rows: [
+    ['Photo editor: accurate colour from any angle', 'IPS'], ['Budget esports monitor: fastest response at the lowest price', 'TN'],
+    ['Home cinema LCD: deep blacks and high contrast', 'VA'], ['Self-lit pixels and perfect blacks; static taskbars may burn in', 'OLED'],
+    ['Very bright LCD with thousands of local dimming zones', 'Mini-LED'], ['Gamer wants smoother motion', 'High refresh rate'],
+    ['Video editor grading in DCI-P3', 'Wide color gamut'], ['Sharper text on the same 27-inch size', 'Higher pixel density'], ['Laptop shows a picture but ignores touch', 'Digitizer']] },
 
-{ id: 'c1-laser', exam: 'c1', obj: 'c1-3.7', mins: 3, type: 'order', title: 'Order the laser printing process',
-  brief: 'A trainee asks how a laser printer makes a page. Put the seven steps in order.',
-  items: ['Processing', 'Charging', 'Exposing', 'Developing', 'Transferring', 'Fusing', 'Cleaning'] },
+{ id: 'c1-printmaint', exam: 'c1', obj: 'c1-3.8', mins: 4, type: 'match', title: 'Printer maintenance',
+  brief: 'The print room has a laser, an inkjet, a thermal label printer and an impact printer. Choose the right maintenance for each situation.',
+  opts: ['Apply a maintenance kit', 'Replace the toner', 'Calibrate', 'Clean the printheads', 'Replace the ink cartridge', 'Clean the heating element', 'Remove debris from the feed assembly', 'Replace the ribbon', 'Use multipart paper'],
+  rows: [
+    ['Laser printer reports its 200,000-page service is due', 'Apply a maintenance kit'], ['Laser pages are evenly faded after a low-toner warning', 'Replace the toner'],
+    ['Inkjet colours print slightly out of line after a cartridge swap', 'Calibrate'], ['Inkjet output has gaps in lines of one colour', 'Clean the printheads'],
+    ['Inkjet reports one colour empty', 'Replace the ink cartridge'], ['Thermal labels print faint and grey', 'Clean the heating element'],
+    ['Thermal printer jams on a torn label backing', 'Remove debris from the feed assembly'], ['Impact printer output is pale on every character', 'Replace the ribbon'],
+    ['Invoices need carbon copies in one pass', 'Use multipart paper']] },
 
-{ id: 'c1-raid', exam: 'c1', obj: 'c1-3.3', mins: 4, type: 'match', title: 'Choose the RAID level',
+{ id: 'c1-raid', exam: 'c1', obj: 'c1-3.4', mins: 4, type: 'match', title: 'Choose the RAID level',
   brief: 'Five servers need storage. Choose the RAID level that BEST fits each requirement.',
   opts: ['RAID 0', 'RAID 1', 'RAID 5', 'RAID 6', 'RAID 10'],
   rows: [
@@ -58,7 +69,7 @@ window.OpsAPlusPBQ = [
     ['File server: three drives, survive one failure, most usable space', 'RAID 5'], ['Archive server: six drives, must survive two failures at once', 'RAID 6'],
     ['Busy database: four drives, fast writes and survive a failure', 'RAID 10']] },
 
-{ id: 'c1-ipconfig', exam: 'c1', obj: 'c1-5.7', mins: 5, type: 'match', title: 'Diagnose from ipconfig output',
+{ id: 'c1-ipconfig', exam: 'c1', obj: 'c1-5.5', mins: 5, type: 'match', title: 'Diagnose from ipconfig output',
   brief: 'The office network is 192.168.10.0/24 with the router at 192.168.10.1 and DNS at 192.168.10.5. Five users cannot browse the web. Read each PC\'s settings and pick the problem.',
   opts: ['No DHCP response (APIPA)', 'Wrong default gateway', 'Wrong subnet mask', 'Wrong DNS server', 'Address on the wrong network', 'Settings are correct; look elsewhere'],
   rows: [
@@ -69,7 +80,7 @@ window.OpsAPlusPBQ = [
     ['PC5 · IP 192.168.1.70 · Mask 255.255.255.0 · Gateway 192.168.10.1 · DNS 192.168.10.5', 'Address on the wrong network'],
     ['PC6 · IP 192.168.10.77 · Mask 255.255.255.0 · Gateway 192.168.10.1 · DNS 192.168.10.5', 'Settings are correct; look elsewhere']] },
 
-{ id: 'c1-wifi', exam: 'c1', obj: 'c1-2.3', mins: 4, type: 'match', title: 'Wi-Fi standards and bands',
+{ id: 'c1-wifi', exam: 'c1', obj: 'c1-2.2', mins: 4, type: 'match', title: 'Wi-Fi standards and bands',
   brief: 'Match each wireless standard to the frequency bands it uses.',
   opts: ['2.4 GHz only', '5 GHz only', '2.4 and 5 GHz', '2.4, 5 and 6 GHz'],
   rows: [['802.11b', '2.4 GHz only'], ['802.11g', '2.4 GHz only'], ['802.11a', '5 GHz only'], ['802.11n (Wi-Fi 4)', '2.4 and 5 GHz'], ['802.11ac (Wi-Fi 5)', '5 GHz only'], ['802.11ax (Wi-Fi 6)', '2.4 and 5 GHz'], ['802.11ax (Wi-Fi 6E)', '2.4, 5 and 6 GHz'], ['802.11be (Wi-Fi 7)', '2.4, 5 and 6 GHz']] },
@@ -83,7 +94,7 @@ window.OpsAPlusPBQ = [
     ['Hypervisor installed directly on server hardware', 'Type 1 hypervisor'], ['VirtualBox on a developer\'s laptop', 'Type 2 hypervisor'],
     ['App packaged with its libraries, sharing the host kernel', 'Container'], ['Servers added automatically during a sale', 'Rapid elasticity']] },
 
-{ id: 'c1-symptoms', exam: 'c1', obj: 'c1-5.2', mins: 5, type: 'match', title: 'Hardware symptoms to causes',
+{ id: 'c1-symptoms', exam: 'c1', obj: 'c1-5.1', mins: 5, type: 'match', title: 'Hardware symptoms to causes',
   brief: 'A busy morning on the service desk. Pick the MOST likely cause of each symptom.',
   opts: ['CMOS battery', 'RAM not seated or faulty', 'Overheating', 'Failing hard drive', 'Fuser', 'Separation pad', 'Swollen battery', 'Input source or cable', 'Digitizer'],
   rows: [
@@ -107,9 +118,9 @@ window.OpsAPlusPBQ = [
     ['Find bad sectors and fix file system errors', 'chkdsk /r'], ['Repair protected system files', 'sfc /scannow'], ['Apply a new policy immediately', 'gpupdate /force'],
     ['See which policies were applied', 'gpresult /r'], ['Mirror a folder tree with retries and a log', 'robocopy'], ['Show the signed-in account', 'whoami']] },
 
-{ id: 'c2-malware', exam: 'c2', obj: 'c2-2.6', mins: 3, type: 'order', title: 'Order the malware removal steps',
-  brief: 'A receptionist\'s PC is infected. Put CompTIA\'s malware removal steps in order.',
-  items: ['Investigate and verify malware symptoms', 'Quarantine the infected system', 'Disable System Restore in Windows', 'Remediate: update anti-malware, then scan and remove (Safe Mode or preinstallation environment)', 'Schedule scans and run updates', 'Enable System Restore and create a restore point', 'Educate the end user'] },
+{ id: 'c2-malware', exam: 'c2', obj: 'c2-2.6', mins: 4, type: 'order', title: 'Order the malware removal steps',
+  brief: 'A receptionist\'s PC is infected. Put CompTIA\'s ten malware removal steps in order.',
+  items: ['Investigate and verify malware symptoms', 'Quarantine the infected system', 'Disable System Restore in Windows Home', 'Remediate the infected system', 'Update the anti-malware software', 'Scan and remove (Safe Mode or preinstallation environment)', 'Reimage/reinstall if the malware cannot be removed', 'Schedule scans and run updates', 'Enable System Restore and create a restore point', 'Educate the end user'] },
 
 { id: 'c2-tools', exam: 'c2', obj: 'c2-1.4', mins: 5, type: 'match', title: 'Pick the Windows tool',
   brief: 'Choose the built-in Windows tool for each task.',

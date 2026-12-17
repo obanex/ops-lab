@@ -14,16 +14,17 @@
       '<b>Storage</b>: 2.5-inch SATA drives or <b>M.2</b> SSDs. Migrating means cloning the old drive (or a fresh install plus data restore).',
       '<b>Wireless cards</b>: usually M.2 cards with antenna leads that run up into the display lid. Reconnect the antennas or the signal will be weak.',
     ]],
-    ['The display assembly', [
-      'Laptop screens are <b>LCD</b> (needs a backlight) or <b>OLED</b> (each pixel makes its own light, deeper blacks, can burn in).',
-      'The <b>digitizer</b> is the touch layer. A screen that shows a picture but ignores touch points to the digitizer, not the panel.',
-      'Older LCDs with CCFL backlights used an <b>inverter</b>; a dark but visible image (seen with a torch) suggests backlight or inverter failure.',
-      'The lid also holds the <b>Wi-Fi antennas</b>, the <b>webcam</b> and the <b>microphone</b>.',
+    ['In the lid', [
+      '<b>Wi-Fi antennas</b> run up into the display lid; their connectors clip onto the wireless card. Route them carefully and reconnect them after any screen or lid repair.',
+      '<b>Camera/webcam</b> and <b>microphone</b> also sit in the lid bezel. If they stop working after a repair, check their cables before blaming drivers.',
+      'Display panels themselves (LCD, OLED, digitizer, inverter) are covered in Core 1 objective 3.1.',
     ]],
     ['Privacy and security hardware', [
       '<b>Biometrics</b>: fingerprint readers and IR cameras for face sign-in.',
       '<b>NFC</b>: short-range (a few centimetres) for tap-to-pay and badge readers.',
       'Physical <b>webcam shutters</b> and microphone mute switches protect privacy without software.',
+      '<b>Near-field scanner</b> features: an NFC reader built into the palm rest or chassis to tap a badge or card.',
+      'Many laptops have a privacy screen mode or a <b>microphone mute</b> key with its own light.',
     ]],
     ['Doing the work safely', [
       'Use the manufacturer\'s service manual, power off, unplug and disconnect the battery first.',
@@ -34,11 +35,11 @@
   key: [['SODIMM', 'Small RAM module used in laptops'], ['M.2', 'Small card slot used for SSDs and Wi-Fi cards'], ['Digitizer', 'The touch-sensing layer of a touch screen'], ['Inverter', 'Powers a CCFL backlight on older LCDs'], ['OLED', 'Self-lit pixels; no backlight; can burn in'], ['Swollen battery', 'Stop, do not puncture, dispose of as hazardous waste']],
   tips: ['Touch not working but the picture is fine? Think digitizer.', 'Weak Wi-Fi after a screen or lid repair? Think antenna cables not reconnected.', 'Soldered RAM cannot be upgraded: say so before ordering parts.'],
   q: [
-    ['A user says their laptop’s touch screen displays perfectly but no longer reacts to touch after a drop. Which part is the MOST likely to need replacing?', ['Digitizer', 'Inverter', 'LCD panel', 'Backlight'], 'The digitizer is the touch-sensing layer. The image is fine, so the panel and backlight are working.'],
+    ['Users on a video call cannot hear a laptop user, although the speakers work. The laptop’s lid was replaced last week. What should the technician check FIRST?', ['That the microphone cable in the lid was reconnected', 'The Wi-Fi antenna placement', 'The keyboard ribbon cable', 'The battery health'], 'The microphone sits in the lid bezel; a lid or screen replacement can leave its cable unplugged.'],
+    ['A laptop’s webcam shows only a black image, but the camera light turns on. What should the technician check FIRST?', ['Whether the physical privacy shutter is closed', 'Whether the RAM is seated', 'Whether NFC is enabled', 'Whether the battery is swollen'], 'Many laptops have a physical webcam shutter; a closed shutter gives a black image while the camera works.'],
     ['After replacing a laptop’s display assembly, the technician notices the Wi-Fi signal is much weaker than before. What should the technician check FIRST?', ['The antenna leads in the display lid are reconnected to the wireless card', 'The wireless card driver is up to date', 'The router is set to 2.4 GHz', 'The laptop battery is fully charged'], 'Laptop Wi-Fi antennas run through the lid. A display swap often leaves the antenna leads disconnected or pinched.'],
     ['A laptop’s case has started to bulge near the touchpad and the touchpad no longer clicks. What should the technician do?', ['Stop using the device, remove power safely and replace the swollen battery', 'Update the touchpad driver', 'Press the case back into shape and continue', 'Run a battery calibration'], 'A bulging case near the touchpad usually means a swollen lithium-ion battery: a fire risk. Do not puncture it; replace and recycle it.'],
     ['Which memory form factor would a technician MOST likely install in a laptop?', ['SODIMM', 'DIMM', 'RIMM', 'SIMM'], 'Laptops use small-outline DIMMs (SODIMMs). Full-size DIMMs are for desktops.'],
-    ['A user’s laptop screen is very dark, but when a torch is shone at it the desktop is faintly visible. Which TWO components are the MOST likely causes? (Choose two.)', ['Backlight', 'Inverter', 'Digitizer', 'Video driver', 'Wi-Fi antenna'], 2, 'A faint image visible with a torch means the LCD is drawing the picture but is not lit: the backlight or (on CCFL screens) its inverter has failed.'],
     ['A technician is upgrading a thin-and-light laptop from 8 GB to 16 GB of RAM but cannot find any memory slots. What is the MOST likely reason?', ['The RAM is soldered to the motherboard', 'The laptop uses DIMM slots under the keyboard', 'The BIOS hides the slots until enabled', 'The memory is on the wireless card'], 'Many thin laptops have soldered RAM that cannot be upgraded. Check the specifications before promising an upgrade.'],
   ] },
 
@@ -50,12 +51,14 @@
       '<b>Lightning</b>: Apple\'s older proprietary connector, replaced by USB-C on newer iPhones.',
       '<b>Micro-USB</b> and <b>Mini-USB</b>: older, smaller USB connectors on cheaper or older devices.',
       'Wireless connections: <b>Bluetooth</b> (personal area network), <b>NFC</b> (very short range) and Wi-Fi.',
+      '<b>Tethering / hotspot</b>: share a phone’s cellular data with a laptop over USB, Bluetooth or Wi-Fi.',
     ]],
     ['Accessories', [
       '<b>Touch pens / styluses</b>, <b>headsets</b>, <b>speakers</b> and <b>webcams</b> connect by USB or Bluetooth.',
       '<b>Docking station</b>: gives a laptop extra ports, monitors, network and power through one connection; often adds things the laptop lacks.',
       '<b>Port replicator</b>: simpler and cheaper, it copies the laptop\'s existing ports to one place.',
       '<b>Trackpads and drawing pads</b> (graphics tablets) for precise input.',
+      '<b>Track points</b>: the small pointing stick in the middle of some laptop keyboards.',
     ]],
     ['Bluetooth pairing, step by step', [
       'Turn Bluetooth on and put the accessory in pairing (discoverable) mode.',
@@ -72,6 +75,8 @@
     ['Which wireless technology lets a user pay by holding a phone a few centimetres from a payment terminal?', ['NFC', 'Bluetooth', 'Wi-Fi Direct', 'Infrared'], 'Near-field communication works over a few centimetres and is used for contactless payments and badge readers.'],
     ['A graphic designer wants to draw directly with a pen and have pressure sensitivity on a laptop that has no touch screen. Which accessory should be recommended?', ['Drawing pad (graphics tablet)', 'Port replicator', 'Trackpad', 'Webcam'], 'A drawing pad (graphics tablet) with a pen gives pressure-sensitive input to a computer without a touch screen.'],
     ['What is the MAIN difference between a port replicator and a docking station?', ['A port replicator only duplicates the laptop’s existing ports, while a docking station can add new capabilities', 'A port replicator charges the laptop, while a docking station cannot', 'A docking station is wireless, while a port replicator is wired', 'A port replicator adds extra monitors, while a docking station cannot'], 'Port replicators copy what the laptop already has; docks often add extra display outputs, network, drive bays and power.'],
+    ['A user wants to share their phone’s cellular data with a laptop using a USB cable. What is this called?', ['Tethering', 'NFC pairing', 'A port replicator', 'Mirroring'], 'Tethering shares a phone’s data connection over USB, Bluetooth or Wi-Fi (a hotspot).'],
+    ['A user’s laptop has a small rubber pointing stick between the G, H and B keys that drifts. What is this input device called?', ['A track point', 'A digitizer', 'A drawing pad', 'A stylus'], 'A track point (pointing stick) is a small joystick-style pointer built into some keyboards.'],
   ] },
 
 { id: 'c1-1.3', title: 'Mobile network connectivity and app support', mins: 14,
@@ -82,16 +87,23 @@
       '<b>Hotspot / tethering</b>: shares the phone\'s cellular connection over Wi-Fi, Bluetooth or USB.',
       '<b>Airplane mode</b> turns off all radios at once; Wi-Fi and Bluetooth can then be turned back on individually.',
       '<b>Location services</b>: GPS (satellites, accurate outdoors) and cellular/Wi-Fi location (works indoors, less accurate).',
+      'Generations: <b>3G</b> (old, being switched off), <b>4G LTE</b>, <b>5G</b>. Cellular data and Wi-Fi can each be enabled or disabled.',
+      '<b>SIM</b> (a physical card) or <b>eSIM</b> (built in, downloaded from the carrier by QR code or app) identifies the subscriber.',
     ]],
     ['Mobile device management', [
       '<b>MDM</b> (mobile device management) enrols the device and enforces policies: passcode rules, encryption, remote wipe, approved apps.',
       '<b>MAM</b> (mobile application management) manages only the work apps and their data, useful for personal (BYOD) phones.',
       'MDM pushes <b>corporate email</b> settings, Wi-Fi and VPN profiles, certificates and <b>two-factor authentication</b> apps.',
+      'Device configurations differ for <b>corporate-owned</b> and <b>BYOD</b> phones; MDM handles <b>policy enforcement</b> and pushes <b>corporate applications</b>.',
     ]],
     ['Synchronisation', [
       'Mail, calendar and contacts sync to cloud accounts (Microsoft 365, Google, iCloud) or to a desktop.',
       'Check sync settings and storage space when data is missing, and that sync is allowed on cellular if it only works on Wi-Fi.',
       'Pictures and backups can use a lot of mobile data and cloud storage.',
+      'Business apps to sync: <b>mail</b>, <b>calendar</b>, <b>contacts</b> and <b>cloud storage</b>.',
+    ]],
+    ['Pairing Bluetooth, the exam way', [
+      '<b>Enable Bluetooth</b>, <b>enable pairing</b> on the accessory, <b>find the device</b> for pairing, enter the <b>PIN code</b> if asked, then <b>test connectivity</b>.',
     ]],
   ],
   key: [['Hotspot', 'Share cellular data with other devices'], ['MDM', 'Manages the whole device'], ['MAM', 'Manages only the work apps and their data'], ['GPS', 'Satellite location, accurate outdoors'], ['Airplane mode', 'All radios off at once'], ['Data cap', 'Monthly cellular data limit']],
@@ -104,6 +116,8 @@
     ['A user receives a message that they are close to their monthly data limit. Which TWO actions would MOST help? (Choose two.)', ['Restrict cellular data for apps that sync large files', 'Use Wi-Fi when available', 'Turn on the hotspot', 'Enable GPS', 'Increase the screen brightness'], 2, 'Limiting cellular data for heavy apps and using Wi-Fi reduce cellular usage. A hotspot would increase it.'],
     ['Which feature turns off all of a phone’s wireless radios at once, for example during a flight?', ['Airplane mode', 'Do not disturb', 'Low power mode', 'Location services'], 'Airplane mode disables cellular, Wi-Fi and Bluetooth together; Wi-Fi and Bluetooth can be re-enabled individually.'],
     ['After enrolling in the company MDM, a user’s phone automatically gets the corporate Wi-Fi settings and email account. How did this happen?', ['The MDM pushed configuration profiles to the device', 'The phone used NFC to copy the settings', 'The phone was tethered to a laptop', 'Location services detected the office'], 'MDM pushes configuration profiles: Wi-Fi, VPN, email accounts, certificates and restrictions.'],
+    ['A traveller wants to add a local carrier plan to their phone without inserting a physical card. What should they use?', ['An eSIM', 'A microSD card', 'NFC', 'A port replicator'], 'An eSIM is built into the phone and is activated by downloading a carrier profile, often from a QR code.'],
+    ['A technician is pairing a Bluetooth headset. After enabling Bluetooth and putting the headset in pairing mode, what are the next steps?', ['Find the device, enter the PIN if asked, then test connectivity', 'Enter the PIN, enable NFC, then reboot', 'Test connectivity, then enable Bluetooth', 'Install a driver from the vendor, then enable airplane mode'], 'The order is: enable Bluetooth, enable pairing, find the device, enter the PIN, test connectivity.'],
   ] },
 
 // ── 2.0 Networking ──────────────────────────────────────────────────────────
@@ -117,29 +131,30 @@
     ['The ports to memorise', [
       '<b>20/21</b> FTP (data/control) · <b>22</b> SSH and SFTP · <b>23</b> Telnet (unencrypted, avoid) · <b>25</b> SMTP (sending mail)',
       '<b>53</b> DNS · <b>67/68</b> DHCP (server/client, UDP) · <b>80</b> HTTP · <b>110</b> POP3 · <b>143</b> IMAP',
-      '<b>137–139</b> NetBIOS / NetBT · <b>161/162</b> SNMP (queries/traps, UDP) · <b>389</b> LDAP · <b>443</b> HTTPS · <b>445</b> SMB/CIFS file sharing · <b>3389</b> RDP',
-      'Secure mail variants worth knowing: <b>587</b> SMTP submission, <b>993</b> IMAPS, <b>995</b> POP3S.',
+      '<b>137–139</b> NetBIOS / NetBT · <b>389</b> LDAP · <b>443</b> HTTPS · <b>445</b> SMB/CIFS file sharing · <b>3389</b> RDP',
+      'Not on the official list but worth recognising: <b>161/162</b> SNMP, <b>587</b> SMTP submission, <b>993</b> IMAPS, <b>995</b> POP3S.',
     ]],
     ['What each one is for', [
       'SSH replaces Telnet for secure command-line access; SFTP runs over SSH on 22.',
       'POP3 downloads mail (usually removing it from the server); IMAP keeps mail on the server and syncs folders across devices.',
       'SMB on 445 is Windows file and printer sharing; NetBIOS ports 137–139 are its legacy helpers.',
-      'LDAP queries directories such as Active Directory; SNMP monitors and manages network devices.',
+      'LDAP queries directories such as Active Directory. NetBIOS/NetBT (137–139) is the legacy Windows naming and session service that older SMB networks used.',
     ]],
   ],
-  key: [['22', 'SSH / SFTP'], ['25', 'SMTP'], ['53', 'DNS'], ['67/68', 'DHCP'], ['110 / 143', 'POP3 / IMAP'], ['389', 'LDAP'], ['443', 'HTTPS'], ['445', 'SMB'], ['3389', 'RDP'], ['161/162', 'SNMP']],
+  key: [['22', 'SSH / SFTP'], ['25', 'SMTP'], ['53', 'DNS'], ['67/68', 'DHCP'], ['110 / 143', 'POP3 / IMAP'], ['389', 'LDAP'], ['443', 'HTTPS'], ['445', 'SMB'], ['3389', 'RDP'], ['137–139', 'NetBIOS/NetBT']],
   tips: ['Mail on many devices with folders in sync: IMAP (143), not POP3.', 'If a question says "secure replacement for Telnet", the answer is SSH on 22.', 'DNS uses UDP 53 for normal lookups (TCP 53 for zone transfers and large replies).'],
   q: [
     ['A technician needs to allow secure remote command-line access to a Linux server through a firewall. Which port should be opened?', ['22', '23', '3389', '445'], 'SSH uses TCP 22 and encrypts the session. Telnet (23) is unencrypted; 3389 is RDP; 445 is SMB.'],
     ['A user wants their email to stay on the server and show the same folders on their phone, laptop and tablet. Which protocol should be configured?', ['IMAP', 'POP3', 'SMTP', 'SNMP'], 'IMAP keeps mail on the server and synchronises folders across devices. POP3 typically downloads and removes it.'],
     ['Which port does Remote Desktop Protocol use by default?', ['3389', '389', '443', '22'], 'RDP listens on TCP 3389. 389 is LDAP.'],
-    ['Which TWO protocols use UDP rather than TCP for their normal operation? (Choose two.)', ['DHCP', 'SNMP', 'HTTPS', 'SSH', 'SMTP'], 2, 'DHCP (67/68) and SNMP (161/162) use UDP. HTTPS, SSH and SMTP use TCP.'],
     ['Users cannot open shared folders on a Windows file server, but they can ping it. A firewall change was made last night. Which port was MOST likely blocked?', ['445', '143', '25', '110'], 'Windows file sharing uses SMB on TCP 445.'],
-    ['A network administrator wants a monitoring system to receive alerts (traps) from switches and routers. Which protocol and port are involved?', ['SNMP on 162', 'LDAP on 389', 'SMTP on 25', 'Telnet on 23'], 'SNMP traps are sent to UDP 162; SNMP queries use UDP 161.'],
     ['What is the MAIN reason TCP is used for file transfers instead of UDP?', ['TCP guarantees delivery with acknowledgements and retransmission', 'TCP has lower overhead than UDP', 'TCP does not use port numbers', 'TCP is broadcast to every host'], 'TCP is connection-oriented and reliable, which file transfers need. UDP is faster but does not guarantee delivery.'],
+    ['Which protocol uses UDP for its normal operation?', ['DHCP', 'HTTPS', 'SSH', 'SMTP'], 'DHCP (67/68) uses UDP. HTTPS, SSH and SMTP use TCP.'],
+    ['An old Windows application browses for computers by NetBIOS name. Which ports does NetBIOS over TCP/IP use?', ['137–139', '161–162', '20–21', '67–68'], 'NetBIOS/NetBT uses ports 137–139. 20–21 is FTP and 67–68 is DHCP.'],
+    ['A user needs to send files to a vendor’s server using the original, unencrypted file transfer protocol. Which ports are involved?', ['20 and 21', '22', '69', '445'], 'FTP uses 21 for control and 20 for data. SFTP runs over SSH on 22.'],
   ] },
 
-{ id: 'c1-2.2', title: 'Networking hardware', mins: 13,
+{ id: 'c1-2.5', title: 'Networking hardware devices', mins: 13,
   sum: 'What each box in the rack does: routers, switches, access points, firewalls, PoE and the rest.',
   sec: [
     ['Moving traffic', [
@@ -156,7 +171,7 @@
     ]],
     ['At the edge', [
       '<b>Cable modem</b> (coax from a cable provider), <b>DSL modem</b> (phone line), <b>optical network terminal (ONT)</b> where fibre ends at the premises.',
-      '<b>Network interface card (NIC)</b>: wired or wireless adapter in each computer.',
+      '<b>Network interface card (NIC)</b>: wired or wireless adapter in each computer. Each has a burned-in <b>physical MAC address</b>: 48 bits written as six pairs of hex digits, e.g. 3C:52:82:1A:9F:04. Switches forward frames by MAC address.',
       '<b>Software-defined networking (SDN)</b>: control of the network is separated from the hardware and done centrally in software.',
     ]],
   ],
@@ -170,9 +185,10 @@
     ['A home has fibre-to-the-premises internet service. Which device converts the optical signal where the fibre enters the home?', ['Optical network terminal (ONT)', 'Cable modem', 'DSL modem', 'PoE injector'], 'An ONT terminates the fibre service and provides an Ethernet hand-off to the router.'],
     ['In a wiring closet, what is the purpose of a patch panel?', ['It terminates cable runs so they can be connected to switch ports with short patch cables', 'It filters traffic using rules', 'It routes traffic between VLANs', 'It supplies power to IP phones'], 'A patch panel is passive. Horizontal cable runs are punched down on the back, and short patch cords connect them to switches.'],
     ['An administrator wants to manage many switches from a central controller, separating the control plane from the hardware. What is this called?', ['Software-defined networking (SDN)', 'Network address translation (NAT)', 'Power over Ethernet (PoE)', 'Quality of service (QoS)'], 'SDN separates the control plane from the data plane so the network is configured centrally in software.'],
+    ['Which address is burned into a network interface card and used by switches to forward frames?', ['MAC address', 'IPv4 address', 'Default gateway', 'DNS name'], 'Every NIC has a 48-bit physical MAC address; switches learn which port each MAC address is on.'],
   ] },
 
-{ id: 'c1-2.3', title: 'Wireless networking protocols', mins: 14,
+{ id: 'c1-2.2', title: 'Wireless networking technologies', mins: 14,
   sum: 'Wi-Fi standards, frequencies and channels, plus Bluetooth, NFC and RFID.',
   sec: [
     ['Wi-Fi standards', [
@@ -205,7 +221,7 @@
     ['Which is the MAIN advantage of the 2.4 GHz band over the 5 GHz band?', ['Better range and better penetration through walls', 'More non-overlapping channels', 'Higher maximum speeds', 'Less interference from other devices'], '2.4 GHz travels further and through walls better, but it is slower and more crowded.'],
   ] },
 
-{ id: 'c1-2.4', title: 'Services provided by networked hosts', mins: 13,
+{ id: 'c1-2.3', title: 'Services provided by networked hosts', mins: 13,
   sum: 'The servers and appliances on a network, and what each one is for.',
   sec: [
     ['Server roles', [
@@ -215,6 +231,8 @@
       '<b>Syslog server</b>: collects log messages from many devices in one place.',
       '<b>Web server</b>: serves websites and web apps (HTTP/HTTPS).',
       '<b>AAA server</b> (authentication, authorization, accounting): RADIUS or TACACS+ for network sign-in.',
+      '<b>Database server</b>: stores and serves structured data to applications (e.g. SQL Server, MySQL).',
+      '<b>NTP server</b> (Network Time Protocol, UDP 123): keeps every device’s clock in sync; sign-in (Kerberos), logs and certificates all depend on correct time.',
     ]],
     ['Internet appliances', [
       '<b>Spam gateway</b>: filters email before it reaches users.',
@@ -227,7 +245,7 @@
       '<b>IoT devices</b> (cameras, thermostats, smart speakers): put them on their own network segment and change default passwords.',
     ]],
   ],
-  key: [['Syslog', 'Central log collection'], ['AAA', 'Authentication, authorization, accounting'], ['UTM', 'All-in-one security appliance'], ['Load balancer', 'Spreads load across servers'], ['Proxy', 'Requests on behalf of clients; caches and filters'], ['SCADA', 'Industrial control systems']],
+  key: [['Syslog', 'Central log collection'], ['AAA', 'Authentication, authorization, accounting'], ['UTM', 'All-in-one security appliance'], ['Load balancer', 'Spreads load across servers'], ['Proxy', 'Requests on behalf of clients; caches and filters'], ['SCADA', 'Industrial control systems'], ['NTP', 'Time synchronization'], ['Database server', 'Stores data for applications']],
   tips: ['"Collect logs from all switches in one place" = syslog.', '"Spread web traffic across servers" = load balancer.', 'Old industrial controllers? Isolate them.'],
   q: [
     ['A network administrator wants all switches, routers and firewalls to send their log messages to one central server. Which service is needed?', ['Syslog', 'DHCP', 'DNS', 'Proxy'], 'A syslog server collects log messages from many devices for central storage and review.'],
@@ -237,9 +255,11 @@
     ['A company wants users’ web requests to be cached and filtered, and internal addresses hidden from websites. Which service does this?', ['Proxy server', 'DHCP server', 'Syslog server', 'File server'], 'A proxy makes requests for clients, which allows caching, content filtering and hiding internal addresses.'],
     ['A utility company runs old industrial control systems that cannot be patched. What is the BEST way to protect them?', ['Isolate them on a separate, restricted network segment', 'Connect them directly to the internet for remote updates', 'Install a load balancer in front of them', 'Move them to a public cloud'], 'Legacy SCADA/ICS systems should be segmented and tightly restricted because they cannot be patched easily.'],
     ['A network uses a central server to check usernames and passwords when users connect to Wi-Fi and VPN, and to log their sessions. What kind of server is this?', ['AAA server (for example RADIUS)', 'Syslog server', 'Web server', 'DNS server'], 'An AAA server handles authentication, authorization and accounting; RADIUS is common for Wi-Fi and VPN.'],
+    ['Users get sign-in errors and log timestamps disagree because device clocks have drifted apart. Which service should be configured?', ['NTP', 'DHCP', 'Syslog', 'Proxy'], 'Network Time Protocol keeps clocks in sync; authentication and logs depend on accurate time.'],
+    ['A company’s accounting application stores all its records on a central server that applications query with SQL. What role does that server have?', ['Database server', 'Print server', 'Syslog server', 'Load balancer'], 'A database server stores structured data and answers queries from applications.'],
   ] },
 
-{ id: 'c1-2.5', title: 'Set up wired and wireless SOHO networks', mins: 16,
+{ id: 'c1-2.6', title: 'Configure SOHO networks: IP addressing', mins: 16,
   sum: 'Setting up a small office or home network: IP addressing and the router settings that matter.',
   sec: [
     ['IP addressing', [
@@ -248,6 +268,7 @@
       'Every device needs an <b>IP address</b>, <b>subnet mask</b>, <b>default gateway</b> (the router) and <b>DNS server</b>.',
       '<b>Static</b> addresses for servers and printers; <b>dynamic</b> (DHCP) for everything else. Keep static addresses outside the DHCP range, or use reservations.',
       'IPv6: 128-bit addresses written in hex; <b>fe80::</b> is link-local; <b>::1</b> is loopback.',
+      '<b>Public</b> addresses are unique on the internet and assigned by the ISP; the router’s WAN side has one. Everything inside uses private addresses behind NAT.',
     ]],
     ['Router settings', [
       '<b>DHCP</b> on, with a sensible range; <b>DNS</b> servers; change the <b>default admin password</b>; update the <b>firmware</b>.',
@@ -271,9 +292,11 @@
     ['A network printer keeps changing its IP address, so users lose it. Which TWO solutions would fix this? (Choose two.)', ['Create a DHCP reservation for the printer', 'Give the printer a static address outside the DHCP range', 'Enable UPnP', 'Shorten the DHCP lease time', 'Disable DNS'], 2, 'A reservation or a static address outside the DHCP pool keeps the printer at the same address.'],
     ['Which router feature lets devices such as game consoles open inbound ports automatically, and is often disabled for security?', ['UPnP', 'NAT', 'QoS', 'DHCP'], 'Universal Plug and Play lets devices create port forwards themselves, which malware can abuse.'],
     ['A small business wants voice calls to keep good quality when someone is downloading large files. Which router setting helps?', ['Quality of service (QoS)', 'Content filtering', 'Port forwarding', 'A screened subnet'], 'QoS prioritises latency-sensitive traffic such as voice and video.'],
+    ['Which address is an IPv6 link-local address?', ['fe80::1c2b:3ff:fe4a:1', '2001:db8::10', '192.168.1.10', '::ffff:0:0'], 'IPv6 link-local addresses start with fe80:: and are used only on the local link.'],
+    ['A small office router shows 203.0.113.45 on its WAN port and 192.168.1.1 on its LAN port. Which statement is correct?', ['203.0.113.45 is the public address; 192.168.1.1 is a private address used inside', 'Both are private addresses', 'Both are public addresses', '192.168.1.1 is the public address'], 'The ISP assigns the public WAN address; 192.168.x.x is a private range used inside the network.'],
   ] },
 
-{ id: 'c1-2.6', title: 'Network configuration concepts: DNS, DHCP, VLANs and VPNs', mins: 15,
+{ id: 'c1-2.4', title: 'Network configuration concepts: DNS, DHCP, VLAN and VPN', mins: 15,
   sum: 'DNS record types, how DHCP hands out addresses, and what VLANs and VPNs are for.',
   sec: [
     ['DNS records', [

@@ -38,6 +38,7 @@
       '<b>OS fails to update</b> (storage space, battery, compatibility).',
       '<b>Battery life issues</b>, <b>randomly reboots</b>, <b>screen does not autorotate</b> (rotation lock).',
       '<b>Connectivity issues</b>: Bluetooth, Wi-Fi, NFC.',
+      '<b>App fails to install</b>: not enough storage, an OS version that is too old, a store or MDM restriction.',
     ]],
     ['Fixes, from least to most drastic', [
       'Force-stop the app, <b>restart the device</b>, check for app and OS updates, <b>clear the app cache/data</b> (Android) or offload the app (iOS), reinstall the app.',
@@ -56,6 +57,7 @@
     ['A phone randomly reboots several times a day. After updates and checking apps, the problem continues. What is the next step?', ['Back up the device and perform a factory reset', 'Disable the screen lock', 'Remove the case', 'Turn on airplane mode permanently'], 'If software fixes fail, a factory reset (after backup) rules out software; if it continues, suspect hardware.'],
     ['A user’s app is very slow and the phone’s storage is 99% full. What should be recommended?', ['Free up storage space', 'Enable rotation lock', 'Turn off NFC', 'Use a different charger'], 'Very low free storage slows apps and the OS.'],
     ['Bluetooth earbuds connect but keep dropping on one phone, while working on others. Which action is MOST likely to fix it?', ['Remove (forget) the pairing on the phone and pair again', 'Clear the browser cache', 'Disable Wi-Fi calling', 'Change the wallpaper'], 'Re-pairing clears a bad pairing record; resetting network settings is the next step.'],
+    ['A user cannot install a new app; the store says the device is not compatible. What is the MOST likely reason?', ['The phone’s OS version is older than the app requires', 'Rotation lock is on', 'Bluetooth is disabled', 'The screen brightness is too low'], 'Apps set a minimum OS version; update the OS if the device supports it.'],
   ] },
 
 { id: 'c2-3.3', title: 'Troubleshoot mobile OS and app security issues', mins: 12,
@@ -101,7 +103,7 @@
       'Check extensions, proxy settings, the hosts file and DNS settings; reset the browser; scan for malware.',
     ]],
     ['What to do', [
-      'Follow the malware removal procedure: verify, quarantine, disable System Restore, remediate, schedule scans, re-enable System Restore, educate.',
+      'Follow the ten-step malware removal procedure: verify, quarantine, disable System Restore, remediate (update anti-malware, scan and remove, reimage if needed), schedule scans and updates, re-enable System Restore, educate.',
     ]],
   ],
   key: [['Redirection', 'Hijacked browser, hosts file or DNS'], ['Certificate warnings', 'Possible interception'], ['Fake AV alerts', 'Scareware'], ['Update failures', 'Malware blocking patches'], ['Renamed/encrypted files', 'Ransomware'], ['Fix', 'Malware removal procedure']],
@@ -132,6 +134,8 @@
       '<b>Incident reports</b>, <b>standard operating procedures (SOPs)</b> such as the steps to install a custom software package.',
       '<b>New-user setup checklist</b> and <b>end-user termination checklist</b> (disable accounts, collect equipment, remove access).',
       '<b>Knowledge base articles</b> so common fixes are solved quickly and consistently.',
+      '<b>Service-level agreements (SLAs)</b>: <b>internal</b> (IT to the business) or <b>external/third-party</b> (a vendor to you) commitments such as response and resolution times by severity.',
+      'Onboarding and off-boarding checklists are the exam’s new-user and user off-boarding documents.',
     ]],
   ],
   key: [['Ticket', 'User, device, problem, category, severity'], ['Escalation', 'Pass to a higher tier'], ['CMDB', 'Assets and their relationships'], ['Asset tag', 'Unique ID on the device'], ['SOP', 'Step-by-step standard procedure'], ['Termination checklist', 'Remove access, recover equipment']],
@@ -143,6 +147,7 @@
     ['The help desk solves the same Outlook issue many times each week. What should be created?', ['A knowledge base article', 'A new asset tag', 'An incident report for each call', 'A change request'], 'A KB article documents the fix so it can be applied quickly by anyone.'],
     ['Which TWO pieces of information belong in a help-desk ticket? (Choose two.)', ['A description of the problem', 'The affected user’s contact details and device', 'The technician’s personal opinions about the user', 'The user’s password', 'Unrelated gossip'], 2, 'Tickets record the user, device, problem, category, severity and progress.'],
     ['A company wants every laptop to have a unique identifier matched to its assigned user and warranty date. What should be used?', ['Asset tags recorded in an inventory or asset management system', 'MAC address filtering', 'A knowledge base', 'Change management'], 'Asset tags and IDs link devices to users, warranty and licences.'],
+    ['A printer vendor’s contract promises an engineer on site within four business hours for critical faults. What type of document is this?', ['An external (third-party) SLA', 'An incident report', 'An SOP', 'A knowledge base article'], 'A service-level agreement sets measurable service commitments; this one is with an outside vendor.'],
   ] },
 
 { id: 'c2-4.2', title: 'Change management', mins: 12,
@@ -155,6 +160,7 @@
       '<b>Request forms</b> record the <b>purpose</b> of the change, its <b>scope</b>, the <b>change type</b> (standard, normal, emergency), the <b>date and time</b> (often a maintenance window), the <b>affected systems and impact</b>, and a <b>risk analysis</b> with a <b>risk level</b>.',
       '<b>Change board approvals</b>: a change advisory board (CAB) reviews and approves.',
       '<b>Implementation</b>, <b>peer review</b>, and <b>end-user acceptance</b> that it works as needed. Document the outcome.',
+      'A <b>change freeze</b> is a period (for example year-end or a big launch) when only emergency changes are allowed.',
     ]],
   ],
   key: [['Rollback plan', 'How to undo the change'], ['Sandbox', 'Test environment'], ['Risk analysis', 'Likelihood and impact'], ['CAB', 'Approves changes'], ['Maintenance window', 'Agreed time for changes'], ['End-user acceptance', 'Users confirm it works']],
@@ -166,6 +172,7 @@
     ['Which TWO items belong on a change request form? (Choose two.)', ['The purpose and scope of the change', 'A risk analysis with the risk level', 'The technician’s favourite tools', 'The user’s home address', 'A list of unrelated tickets'], 2, 'Change requests include purpose, scope, type, date/time, affected systems, risk and approvals.'],
     ['After a change is implemented, the business confirms the new system meets their needs. What is this step called?', ['End-user acceptance', 'Risk analysis', 'Sandbox testing', 'Rollback'], 'End-user acceptance confirms the change delivers what was needed.'],
     ['Why is a change scheduled for a maintenance window?', ['To reduce impact on users if something goes wrong', 'To make the change easier to forget', 'Because changes are only allowed on weekends by law', 'To avoid documenting it'], 'Maintenance windows are low-impact times agreed in advance.'],
+    ['A retailer blocks all non-emergency changes during the last two weeks of December. What is this called?', ['A change freeze', 'A maintenance window', 'A rollback plan', 'Sandbox testing'], 'A change freeze stops routine changes during a critical business period.'],
   ] },
 
 { id: 'c2-4.3', title: 'Workstation backup and recovery', mins: 13,
@@ -210,6 +217,7 @@
       '<b>Electrical fire safety</b>: use a <b>Class C</b> (US) / CO2 extinguisher on electrical fires, never water.',
       '<b>Safety goggles</b> when using compressed air or cutting; an <b>air filtration mask</b> for toner and dust.',
       'Follow <b>government regulations</b> and workplace safety rules (OSHA in the US).',
+      '<b>Cable management</b>: tidy, secured cables prevent trips, damage and blocked airflow. <b>Electrical safety</b>: make sure equipment is properly grounded.',
     ]],
   ],
   key: [['ESD strap', 'Ground yourself to the PC chassis or mat'], ['Antistatic bag', 'Store components'], ['Class C', 'Electrical fire extinguisher (US)'], ['Lift', 'With legs; back straight'], ['Goggles', 'Compressed air and cutting'], ['Mask', 'Toner and dust']],
@@ -257,15 +265,22 @@
     ['Incident response', [
       'If you find prohibited content or evidence of a crime: do not investigate further yourself; <b>inform management</b> (and <b>law enforcement</b> as necessary).',
       'Preserve evidence: keep a <b>chain of custody</b> (who handled it, when and why); make a <b>copy of the drive</b> to protect data integrity; <b>document</b> everything.',
+      'Collect evidence in <b>order of volatility</b>: the most short-lived first (CPU cache and RAM, then running processes and network connections, then disk, then backups and archives).',
     ]],
     ['Licensing', [
       '<b>DRM</b> (digital rights management) and <b>EULA</b> (end-user licence agreement).',
       'Use only <b>valid</b>, <b>non-expired</b> licences; <b>personal-use</b> licences are not for business; <b>corporate</b> licences (volume, per-seat, subscription).',
       '<b>Open-source</b> licences allow use and change of source code, with conditions.',
+      'A <b>perpetual licence</b> is paid once and never expires (though updates may need a support contract); subscriptions must be renewed.',
     ]],
     ['Regulated data', [
       '<b>Credit card</b> data (PCI DSS), <b>government-issued personal information</b>, <b>PII</b> (personally identifiable information) and <b>healthcare data</b> (e.g. HIPAA in the US).',
       '<b>Data retention requirements</b>: keep some records for a set time, and delete them when no longer allowed.',
+    ]],
+    ['Agreements and policies', [
+      '<b>NDA</b> (non-disclosure agreement): one side promises to keep information confidential; an <b>MNDA</b> (mutual NDA) binds both sides.',
+      '<b>Acceptable use policy (AUP)</b>: what users may and may not do with company systems.',
+      '<b>Regulatory and business compliance</b>: e.g. <b>splash screens</b> (log-on banners) that warn users of monitoring and authorised use before they sign in.',
     ]],
   ],
   key: [['Chain of custody', 'Record of who handled evidence'], ['EULA', 'Licence terms'], ['Personal licence', 'Not for business use'], ['PII', 'Identifies a person'], ['PCI DSS', 'Payment card data rules'], ['Data retention', 'How long to keep records']],
@@ -277,6 +292,9 @@
     ['Which of these is personally identifiable information (PII)?', ['A person’s full name with their date of birth', 'A company’s public phone number', 'The office Wi-Fi channel', 'A printer model number'], 'PII is information that identifies an individual.'],
     ['A shop stores customers’ card numbers. Which standard must it follow?', ['PCI DSS', 'HIPAA', 'GDPR only', 'ISO 9001'], 'PCI DSS sets security requirements for organisations handling payment card data.'],
     ['Which TWO actions help keep data integrity during an investigation? (Choose two.)', ['Make a forensic copy of the drive and work on the copy', 'Document every step taken', 'Boot the suspect PC and browse its files', 'Delete temporary files to save space', 'Reinstall the OS'], 2, 'Work on a copy and document everything to preserve the original evidence.'],
+    ['An investigator must collect evidence from a running, compromised PC. Which should be captured FIRST according to the order of volatility?', ['The contents of RAM', 'The hard drive image', 'Backup tapes', 'Printed logs'], 'Collect the most volatile data first: memory is lost when the PC is powered off.'],
+    ['Before a vendor sees the company’s network diagrams, both companies sign an agreement to keep each other’s information confidential. What is it?', ['A mutual non-disclosure agreement (MNDA)', 'An EULA', 'An AUP', 'An SLA'], 'An MNDA binds both parties to confidentiality.'],
+    ['When users sign in, a message warns that the system is for authorised use only and activity is monitored. What is this called?', ['A splash screen (log-on banner)', 'A certificate warning', 'A UAC prompt', 'A pop-up blocker'], 'Splash screens or log-on banners meet compliance needs by warning users before they sign in.'],
   ] },
 
 { id: 'c2-4.7', title: 'Communication and professionalism', mins: 11,

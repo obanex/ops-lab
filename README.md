@@ -17,13 +17,14 @@ collects every command on one page, and the course ends by pointing you at the S
 
 **A+ Exam Prep.** A complete preparation track for CompTIA A+ Core 1 (220-1201) and Core 2 (220-1202) at `#aplus`, in the
 IT & Linux group. It has a lesson for each of the 63 exam objectives (key facts, exam tips and a quick check that needs 80% to
-complete the objective), 411 original practice questions with explanations, drills by exam and domain (including "my mistakes"),
+complete the objective), 452 original practice questions with explanations, drills by exam and domain (including "my mistakes"),
 23 performance-based questions (matching, ordering, select-all and a router configuration), and timed mock exams: 90 questions in
 90 minutes, drawn by the official domain weights and scored on the 100–900 scale against the real pass marks (675 and 700). A mock
 in progress survives a reload. Readiness bars per domain come from each learner's answer history. Finishing every objective and
 PBQ and passing both mocks earns the A+ Exam Prep certificate. It is an independent course, not affiliated with CompTIA, and no
-question comes from a real exam. Objective titles are paraphrased; check them against CompTIA's official objectives document when
-it is revised.
+question comes from a real exam. Objectives follow CompTIA's official exam objectives documents (220-1201 and 220-1202, version 4.0),
+numbered the same way; titles are paraphrased. The troubleshooting methodology is not a Core 1 objective in V15, so it is
+mentioned in the troubleshooting lessons rather than tested.
 
 **Cases.** Forty incidents, each a simulated machine with something wrong. You get a ticket and a
 terminal; the checklist is evaluated against the machine's live state after every command, so a fix

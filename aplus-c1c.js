@@ -9,6 +9,7 @@
       '<b>Test and development</b>: spin up and throw away environments quickly; snapshots let you roll back.',
       '<b>Legacy software and OSs</b>: keep an old application running on the old OS it needs.',
       '<b>Cross-platform</b>: run Linux on a Windows laptop, or Windows on a Mac.',
+      '<b>Application virtualization</b>: run one application in an isolated package or stream it from a server, without installing it on the PC.',
     ]],
     ['Hypervisors and containers', [
       '<b>Type 1 (bare metal)</b>: runs directly on the hardware, e.g. VMware ESXi, Microsoft Hyper-V, KVM. Used in data centres.',
@@ -20,6 +21,7 @@
       'The host needs enough <b>CPU cores</b>, <b>RAM</b> (the host\'s plus each VM\'s), <b>storage</b> and <b>network</b> bandwidth, and CPU virtualization support enabled in UEFI.',
       'Each VM needs its own patching, antivirus and licences. Watch for <b>VM sprawl</b> (forgotten VMs) and <b>VM escape</b> (malware breaking out to the host).',
       'Virtual switches connect VMs to each other and to the physical network.',
+      'Requirements break down into <b>security</b> (isolation, patching), <b>network</b> (virtual switches, bandwidth) and <b>storage</b> (space and speed for virtual disks and snapshots).',
     ]],
   ],
   key: [['Type 1', 'Bare metal; data centres'], ['Type 2', 'Runs on a host OS; desktops'], ['Container', 'Shares the host kernel; lightweight'], ['Snapshot', 'Point to roll a VM back to'], ['VDI', 'Desktops hosted as VMs'], ['VM escape', 'Breaking out of a VM to the host']],
@@ -33,6 +35,7 @@
     ['Before installing updates on a test VM, an administrator wants a quick way to return to the current state if something breaks. What should be taken?', ['A snapshot', 'A container image', 'A full disk wipe', 'A DHCP reservation'], 'A snapshot captures the VM’s state so it can be rolled back.'],
     ['A host with 16 GB of RAM runs three VMs with 6 GB each, and everything is very slow. What is the MOST likely cause?', ['The VMs and host need more RAM than the host has', 'The hypervisor is Type 1', 'Secure Boot is enabled', 'The VMs use virtual switches'], 'Three 6 GB VMs need 18 GB before the host’s own needs. The host is overcommitted and paging heavily.'],
     ['Employees log in from thin clients to Windows desktops that actually run as VMs in the data centre. What is this called?', ['Virtual desktop infrastructure (VDI)', 'Infrastructure as a service', 'Software-defined networking', 'A Type 2 hypervisor'], 'VDI hosts user desktops as VMs on servers and delivers them over the network.'],
+    ['A company wants users to run a single legacy application from a server without installing it on each PC. Which approach fits?', ['Application virtualization', 'A Type 1 hypervisor on every desktop', 'RAID 1', 'A port replicator'], 'Application virtualization runs or streams an app in an isolated package without a local install.'],
   ] },
 
 { id: 'c1-4.2', title: 'Cloud computing concepts', mins: 14,
@@ -52,6 +55,9 @@
       '<b>Metered utilization</b>: pay for what you use. <b>Rapid elasticity</b>: scale up and down quickly with demand.',
       '<b>High availability</b>: redundancy across zones and regions. <b>File synchronization</b>: files sync across devices.',
       'Cloud-hosted desktops: <b>VDI in the cloud</b> (Desktop as a Service).',
+      '<b>Shared</b> vs <b>dedicated</b> resources: most cloud servers share hardware with other customers; dedicated hosts are reserved for one customer (for compliance or licensing), at a higher price.',
+      'Metered billing often includes <b>ingress/egress</b>: data coming in is usually free, data going <b>out</b> (egress) is often charged per GB.',
+      '<b>Availability</b>: spread across zones and regions so a failure does not take the service down.',
     ]],
   ],
   key: [['IaaS', 'Rent VMs and storage; you run the OS'], ['PaaS', 'Deploy code; provider runs the platform'], ['SaaS', 'Use the finished application'], ['Hybrid', 'Public plus private/on-premises'], ['Community', 'Shared by similar organisations'], ['Rapid elasticity', 'Scale quickly with demand']],
@@ -65,38 +71,12 @@
     ['A company keeps sensitive customer data on its own servers but runs its website on a public cloud, with the two connected. Which model is this?', ['Hybrid', 'Community', 'Private', 'Public'], 'Hybrid clouds combine private or on-premises resources with a public cloud.'],
     ['A company is billed each month only for the compute hours and storage it actually used. Which cloud characteristic does this describe?', ['Metered utilization', 'High availability', 'Rapid elasticity', 'Shared resources'], 'Metered (measured) service charges for actual usage.'],
     ['Which TWO responsibilities stay with the customer when using IaaS? (Choose two.)', ['Patching the guest operating system', 'Configuring the application and its data', 'Replacing failed physical disks', 'Physical security of the data centre', 'Power and cooling'], 2, 'In IaaS the provider handles the physical layer; the customer manages the OS, applications and data.'],
+    ['A company’s cloud bill is much higher than expected because customers download large videos from its cloud storage. Which charge is MOST likely responsible?', ['Egress (outbound data transfer)', 'Ingress (inbound data transfer)', 'Multitenancy', 'File synchronization'], 'Cloud providers usually charge for data leaving the cloud (egress), while ingress is often free.'],
+    ['A regulated company must run its cloud servers on hardware not shared with any other customer. What should it request?', ['Dedicated resources (dedicated hosts)', 'Shared resources', 'Rapid elasticity', 'A community cloud'], 'Dedicated hosts reserve physical hardware for one customer; shared resources are multitenant.'],
   ] },
 
 // ── 5.0 Hardware and network troubleshooting ────────────────────────────────
-{ id: 'c1-5.1', title: 'The troubleshooting methodology', mins: 12,
-  sum: 'The seven-step method CompTIA expects, in order, with what each step means in practice.',
-  sec: [
-    ['The seven steps', [
-      '<b>1. Identify the problem</b>: gather information from the user, identify user changes, and if needed back up data before making changes. Duplicate the problem if you can; question the user; check logs.',
-      '<b>2. Establish a theory of probable cause</b> (question the obvious). If needed, research knowledge bases and the internet.',
-      '<b>3. Test the theory to determine the cause</b>. If confirmed, plan the next steps. If not, establish a new theory or escalate.',
-      '<b>4. Establish a plan of action</b> to resolve the problem and implement the solution, referring to vendor instructions.',
-      '<b>5. Verify full system functionality</b> and, if applicable, implement preventive measures.',
-      '<b>6. Document</b> findings, actions and outcomes.',
-    ]],
-    ['Habits that come with it', [
-      'Always consider corporate policies, procedures and the impact before making changes.',
-      'Change one thing at a time so you know what fixed it.',
-      'Document throughout (the exam treats documentation as the final step, but good technicians take notes all along).',
-    ]],
-  ],
-  key: [['Step 1', 'Identify the problem (and back up)'], ['Step 2', 'Theory of probable cause'], ['Step 3', 'Test the theory'], ['Step 4', 'Plan of action and implement'], ['Step 5', 'Verify, and prevent'], ['Step 6', 'Document']],
-  tips: ['Backups happen in step 1, before changes.', 'Theory not confirmed? New theory or escalate.', 'Verify before you document.'],
-  q: [
-    ['A technician has confirmed that a failed network cable caused a user’s problem. According to the troubleshooting methodology, what should the technician do NEXT?', ['Establish a plan of action to resolve the problem and implement the solution', 'Document findings, actions and outcomes', 'Question the user about recent changes', 'Research the issue online'], 'After the theory is tested and confirmed, the next step is to plan and implement the fix.'],
-    ['A technician’s theory about a failing hard drive is tested and turns out to be wrong. What should the technician do?', ['Establish a new theory or escalate', 'Document the findings and close the ticket', 'Replace the hard drive anyway', 'Verify full system functionality'], 'If the theory is not confirmed, establish a new theory or escalate.'],
-    ['A user reports their PC is slow. Before making any changes, which step BEST protects the user?', ['Back up the user’s data', 'Reimage the PC', 'Update the BIOS', 'Close the ticket'], 'Backing up data before changes is part of identifying the problem in step 1.'],
-    ['A technician replaced a faulty power supply and the PC now boots. What should the technician do BEFORE documenting the work?', ['Verify full system functionality and implement preventive measures if applicable', 'Establish a theory of probable cause', 'Question the user about recent changes', 'Escalate the ticket'], 'Step 5, verifying functionality, comes before step 6, documentation.'],
-    ['Which TWO actions are part of identifying the problem? (Choose two.)', ['Question the user about what happened', 'Identify any recent changes to the system', 'Implement the solution', 'Document the outcome', 'Verify full system functionality'], 2, 'Identifying the problem includes gathering information, questioning the user and finding recent changes.'],
-    ['What is the FINAL step of the CompTIA troubleshooting methodology?', ['Document findings, actions and outcomes', 'Verify full system functionality', 'Test the theory to determine the cause', 'Establish a plan of action'], 'The last step is to document findings, actions and outcomes.'],
-  ] },
-
-{ id: 'c1-5.2', title: 'Troubleshoot motherboards, RAM, CPU and power', mins: 15,
+{ id: 'c1-5.1', title: 'Troubleshoot motherboards, RAM, CPU and power', mins: 15,
   sum: 'Matching symptoms to causes for the core components of a PC.',
   sec: [
     ['Symptoms and usual causes', [
@@ -113,6 +93,8 @@
       '<b>Grinding noise</b>: a failing fan or hard drive bearing.',
       '<b>Inaccurate system date/time</b> after power loss: CMOS battery.',
       '<b>Application crashes</b> in many programs at random: often RAM; run a memory diagnostic.',
+      '<b>Blank screen</b>, <b>random shutdowns</b> and <b>unusual noise</b> are the exam’s wording for these symptoms.',
+      'CompTIA no longer tests the troubleshooting methodology, but use it anyway: identify the problem, form a theory, test it, plan and fix, verify, document.',
     ]],
   ],
   key: [['Beep codes', 'POST errors; look up for the board'], ['Swollen capacitors', 'Replace motherboard'], ['Wrong date/time', 'CMOS battery'], ['Random crashes', 'Test RAM'], ['Shuts down when hot', 'Cooling: dust, fans, paste'], ['Burning smell', 'Power off now']],
@@ -126,7 +108,7 @@
     ['Each morning a PC shows the wrong date and time and the BIOS settings are back to defaults. Which TWO actions are appropriate? (Choose two.)', ['Replace the CMOS battery', 'Reconfigure the BIOS settings and set the time', 'Replace the power supply', 'Reinstall the operating system', 'Replace the RAM'], 2, 'A failed CMOS battery loses settings and time when power is removed; replace it and reconfigure.'],
   ] },
 
-{ id: 'c1-5.3', title: 'Troubleshoot drives and RAID arrays', mins: 13,
+{ id: 'c1-5.2', title: 'Troubleshoot drives and RAID arrays', mins: 13,
   sum: 'Recognising failing drives and broken arrays, and what to do about them.',
   sec: [
     ['Drive symptoms', [
@@ -141,6 +123,8 @@
       '<b>Degraded array</b>: one drive has failed in a redundant array; replace it promptly and let it rebuild.',
       '<b>RAID failure</b>: more drives failed than the level tolerates, or a controller failure; restore from backup.',
       'Use the RAID controller utility (or OS tools) to check status; keep spares and up-to-date firmware.',
+      '<b>Array missing</b>: the controller or OS no longer sees the array at all; check the controller, cables and its configuration (do not initialise the disks, which erases them).',
+      '<b>Audible alarms</b>: many RAID controllers beep when an array is degraded or a drive fails.',
     ]],
   ],
   key: [['Clicking', 'Mechanical failure; back up now'], ['SMART', 'Drive self-monitoring warning'], ['Bootable device not found', 'Boot order, cable or drive'], ['Degraded', 'Redundant array lost a drive'], ['Amber LED', 'Often a failed drive'], ['Not in File Explorer', 'Check Disk Management']],
@@ -152,9 +136,10 @@
     ['A PC displays "Bootable device not found" after a technician added a USB drive. What should be checked FIRST?', ['The boot order in the BIOS/UEFI', 'The RAM speed', 'The graphics driver', 'The network cable'], 'The firmware may be trying to boot from the USB drive; check the boot order.'],
     ['A monitoring tool reports a SMART predictive-failure warning on a workstation drive. What is the BEST response?', ['Back up the data and replace the drive', 'Ignore it until the drive fails', 'Format the drive', 'Disable SMART in the BIOS'], 'SMART warnings predict failure. Back up and plan a replacement.'],
     ['A RAID 1 array failed completely after both drives were damaged by a power surge. How should the data be recovered?', ['Restore from backup', 'Rebuild the array from one drive', 'Run chkdsk on each drive', 'Convert the array to RAID 0'], 'When more drives fail than the RAID level tolerates, the array is lost; restore from backup.'],
+    ['A server starts beeping loudly and the RAID management tool shows an array as degraded. What does the beeping indicate?', ['The RAID controller’s audible alarm is reporting a drive or array problem', 'The CMOS battery is low', 'The fans are failing', 'The UPS has switched to battery'], 'RAID controllers often sound an audible alarm when an array becomes degraded.'],
   ] },
 
-{ id: 'c1-5.4', title: 'Troubleshoot video, projectors and displays', mins: 12,
+{ id: 'c1-5.3', title: 'Troubleshoot video, projectors and displays', mins: 12,
   sum: 'No picture, a bad picture or no sound: displays and projectors.',
   sec: [
     ['No picture', [
@@ -167,6 +152,7 @@
       '<b>Flashing or flickering</b>: loose cable, refresh rate or failing backlight.',
       '<b>Dead pixels</b>: always black; <b>stuck pixels</b> always one colour. <b>Burn-in</b>: a permanent ghost image (OLED, plasma).',
       '<b>Incorrect colour display</b>: a loose or damaged cable (missing a colour), colour profile or settings.',
+      '<b>Sizing issues</b>: the picture is cut off or has black borders; check resolution, scaling and overscan settings. <b>Distorted image</b>: wrong aspect ratio or, on projectors, keystone that needs correcting.',
     ]],
     ['No sound', [
       '<b>Audio issues</b> over HDMI or DisplayPort: check the default playback device in the OS and the display\'s volume.',
@@ -181,9 +167,11 @@
     ['A monitor shows everything with a strong pink tint and no green. What is the MOST likely cause?', ['A loose or damaged video cable', 'A dead pixel', 'A failing CMOS battery', 'The wrong screen resolution'], 'Missing colours usually indicate a loose or damaged cable or connector.'],
     ['A user’s OLED display shows a faint image of the taskbar even when watching full-screen video. What is this?', ['Burn-in', 'Dead pixels', 'Incorrect data source', 'Refresh rate mismatch'], 'Burn-in leaves a permanent ghost of static images on OLED and plasma screens.'],
     ['A laptop connected to a TV over HDMI shows video but sound still comes from the laptop speakers. What should be changed?', ['Set the TV as the default playback device in the OS', 'Replace the HDMI cable with VGA', 'Update the BIOS', 'Change the TV’s input source'], 'Video is working, so the input and cable are fine. Choose the TV as the audio output device.'],
+    ['A projector’s image is wider at the top than at the bottom because it is mounted at an angle. What should be adjusted?', ['Keystone correction', 'The input source', 'The bulb', 'The refresh rate'], 'Keystone correction fixes the trapezoid distortion caused by projecting at an angle.'],
+    ['The edges of the Windows desktop are cut off on a TV used as a monitor. What should be checked?', ['The TV’s overscan or scaling setting and the output resolution', 'The HDMI cable’s audio channel', 'The projector bulb', 'The dead pixel count'], 'Sizing issues usually come from overscan, scaling or a mismatched resolution.'],
   ] },
 
-{ id: 'c1-5.5', title: 'Troubleshoot mobile device hardware', mins: 12,
+{ id: 'c1-5.4', title: 'Troubleshoot mobile device hardware', mins: 12,
   sum: 'Batteries, screens, charging, connectivity, liquid and heat on phones, tablets and laptops.',
   sec: [
     ['Power and battery', [
@@ -201,6 +189,9 @@
       '<b>Physically damaged ports</b>: bent pins or loose sockets; often a board or port replacement.',
       '<b>Poor or no connectivity</b>: airplane mode, antennas, the band in use, or a failed radio after a repair.',
       '<b>Liquid damage</b>: power off immediately, do not charge; check liquid contact indicators; professional cleaning or replacement.',
+      '<b>Malware</b> and <b>degraded performance</b>: slow, hot devices with pop-ups or high data use; check installed apps and storage.',
+      '<b>Unable to install new applications</b>: not enough storage, an unsupported OS version, or an MDM restriction.',
+      '<b>Stylus does not work</b>: flat stylus battery, not paired, or a stylus type the screen does not support.',
     ]],
   ],
   key: [['Swollen battery', 'Stop using; replace; recycle'], ['Charging issues', 'Cable, charger, port lint'], ['Digitizer', 'Touch in the wrong place'], ['Liquid', 'Power off, do not charge'], ['Liquid indicator', 'Shows if water got in'], ['Cursor drift', 'Clean, driver, calibrate']],
@@ -212,6 +203,8 @@
     ['Touches on a phone register about a centimetre below where the user taps. Which component is MOST likely faulty?', ['Digitizer', 'Battery', 'Wi-Fi antenna', 'Charging port'], 'The digitizer senses touch position. Misplaced touches point to a calibration or digitizer fault.'],
     ['A laptop’s mouse pointer moves on its own across the screen. Which TWO actions should be tried? (Choose two.)', ['Clean the touchpad and check for anything resting on it', 'Update or reinstall the touchpad driver', 'Replace the battery', 'Change the screen resolution', 'Reset the router'], 2, 'Cursor drift often comes from dirt, moisture or a resting palm on the touchpad, or from a driver problem.'],
     ['A phone gets very hot and the battery drains quickly even when the user is not using it. What should be checked FIRST?', ['Which apps are using the most battery and running in the background', 'The screen protector', 'The phone’s IMEI', 'The SIM card PIN'], 'Background apps (or malware) consuming CPU cause heat and fast drain; check battery usage by app.'],
+    ['A user cannot install any new apps on a company tablet; the store shows “blocked by your organisation”. What is the MOST likely cause?', ['An MDM policy restricting app installation', 'A swollen battery', 'A failing digitizer', 'A broken charging port'], 'MDM can block app installs on managed devices; storage and OS version are the other usual causes.'],
+    ['An active stylus stops drawing on a tablet but the touch screen still works with a finger. What should be checked FIRST?', ['The stylus battery or charge and its pairing', 'The tablet’s Wi-Fi antenna', 'The screen resolution', 'The SIM card'], 'Active styluses need power and often Bluetooth pairing; a finger working rules out the digitizer.'],
   ] },
 
 { id: 'c1-5.6', title: 'Troubleshoot printers', mins: 15,
@@ -233,6 +226,9 @@
     ]],
     ['The queue', [
       '<b>Multiple prints pending in queue</b> and nothing printing: clear the queue and restart the <b>Print Spooler</b> service.',
+      'A <b>frozen print queue</b> is fixed the same way.',
+      '<b>Tray not recognized</b>: reseat the tray, check its size sensors, and enable the tray in the printer’s installable options in the driver.',
+      '<b>Connectivity issues</b>: check the cable or Wi-Fi, the printer’s IP address and the port the driver uses.',
     ]],
   ],
   key: [['Toner smears off', 'Fuser'], ['Vertical lines', 'Drum or rollers (laser)'], ['Ghosting', 'Drum cleaning, fuser or transfer'], ['Garbled', 'Driver'], ['Several sheets at once', 'Separation pad'], ['Jobs stuck', 'Restart Print Spooler']],
@@ -245,9 +241,10 @@
     ['Every page from a laser printer has the same vertical black line in the same place. What is the MOST likely cause?', ['A scratch on the imaging drum', 'A corrupt print driver', 'Low toner', 'A stuck print queue'], 'A repeated vertical line usually comes from a scratch or debris on the drum.'],
     ['A user’s printout is a page of random characters, while others print fine. What should the technician check?', ['The print driver on the user’s computer', 'The toner cartridge', 'The fuser temperature', 'The paper type'], 'Garbled output from one computer points to that computer’s driver.'],
     ['A printer makes a grinding noise and jams on every job since a user cleared a jam last week. What is the MOST likely cause?', ['A foreign object or damaged gear inside the printer', 'Low toner', 'An incorrect paper size setting', 'A full print queue'], 'Grinding after a jam was cleared suggests a torn piece of paper, object or a broken gear.'],
+    ['After a new paper tray is added to a printer, users cannot select it from Windows. What should the technician do?', ['Enable the tray under the driver’s installable options (device settings)', 'Replace the fuser', 'Restart the Print Spooler', 'Clean the drum'], 'The driver must be told about installed options such as extra trays.'],
   ] },
 
-{ id: 'c1-5.7', title: 'Troubleshoot wired and wireless networks', mins: 15,
+{ id: 'c1-5.5', title: 'Troubleshoot network issues', mins: 15,
   sum: 'Slow, unreliable or missing network connections: likely causes and checks.',
   sec: [
     ['Symptoms', [
@@ -257,6 +254,8 @@
       '<b>High latency</b>: congestion, long paths, satellite links.',
       '<b>Port flapping</b>: a switch port goes up and down repeatedly; bad cable, faulty NIC or switch port, duplex mismatch.',
       '<b>External interference</b>: microwaves, cordless phones, Bluetooth, neighbouring networks, metal and concrete walls.',
+      '<b>Authentication failures</b>: wrong Wi-Fi passphrase, expired passwords, certificate or RADIUS problems, or a wrong clock.',
+      '<b>Intermittent internet connectivity</b> while the LAN works: the modem, the ISP line or the router’s WAN connection.',
     ]],
     ['Checks and tools', [
       'Start at the physical layer: link lights, cable, cable tester; then IP settings (<code>ipconfig</code>), then <code>ping</code> the gateway, an internet IP and a name.',
@@ -272,5 +271,6 @@
     ['Wi-Fi in one office corner is slow and drops often. A Wi-Fi analyzer shows five neighbouring networks on the same 2.4 GHz channel. What should be done?', ['Change to a less crowded channel or use the 5 GHz band', 'Increase the DHCP lease time', 'Disable WPA3', 'Replace the patch panel'], 'Co-channel interference slows Wi-Fi; pick a clear channel (1, 6 or 11) or move to 5 GHz.'],
     ['A user’s PC shows "No internet access" and has the address 169.254.30.2. Which TWO things should the technician check? (Choose two.)', ['The network cable or wireless connection', 'Whether the DHCP server is reachable and working', 'The printer driver', 'The DNS MX record', 'The screen resolution'], 2, 'An APIPA address means no DHCP reply: check the physical connection and the DHCP server.'],
     ['Which term describes variation in the delay of packets, which makes video calls stutter?', ['Jitter', 'Latency', 'Bandwidth', 'Port flapping'], 'Jitter is variation in delay. Latency is the delay itself.'],
+    ['Several laptops fail to join the corporate WPA3-Enterprise Wi-Fi with an authentication error, while phones with a pre-shared key network work. What should be checked?', ['The RADIUS server and the users’ credentials or certificates', 'The DHCP scope size', 'The channel width', 'The patch panel'], 'Enterprise Wi-Fi authentication goes through RADIUS; credential, certificate or server problems cause authentication failures.'],
   ] }
 );
