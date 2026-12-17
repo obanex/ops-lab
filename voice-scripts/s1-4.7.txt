@@ -1,8 +1,0 @@
-01	Security+ objective 4.7: Automation and orchestration.
-02	Where automation helps secure operations, its benefits, and the risks to consider.
-03	User provisioning, resource provisioning, guard rails (automatic limits that stop unsafe changes), security groups, ticket creation, escalation, enabling/disabling services and access, continuous integration and testing, and integrations and APIs.
-04	Efficiency/time saving, enforcing baselines, standard infrastructure configurations, scaling in a secure manner, employee retention (less tedious work), faster reaction time, a workforce multiplier.
-05	Complexity, cost, a single point of failure (if the automation breaks, everything does), technical debt (quick scripts that become hard to maintain), and ongoing supportability.
-06	Here are the key facts for objective 4.7. Pause here if you want to note them down.
-07	Exam tip. Automation that blocks creating a public storage bucket: guard rail.
-08	That is objective 4.7. Now try the quick check below. Score eighty percent to complete it.

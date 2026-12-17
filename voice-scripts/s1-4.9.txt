@@ -1,8 +1,0 @@
-01	Security+ objective 4.9: Data sources for investigations.
-02	Log data and other data sources that support an investigation.
-03	Firewall logs (allowed and blocked connections), application logs, endpoint logs, OS-specific security logs (Windows Security event log, Linux auth.log), IPS/IDS logs, network logs (switches, routers, DHCP, DNS) and metadata (data about data: email headers, file timestamps, photo EXIF).
-04	Vulnerability scans (was the target vulnerable?), automated reports, dashboards and packet captures (exact traffic content).
-05	Here are the key facts for objective 4.9. Pause here if you want to note them down.
-06	Exam tip. Which machine sent the phishing email: email header metadata.
-07	Exam tip. Who signed in to the server at 2 a.m.: OS security log.
-08	That is objective 4.9. Now try the quick check below. Score eighty percent to complete it.

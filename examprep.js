@@ -151,7 +151,6 @@ function renderLesson(root, o) {
     <header class="ap-lh"><p class="pg-eye">Domain ${o.dom}.0 · ${esc(ex.doms[o.dom - 1][0])}</p>
       <h1><span class="ap-no">${o.no}</span>${esc(o.title)}</h1><p class="ap-sum">${esc(o.sum)}</p>
       <p class="ap-meta"><span>~${o.mins} min</span><span>${qs.length} quick-check questions</span>${isDone ? '<span class="lx-badge">Completed</span>' : ''}</p></header>
-    <section class="ap-video" aria-label="Video lesson"></section>
     <div class="ap-lgrid">
       <article class="ap-art">${o.sec.map(([h, items]) => `<section class="ap-sec"><h2>${esc(h)}</h2><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul></section>`).join('')}</article>
       <aside class="ap-side">
@@ -168,7 +167,6 @@ function renderLesson(root, o) {
     </section>
     <nav class="lx-pn" aria-label="Objectives">${prev ? `<a href="#${R}-${prev.id}"><small>Previous</small>${EXAMS[prev.exam].name} ${prev.no} ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="nx" href="#${R}-${next.id}"><small>Next</small>${EXAMS[next.exam].name} ${next.no} ${esc(next.title)}</a>` : ''}</nav>
   </div>`;
-  window.OpsVideo?.mount($('.ap-video', root), o, { label: ex.name, onQuiz: () => $('#ap-quiz', root).scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }) });
   const box = $('.ap-qs', root), res = $('.ap-res', root), pass = $('.ap-pass', root), check = $('[data-check]', root), retry = $('[data-retry]', root);
   const paint = () => {
     box.innerHTML = drawn.map((d, k) => qHTML(d, k, { num: k + 1 })).join('');
