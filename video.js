@@ -51,7 +51,7 @@ function mount(host, o, ctx = {}) {
       <button type="button" data-cc aria-pressed="false" title="Show the narration as captions">CC</button><button type="button" data-fs aria-label="Full screen">⛶</button></div>
     <p class="vp-note"></p></div>`;
   const $ = s => host.querySelector(s), sceneEls = [...host.querySelectorAll('.vp-scene')];
-  let cur = 0, playing = false, rate = 1, timer = null, started = 0, audio = null, voiced = 0, token = 0;
+  let ext = 'mp3', cur = 0, playing = false, rate = 1, timer = null, started = 0, audio = null, voiced = 0, token = 0;
   const silentDur = c => Math.max(3, words(c.t) / 2.7 + 1.4);
   const dur = i => (cues[i].d || silentDur(cues[i])) / rate;
   const total = () => cues.reduce((n, _, i) => n + dur(i), 0);
@@ -72,7 +72,7 @@ function mount(host, o, ctx = {}) {
     if (!playing) return;
     const next = () => { if (my === token && playing) timer = setTimeout(() => go(cur + 1), 300); };
     if (cur < voiced) {
-      audio = audio || new Audio(); audio.src = `audio/${o.id}/${String(cur + 1).padStart(2, '0')}.mp3`; audio.playbackRate = rate;
+      audio = audio || new Audio(); audio.src = `audio/${o.id}/${String(cur + 1).padStart(2, '0')}.${ext}`; audio.playbackRate = rate;
       audio.onloadedmetadata = () => { cues[cur].d = audio.duration; };
       audio.onended = next; audio.onerror = () => { timer = setTimeout(next, silentDur(cues[cur]) / rate * 1000); };
       audio.play().catch(() => audio.onerror());
@@ -99,7 +99,7 @@ function mount(host, o, ctx = {}) {
     requestAnimationFrame(tick);
   };
   show(0); tick();
-  loadManifest().then(m => { voiced = Math.min(+m[o.id] || 0, cues.length); $('.vp-note').textContent = voiced ? 'Narrated lesson.' : 'Silent video lesson: slides play at a reading pace. Turn on CC to read along.'; });
+  loadManifest().then(m => { ext = m._ext || 'mp3'; voiced = Math.min(+m[o.id] || 0, cues.length); $('.vp-note').textContent = voiced ? 'Narrated lesson.' : 'Silent video lesson: slides play at a reading pace. Turn on CC to read along.'; });
   return { play, pause, cues: cues.length };
 }
 
