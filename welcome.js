@@ -19,7 +19,7 @@ const LINE = {
 function started() {
   if (store.get('ops-welcomed')) return true;
   if (window.OpsAccount?.user) return true;
-  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || OpsCanva.get().size > 0 || OpsEntre.get().size > 0 || OpsLead.get().size > 0 || OpsPM.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
+  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || OpsCanva.get().size > 0 || OpsEntre.get().size > 0 || OpsLead.get().size > 0 || OpsPM.get().size > 0 || OpsAPlus.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
 }
 // Accounts exist on the public site only (inside Claude, the Claude account keeps progress). accounts.js loads after
 // this page first renders, so decide from where we are rather than whether OpsAccount is there yet.
@@ -100,6 +100,7 @@ function render(root) {
   const C = [
     ['it', 'lnx', 'lnx', 'Linux', 'The command line from zero', course(() => OpsLinux.get(), OpsLinuxCourse.LESSONS, 'linux'), 'lessons'],
     ...['it', 'sys', 'net', 'sec'].map(t => ['it', t, t, NAME[t], LINE[t], track(t), 'cases']),
+    ['it', 'apl', 'cert', 'A+ Exam Prep', 'CompTIA Core 1 and Core 2: lessons, PBQs, mocks', course(() => OpsAPlus.get(), OpsAPlusCourse.LESSONS, 'aplus'), 'objectives'],
     ['cr', 'gfx', 'gfx', 'Graphic Design', 'Colour, type, layout and print', course(() => OpsDesign.get(), OpsDesignCourse.LESSONS, 'design'), 'lessons'],
     ['cr', 'gfx', 'cnv', 'Designing in Canva', 'Templates, layers, Brand Kit and resizing', course(() => OpsCanva.get(), OpsCanvaCourse.LESSONS, 'canva'), 'lessons'],
     ['cr', 'pho', 'pho', 'Photography', 'Exposure, focus and composition', course(() => OpsPhoto.get(), OpsPhotoCourse.LESSONS, 'photo'), 'lessons'],
@@ -151,7 +152,7 @@ function render(root) {
     <header class="wl-top">
       <h1 class="pg-h1">Learn real skills by <em>doing the job.</em></h1>
       <p class="pg-lede">Free, hands-on courses in IT, design and business. Every lesson is a small real task in a working tool, and it checks your result.</p>
-      <ul class="wl-facts"><li><b>12</b> courses</li><li><b>${nItems}</b> lessons and cases</li><li><b>${nCert}</b> certificates</li><li><b>Free</b>, nothing to install</li></ul>
+      <ul class="wl-facts"><li><b>${C.length}</b> courses</li><li><b>${nItems}</b> lessons and cases</li><li><b>${nCert}</b> certificates</li><li><b>Free</b>, nothing to install</li></ul>
       <div class="pg-cta">${cta}</div>
       <p class="wl-note">${note}</p>
     </header>

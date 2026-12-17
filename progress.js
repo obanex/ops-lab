@@ -19,8 +19,8 @@ window.OpsProgress = (() => {
     merge(ids, source = 'sync') { const s = new Set(this.get()); const before = s.size; for (const id of ids || []) if (typeof id === 'string') s.add(id); if (s.size === before) return 0; write([...s]); emit('ops-progress', source); return s.size - before; },
     // Starting over clears scores, achievements and saved cases too.
     clear() {
-      write([]); OpsScores.clear(); OpsAch.clear(); OpsLinux.clear(); OpsPhoto.clear(); OpsMarketing.clear(); OpsDesign.clear(); OpsCanva.clear(); OpsEntre.clear(); OpsLead.clear(); OpsPM.clear(); OpsCerts.clear();
-      try { Object.keys(localStorage).filter(k => k.startsWith('ops-run:')).forEach(drop); } catch (e) { /* ignore */ }
+      write([]); OpsScores.clear(); OpsAch.clear(); OpsLinux.clear(); OpsPhoto.clear(); OpsMarketing.clear(); OpsDesign.clear(); OpsCanva.clear(); OpsEntre.clear(); OpsLead.clear(); OpsPM.clear(); OpsAPlus.clear(); OpsCerts.clear();
+      try { Object.keys(localStorage).filter(k => k.startsWith('ops-run:') || k.startsWith('ops-aplus-')).forEach(drop); } catch (e) { /* ignore */ }
       emit('ops-progress', 'reset');
     },
   };
@@ -85,6 +85,8 @@ window.OpsEntre = idSet('ops-entre');
 window.OpsLead = idSet('ops-lead');
 // Project management lessons finished.
 window.OpsPM = idSet('ops-pm');
+// A+ exam prep: finished objectives (c1-2.1), solved PBQs (pbq-ID) and passed mock exams (mock-c1, mock-c2).
+window.OpsAPlus = idSet('ops-aplus');
 // Certificates earned: { id: 'YYYY-MM-DD' }. Merging keeps the earliest date.
 window.OpsCerts = (() => {
   const KEY = 'ops-certs'; let mem = {};

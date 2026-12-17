@@ -15,6 +15,16 @@ system, shell skills, an admin toolkit, and shell scripting up to a backup that 
 tick themselves as you work. Stuck? *Show me* reveals the command and *Type it* fills it in. A cheat sheet
 collects every command on one page, and the course ends by pointing you at the Sysadmin cases.
 
+**A+ Exam Prep.** A complete preparation track for CompTIA A+ Core 1 (220-1201) and Core 2 (220-1202) at `#aplus`, in the
+IT & Linux group. It has a lesson for each of the 63 exam objectives (key facts, exam tips and a quick check that needs 80% to
+complete the objective), 411 original practice questions with explanations, drills by exam and domain (including "my mistakes"),
+23 performance-based questions (matching, ordering, select-all and a router configuration), and timed mock exams: 90 questions in
+90 minutes, drawn by the official domain weights and scored on the 100–900 scale against the real pass marks (675 and 700). A mock
+in progress survives a reload. Readiness bars per domain come from each learner's answer history. Finishing every objective and
+PBQ and passing both mocks earns the A+ Exam Prep certificate. It is an independent course, not affiliated with CompTIA, and no
+question comes from a real exam. Objective titles are paraphrased; check them against CompTIA's official objectives document when
+it is revised.
+
 **Cases.** Forty incidents, each a simulated machine with something wrong. You get a ticket and a
 terminal; the checklist is evaluated against the machine's live state after every command, so a fix
 only counts if it actually works. There are **40 cases, ten per track**, in **eight levels of five**: every five you solve, in any
@@ -186,6 +196,9 @@ Then open <http://localhost:8000>.
 | `lead.js` | The business leadership tools, the course page and lesson screen |
 | `pm-lessons.js` | The project management course: the Riverside project's data, the schedule maths and the 10 lessons |
 | `pm.js` | The project tools, the course page and lesson screen |
+| `aplus-c1a.js` … `aplus-c2c.js` | A+ content: one entry per exam objective with its lesson and practice questions (Core 1 and Core 2) |
+| `aplus-pbq.js` | The 23 A+ performance-based questions |
+| `aplus.js` | The A+ track page, lessons and quick checks, practice drills, mock exams and the PBQ simulator |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
 | `admin.js` | The admin learner dashboard (`#admin`), website only |
 | `supabase/admin.sql` | One-time database setup for the admin dashboard: the admins table and its two functions |

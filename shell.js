@@ -98,6 +98,7 @@ function renderHome() {
   OpsEntreCourse.promo($('#en-promo'));
   OpsLeadCourse.promo($('#ld-promo'));
   OpsPMCourse.promo($('#pm-promo'));
+  OpsAPlusCourse.promo($('#ap-promo'));
   OpsCertsUI.renderHome();
   $('#track-cards').innerHTML = ['it', 'sys', 'net', 'sec'].map(t => {
     const cs = CASES.filter(c => c.track === t), n = cs.filter(c => done.has(c.id)).length;
@@ -112,7 +113,7 @@ const footer = () => {
   const done = solved(), per = FOOT_TRACKS.map(([t, slug, name]) => { const all = CASES.filter(c => c.track === t); return { t, slug, name, n: all.filter(c => done.has(c.id)).length, of: all.length }; });
   const lx = OpsLinuxCourse.count(), lxOf = OpsLinuxCourse.LESSONS.length, ph = OpsPhotoCourse.count(), phOf = OpsPhotoCourse.LESSONS.length, mk = OpsMarketingCourse.count(), mkOf = OpsMarketingCourse.LESSONS.length, gd = OpsDesignCourse.count(), gdOf = OpsDesignCourse.LESSONS.length, cv = OpsCanvaCourse.count(), cvOf = OpsCanvaCourse.LESSONS.length, en = OpsEntreCourse.count(), enOf = OpsEntreCourse.LESSONS.length, ld = OpsLeadCourse.count(), ldOf = OpsLeadCourse.LESSONS.length, pm = OpsPMCourse.count(), pmOf = OpsPMCourse.LESSONS.length;
   // Footer lists and progress bars follow the same three groups as the top bar.
-  const GROUPS = [['IT & Linux', [...per.map(p => [`#${p.slug}`, p.t, p.name, p.name.replace(' Support', ''), p.n, p.of]), ['#linux', 'lnx', 'Learn Linux', 'Linux', lx, lxOf]]],
+  const GROUPS = [['IT & Linux', [...per.map(p => [`#${p.slug}`, p.t, p.name, p.name.replace(' Support', ''), p.n, p.of]), ['#linux', 'lnx', 'Learn Linux', 'Linux', lx, lxOf], ['#aplus', 'apl', 'A+ Exam Prep', 'A+ prep', OpsAPlusCourse.count(), OpsAPlusCourse.LESSONS.length]]],
     ['Creative', [['#design', 'gfx', 'Learn Graphic Design', 'Design', gd, gdOf], ['#canva', 'gfx', 'Designing in Canva', 'Canva', cv, cvOf], ['#photo', 'pho', 'Learn Photography', 'Photo', ph, phOf]]],
     ['Business', [['#entrepreneur', 'ent', 'Learn Entrepreneurship', 'Startup', en, enOf], ['#leadership', 'ldr', 'Learn Business Leadership', 'Bus. leadership', ld, ldOf], ['#projects', 'pm', 'Learn Project Management', 'Projects', pm, pmOf], ['#marketing', 'mkt', 'Learn Digital Marketing', 'Marketing', mk, mkOf]]]];
   $('#foot-tracks').innerHTML = GROUPS.map(([g, items]) => `<li class="ft-g"><span>${esc(g)}</span><ul>${items.map(([href, t, name, , n, of]) => `<li><a href="${href}" data-track="${t}"><i class="dot" aria-hidden="true"></i><span class="t">${name}</span><span class="n">${n}/${of}</span></a></li>`).join('')}</ul></li>`).join('');
@@ -216,6 +217,7 @@ function route() {
   else if (h === 'entrepreneur' || h.startsWith('entrepreneur-')) { view = 'entre'; t = 'ent'; lesson = h.slice(13) || null; }
   else if (h === 'leadership' || h.startsWith('leadership-')) { view = 'lead'; t = 'ldr'; lesson = h.slice(11) || null; }
   else if (h === 'projects' || h.startsWith('projects-')) { view = 'pm'; t = 'pm'; lesson = h.slice(9) || null; }
+  else if (h === 'aplus' || h.startsWith('aplus-')) { view = 'aplus'; t = 'apl'; lesson = h.slice(6) || null; }
   else if (h === 'profile') view = 'profile';
   else if (h === 'admin' || h.startsWith('admin-')) view = 'admin';
   else if (h === 'certificates' || h.startsWith('cert-')) { view = 'cert'; cert = h === 'certificates' ? null : h.slice(5); }
@@ -234,7 +236,7 @@ function route() {
   // On narrow screens the tab row scrolls sideways: keep the current tab in view.
   { const cur = $('.tabs-top [aria-current="page"]'), nav = $('.tabs-top'); if (cur && nav.scrollWidth > nav.clientWidth) { const a = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); if (a.right > b.right) nav.scrollLeft += a.right - b.right + 8; else if (a.left < b.left) nav.scrollLeft -= b.left - a.left + 8; } }
   const locked = view === 'case' && !OpsCases.isUnlocked(caseId);
-  const key = view + '|' + t + '|' + (view === 'case' ? caseId + locked : view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' || view === 'lead' || view === 'pm' ? lesson : view === 'cert' ? cert : view === 'admin' ? h : '');
+  const key = view + '|' + t + '|' + (view === 'case' ? caseId + locked : view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' || view === 'lead' || view === 'pm' ? lesson : view === 'cert' ? cert : view === 'admin' || view === 'aplus' ? h : '');
   if (view === 'home') { renderHome(); document.title = 'Ops Lab: learn IT, design, business and photography'; }
   if (view === 'welcome') { OpsWelcome.render($('#welcome-root')); document.title = 'Ops Lab: learn IT, design, business and photography'; }
   if (view === 'case' || ((view === 'linux' || view === 'photo' || view === 'marketing' || view === 'design' || view === 'canva' || view === 'entre' || view === 'lead' || view === 'pm') && lesson)) store.set('ops-welcomed', '1');
@@ -245,6 +247,7 @@ function route() {
   if (view === 'admin') document.title = `${window.OpsAdmin ? OpsAdmin.render($('#admin-root'), h.slice(6)) : 'Admin'} · Ops Lab`;
   if (view === 'photo' && key !== last) document.title = `${OpsPhotoCourse.render($('#photo-root'), lesson)} · Ops Lab`;
   if (view === 'pm' && key !== last) document.title = `${OpsPMCourse.render($('#pm-root'), lesson)} · Ops Lab`;
+  if (view === 'aplus' && key !== last) document.title = `${OpsAPlusCourse.render($('#aplus-root'), lesson)} · Ops Lab`;
   if (view === 'lead' && key !== last) document.title = `${OpsLeadCourse.render($('#lead-root'), lesson)} · Ops Lab`;
   if (view === 'entre' && key !== last) document.title = `${OpsEntreCourse.render($('#entre-root'), lesson)} · Ops Lab`;
   if (view === 'canva' && key !== last) document.title = `${OpsCanvaCourse.render($('#canva-root'), lesson)} · Ops Lab`;
@@ -278,6 +281,11 @@ window.addEventListener('ops-ach', footer);
 window.addEventListener('ops-profile', () => { if (!$('#v-home').hidden) renderHome(); });
 // A finished lesson (here or synced from another device) updates the footer, the home banner and the course page.
 // A finished photography lesson updates the footer, the home banner and the course page.
+window.addEventListener('ops-aplus', () => {
+  footer();
+  if (!$('#v-home').hidden) OpsAPlusCourse.promo($('#ap-promo'));
+  if (!$('#v-aplus').hidden && $('#aplus-root .ap-track')) OpsAPlusCourse.render($('#aplus-root'));
+});
 window.addEventListener('ops-pm', () => {
   footer();
   if (!$('#v-home').hidden) OpsPMCourse.promo($('#pm-promo'));
