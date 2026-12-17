@@ -15,8 +15,8 @@ if (typeof window.claude?.use === 'function') return; // inside Claude: Claude a
 const st = { client: null, user: null, state: 'loading', mode: 'signin', msg: null, busy: false, recovery: false, lastSync: null, remoteSig: null, pushing: false, again: false, then: null, skip: null, intro: null };
 
 // ── Progress <-> account ────────────────────────────────────────────────────
-const snapshot = () => ({ v: 1, solved: [...OpsProgress.get()].sort(), scores: OpsScores.get(), ach: [...OpsAch.get()].sort(), linux: [...OpsLinux.get()].sort(), photo: [...OpsPhoto.get()].sort(), marketing: [...OpsMarketing.get()].sort(), design: [...OpsDesign.get()].sort(), canva: [...OpsCanva.get()].sort(), entre: [...OpsEntre.get()].sort(), lead: [...OpsLead.get()].sort(), pm: [...OpsPM.get()].sort(), aplus: [...OpsAPlus.get()].sort(), netplus: [...OpsNetPlus.get()].sort(), certs: OpsCerts.get(), profile: OpsProfile.get() });
-const sig = d => JSON.stringify({ solved: d.solved, scores: d.scores, ach: d.ach, linux: d.linux, photo: d.photo, marketing: d.marketing, design: d.design, canva: d.canva, entre: d.entre, lead: d.lead, pm: d.pm, aplus: d.aplus, netplus: d.netplus, certs: d.certs, profile: d.profile?.updated || '' });
+const snapshot = () => ({ v: 1, solved: [...OpsProgress.get()].sort(), scores: OpsScores.get(), ach: [...OpsAch.get()].sort(), linux: [...OpsLinux.get()].sort(), photo: [...OpsPhoto.get()].sort(), marketing: [...OpsMarketing.get()].sort(), design: [...OpsDesign.get()].sort(), canva: [...OpsCanva.get()].sort(), entre: [...OpsEntre.get()].sort(), lead: [...OpsLead.get()].sort(), pm: [...OpsPM.get()].sort(), aplus: [...OpsAPlus.get()].sort(), netplus: [...OpsNetPlus.get()].sort(), secplus: [...OpsSecPlus.get()].sort(), certs: OpsCerts.get(), profile: OpsProfile.get() });
+const sig = d => JSON.stringify({ solved: d.solved, scores: d.scores, ach: d.ach, linux: d.linux, photo: d.photo, marketing: d.marketing, design: d.design, canva: d.canva, entre: d.entre, lead: d.lead, pm: d.pm, aplus: d.aplus, netplus: d.netplus, secplus: d.secplus, certs: d.certs, profile: d.profile?.updated || '' });
 function mergeIn(d) {
   if (!d || typeof d !== 'object') return;
   const fire = name => window.dispatchEvent(new CustomEvent(name, { detail: { source: 'account' } }));
@@ -32,6 +32,7 @@ function mergeIn(d) {
   if (Array.isArray(d.pm) && OpsPM.add(...d.pm.filter(x => typeof x === 'string'))) fire('ops-pm');
   if (Array.isArray(d.aplus) && OpsAPlus.add(...d.aplus.filter(x => typeof x === 'string'))) fire('ops-aplus');
   if (Array.isArray(d.netplus) && OpsNetPlus.add(...d.netplus.filter(x => typeof x === 'string'))) fire('ops-netplus');
+  if (Array.isArray(d.secplus) && OpsSecPlus.add(...d.secplus.filter(x => typeof x === 'string'))) fire('ops-secplus');
   if (OpsCerts.merge(d.certs)) fire('ops-certs');
   OpsProfile.merge(d.profile, 'account');
   if (Array.isArray(d.solved)) OpsProgress.merge(d.solved, 'account');
@@ -57,7 +58,7 @@ async function push(force) {
 }
 let timer = null;
 const schedule = () => { clearTimeout(timer); timer = setTimeout(() => push(), 1200); };
-for (const ev of ['ops-progress', 'ops-scores', 'ops-ach', 'ops-linux', 'ops-photo', 'ops-marketing', 'ops-design', 'ops-canva', 'ops-entre', 'ops-lead', 'ops-pm', 'ops-aplus', 'ops-netplus', 'ops-certs', 'ops-profile']) window.addEventListener(ev, e => { if (st.user && e.detail?.source !== 'account') schedule(); });
+for (const ev of ['ops-progress', 'ops-scores', 'ops-ach', 'ops-linux', 'ops-photo', 'ops-marketing', 'ops-design', 'ops-canva', 'ops-entre', 'ops-lead', 'ops-pm', 'ops-aplus', 'ops-netplus', 'ops-secplus', 'ops-certs', 'ops-profile']) window.addEventListener(ev, e => { if (st.user && e.detail?.source !== 'account') schedule(); });
 
 async function syncNow() {
   setState('syncing');

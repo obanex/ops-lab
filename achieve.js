@@ -11,14 +11,14 @@ const TRACK = { it: 'IT Support', sys: 'Sysadmin', net: 'Network', sec: 'Securit
 function ctx() {
   const solved = new Set(OpsProgress.get()), sc = OpsScores.get();
   const runs = Object.entries(sc).map(([id, s]) => ({ ...s, cs: caseOf(id) })).filter(r => r.cs);
-  return { solved, runs, n: solved.size, threeStars: runs.filter(r => r.stars === 3).length, guides: OpsSeen.guides.get().size, devices: OpsSeen.devices.get().size, lx: OpsLinux.get().size, ph: OpsPhoto.get().size, mk: OpsMarketing.get().size, gd: OpsDesign.get().size, cv: OpsCanva.get().size, en: OpsEntre.get().size, ld: OpsLead.get().size, pm: OpsPM.get().size, ap: OpsAPlus.get(), np: OpsNetPlus.get() };
+  return { solved, runs, n: solved.size, threeStars: runs.filter(r => r.stars === 3).length, guides: OpsSeen.guides.get().size, devices: OpsSeen.devices.get().size, lx: OpsLinux.get().size, ph: OpsPhoto.get().size, mk: OpsMarketing.get().size, gd: OpsDesign.get().size, cv: OpsCanva.get().size, en: OpsEntre.get().size, ld: OpsLead.get().size, pm: OpsPM.get().size, ap: OpsAPlus.get(), np: OpsNetPlus.get(), sp: OpsSecPlus.get() };
 }
 const trackDone = (c, t) => CASES.filter(x => x.track === t).every(x => c.solved.has(x.id));
 const solvedWhere = (c, f) => CASES.filter(x => c.solved.has(x.id) && f(x)).length;
 
 // [id, name, how to earn it, badge text, colour, test, progress text]
 const LX = OpsLinuxData.LESSONS.length, PHN = OpsPhotoData.LESSONS.length, MKN = OpsMarketingData.LESSONS.length, GDN = OpsDesignData.LESSONS.length, CVN = OpsCanvaData.LESSONS.length, ENN = OpsEntreData.LESSONS.length, LDN = OpsLeadData.LESSONS.length, PMN = OpsPMData.LESSONS.length;
-const APO = OpsAPlusCourse.LESSONS, APP = OpsAPlusCourse.PBQ, NPO = OpsNetPlusCourse.LESSONS, NPP = OpsNetPlusCourse.PBQ;
+const APO = OpsAPlusCourse.LESSONS, APP = OpsAPlusCourse.PBQ, NPO = OpsNetPlusCourse.LESSONS, NPP = OpsNetPlusCourse.PBQ, SPO = OpsSecPlusCourse.LESSONS, SPP = OpsSecPlusCourse.PBQ;
 const LIST = [
   ['lx-first', 'Hello, shell', 'Finish your first Linux lesson.', '>_', 'lnx', c => c.lx >= 1],
   ['first', 'First ticket', 'Solve your first case.', '1', 'brand', c => c.n >= 1],
@@ -55,6 +55,9 @@ const LIST = [
   ['np-first', 'Packets in flight', 'Complete your first Network+ exam objective.', 'N+', 'npl', c => NPO.some(o => c.np.has(o.id))],
   ['np-pbq', 'Network builder', `Solve all ${NPP.length} Network+ performance-based questions.`, '⌗', 'npl', c => NPP.every(p => c.np.has('pbq-' + p.id)), c => `${NPP.filter(p => c.np.has('pbq-' + p.id)).length}/${NPP.length}`],
   ['np-mock', 'Network ready', 'Pass the Network+ mock exam.', '720', 'npl', c => c.np.has('mock-n1')],
+  ['sp-first', 'First line of defence', 'Complete your first Security+ exam objective.', 'S+', 'spl', c => SPO.some(o => c.sp.has(o.id))],
+  ['sp-pbq', 'Defender', `Solve all ${SPP.length} Security+ performance-based questions.`, '⛨', 'spl', c => SPP.every(p => c.sp.has('pbq-' + p.id)), c => `${SPP.filter(p => c.sp.has('pbq-' + p.id)).length}/${SPP.length}`],
+  ['sp-mock', 'Security ready', 'Pass the Security+ mock exam.', '750', 'spl', c => c.sp.has('mock-s1')],
   ['ap-mocks', 'Exam ready', 'Pass both A+ mock exams (Core 1 and Core 2).', '900', 'apl', c => c.ap.has('mock-c1') && c.ap.has('mock-c2'), c => `${['mock-c1', 'mock-c2'].filter(x => c.ap.has(x)).length}/2`],
   ['reader', 'Well read', 'Open 10 field guides.', '¶', 'brand', c => c.guides >= 10, c => `${Math.min(c.guides, 10)}/10`],
   ['hardware', 'Hands on the hardware', 'Open 8 devices in the hardware viewer.', '⚙', 'brand', c => c.devices >= 8, c => `${Math.min(c.devices, 8)}/8`],
@@ -99,6 +102,7 @@ window.addEventListener('ops-lead', e => { check(e.detail?.source !== 'local'); 
 window.addEventListener('ops-pm', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-aplus', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-netplus', e => { check(e.detail?.source !== 'local'); render(); });
+window.addEventListener('ops-secplus', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-progress', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-scores', e => { check(e.detail?.source !== 'local'); render(); });
 window.addEventListener('ops-ach', render);

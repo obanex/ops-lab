@@ -19,7 +19,7 @@ const LINE = {
 function started() {
   if (store.get('ops-welcomed')) return true;
   if (window.OpsAccount?.user) return true;
-  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || OpsCanva.get().size > 0 || OpsEntre.get().size > 0 || OpsLead.get().size > 0 || OpsPM.get().size > 0 || OpsAPlus.get().size > 0 || OpsNetPlus.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
+  try { return OpsCases.solved().length > 0 || OpsLinux.get().size > 0 || OpsPhoto.get().size > 0 || OpsMarketing.get().size > 0 || OpsDesign.get().size > 0 || OpsCanva.get().size > 0 || OpsEntre.get().size > 0 || OpsLead.get().size > 0 || OpsPM.get().size > 0 || OpsAPlus.get().size > 0 || OpsNetPlus.get().size > 0 || OpsSecPlus.get().size > 0 || Object.keys(OpsScores.get()).length > 0; } catch (e) { return false; }
 }
 // Accounts exist on the public site only (inside Claude, the Claude account keeps progress). accounts.js loads after
 // this page first renders, so decide from where we are rather than whether OpsAccount is there yet.
@@ -102,6 +102,7 @@ function render(root) {
     ...['it', 'sys', 'net', 'sec'].map(t => ['it', t, t, NAME[t], LINE[t], track(t), 'cases']),
     ['it', 'apl', 'cert', 'A+ Exam Prep', 'CompTIA Core 1 and Core 2: lessons, PBQs, mocks', course(() => OpsAPlus.get(), OpsAPlusCourse.LESSONS, 'aplus'), 'objectives'],
     ['it', 'npl', 'net', 'Network+ Exam Prep', 'CompTIA N10-009: lessons, PBQs, a mock exam', course(() => OpsNetPlus.get(), OpsNetPlusCourse.LESSONS, 'netplus'), 'objectives'],
+    ['it', 'spl', 'sec', 'Security+ Exam Prep', 'CompTIA SY0-701: lessons, PBQs, a mock exam', course(() => OpsSecPlus.get(), OpsSecPlusCourse.LESSONS, 'secplus'), 'objectives'],
     ['cr', 'gfx', 'gfx', 'Graphic Design', 'Colour, type, layout and print', course(() => OpsDesign.get(), OpsDesignCourse.LESSONS, 'design'), 'lessons'],
     ['cr', 'gfx', 'cnv', 'Designing in Canva', 'Templates, layers, Brand Kit and resizing', course(() => OpsCanva.get(), OpsCanvaCourse.LESSONS, 'canva'), 'lessons'],
     ['cr', 'pho', 'pho', 'Photography', 'Exposure, focus and composition', course(() => OpsPhoto.get(), OpsPhotoCourse.LESSONS, 'photo'), 'lessons'],

@@ -19,8 +19,8 @@ window.OpsProgress = (() => {
     merge(ids, source = 'sync') { const s = new Set(this.get()); const before = s.size; for (const id of ids || []) if (typeof id === 'string') s.add(id); if (s.size === before) return 0; write([...s]); emit('ops-progress', source); return s.size - before; },
     // Starting over clears scores, achievements and saved cases too.
     clear() {
-      write([]); OpsScores.clear(); OpsAch.clear(); OpsLinux.clear(); OpsPhoto.clear(); OpsMarketing.clear(); OpsDesign.clear(); OpsCanva.clear(); OpsEntre.clear(); OpsLead.clear(); OpsPM.clear(); OpsAPlus.clear(); OpsNetPlus.clear(); OpsCerts.clear();
-      try { Object.keys(localStorage).filter(k => k.startsWith('ops-run:') || k.startsWith('ops-aplus-') || k.startsWith('ops-netplus-')).forEach(drop); } catch (e) { /* ignore */ }
+      write([]); OpsScores.clear(); OpsAch.clear(); OpsLinux.clear(); OpsPhoto.clear(); OpsMarketing.clear(); OpsDesign.clear(); OpsCanva.clear(); OpsEntre.clear(); OpsLead.clear(); OpsPM.clear(); OpsAPlus.clear(); OpsNetPlus.clear(); OpsSecPlus.clear(); OpsCerts.clear();
+      try { Object.keys(localStorage).filter(k => k.startsWith('ops-run:') || k.startsWith('ops-aplus-') || k.startsWith('ops-netplus-') || k.startsWith('ops-secplus-')).forEach(drop); } catch (e) { /* ignore */ }
       emit('ops-progress', 'reset');
     },
   };
@@ -89,6 +89,8 @@ window.OpsPM = idSet('ops-pm');
 window.OpsAPlus = idSet('ops-aplus');
 // Network+ exam prep: the same kinds of ids (n1-2.1, pbq-ID, mock-n1).
 window.OpsNetPlus = idSet('ops-netplus');
+// Security+ exam prep: s1-2.1, pbq-ID, mock-s1.
+window.OpsSecPlus = idSet('ops-secplus');
 // Certificates earned: { id: 'YYYY-MM-DD' }. Merging keeps the earliest date.
 window.OpsCerts = (() => {
   const KEY = 'ops-certs'; let mem = {};

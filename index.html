@@ -55,7 +55,7 @@
   --radius: 10px;
   --c-eth: #2160c4; --c-fiber: #b97400; --c-power: #c03a2f; --c-mgmt: #7344bd; --c-wireless: #08867b; --c-control: #b2307a; --c-status: #21844a; --c-passive: #687275;
   --ch-dark: #2a3236; --ch-dark-e: #192023; --ch-steel: #56626a; --ch-steel-e: #3b454b; --ch-white: #f3f4f1; --ch-white-e: #bfc6c3; --ear: #8b959a; --ear-e: #697378; --plastic: #f8f9f6; --plastic-e: #e2e6e2; --plastic-back: #e8ebe7; --well: #ccd3cf;
-  --lnx: #6a3fc4; --pho: #a3317a; --mkt: #4f7d00; --gfx: #c2410c; --ent: #0369a1; --ldr: #a16207; --pm: #4338ca; --apl: #0e7490; --npl: #be185d; --net: #2463d6; --sys: #b35f00; --sec: #c92f47; --it: #0b8073; --ok: #17773f; --bad: #b3352a; --warn: #9a5f00; --violet: #6843b4;
+  --lnx: #6a3fc4; --pho: #a3317a; --mkt: #4f7d00; --gfx: #c2410c; --ent: #0369a1; --ldr: #a16207; --pm: #4338ca; --apl: #0e7490; --npl: #be185d; --spl: #9f1239; --net: #2463d6; --sys: #b35f00; --sec: #c92f47; --it: #0b8073; --ok: #17773f; --bad: #b3352a; --warn: #9a5f00; --violet: #6843b4;
   --panel: #ffffff; --acc: var(--brand); --acc-ink: #ffffff; --band-ink: #ffffff;
   --ok-soft: #dcf1e3; --bad-soft: #f9e0e3; --warn-soft: #f6ead0;
   --shadow: 0 1px 2px #1a24330f, 0 10px 30px -18px #1a243340;
@@ -79,9 +79,9 @@
   --bg: #fbebe2; --bg-2: #f7dfd2; --panel-2: #fdf2ec; --panel-3: #f6e1d5; --line: #ecd0c1; --line-2: #dbae98; --ink: #2d1a14; --ink-2: #5b3f35; --ink-3: #85665b;
   --brand: #d2542f; --mat: #fdf5f0; --mat-line: #f3dfd3; --cable: #2463d6; --accent-soft: #fbe3d8; --rule-soft: #f5e3da;
 }
-[data-track="net"] { --acc: var(--net); } [data-track="sys"] { --acc: var(--sys); } [data-track="sec"] { --acc: var(--sec); } [data-track="it"] { --acc: var(--it); } [data-track="lnx"] { --acc: var(--lnx); } [data-track="pho"] { --acc: var(--pho); } [data-track="mkt"] { --acc: var(--mkt); } [data-track="gfx"] { --acc: var(--gfx); } [data-track="ent"] { --acc: var(--ent); } [data-track="ldr"] { --acc: var(--ldr); } [data-track="pm"] { --acc: var(--pm); } [data-track="apl"] { --acc: var(--apl); } [data-track="npl"] { --acc: var(--npl); }
+[data-track="net"] { --acc: var(--net); } [data-track="sys"] { --acc: var(--sys); } [data-track="sec"] { --acc: var(--sec); } [data-track="it"] { --acc: var(--it); } [data-track="lnx"] { --acc: var(--lnx); } [data-track="pho"] { --acc: var(--pho); } [data-track="mkt"] { --acc: var(--mkt); } [data-track="gfx"] { --acc: var(--gfx); } [data-track="ent"] { --acc: var(--ent); } [data-track="ldr"] { --acc: var(--ldr); } [data-track="pm"] { --acc: var(--pm); } [data-track="apl"] { --acc: var(--apl); } [data-track="npl"] { --acc: var(--npl); } [data-track="spl"] { --acc: var(--spl); }
 /* The courses reuse the Linux course styles, which read --lnx; repaint them inside each course (not on <body>, or every Linux link would change colour). */
-:not(body)[data-track="pho"] { --lnx: var(--pho); } :not(body)[data-track="mkt"] { --lnx: var(--mkt); } :not(body)[data-track="gfx"] { --lnx: var(--gfx); } :not(body)[data-track="ent"] { --lnx: var(--ent); } :not(body)[data-track="ldr"] { --lnx: var(--ldr); } :not(body)[data-track="pm"] { --lnx: var(--pm); } :not(body)[data-track="apl"] { --lnx: var(--apl); } :not(body)[data-track="npl"] { --lnx: var(--npl); }
+:not(body)[data-track="pho"] { --lnx: var(--pho); } :not(body)[data-track="mkt"] { --lnx: var(--mkt); } :not(body)[data-track="gfx"] { --lnx: var(--gfx); } :not(body)[data-track="ent"] { --lnx: var(--ent); } :not(body)[data-track="ldr"] { --lnx: var(--ldr); } :not(body)[data-track="pm"] { --lnx: var(--pm); } :not(body)[data-track="apl"] { --lnx: var(--apl); } :not(body)[data-track="npl"] { --lnx: var(--npl); } :not(body)[data-track="spl"] { --lnx: var(--spl); }
 .c-eth { --cc: var(--c-eth); } .c-fiber { --cc: var(--c-fiber); } .c-power { --cc: var(--c-power); } .c-mgmt { --cc: var(--c-mgmt); }
 .c-wireless { --cc: var(--c-wireless); } .c-control { --cc: var(--c-control); } .c-status { --cc: var(--c-status); } .c-passive { --cc: var(--c-passive); }
 
@@ -762,7 +762,7 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
 
 /* ── Learn Linux ───────────────────────── */
 .foot-strip i:nth-child(5) { background: var(--lnx); }
-.ach-b[data-c="lnx"] { --c: var(--lnx); } .ach-b[data-c="apl"] { --c: var(--apl); } .ach-b[data-c="npl"] { --c: var(--npl); } .ach-b[data-c="pho"] { --c: var(--pho); } .ach-b[data-c="mkt"] { --c: var(--mkt); } .ach-b[data-c="gfx"] { --c: var(--gfx); } .ach-b[data-c="ent"] { --c: var(--ent); } .ach-b[data-c="ldr"] { --c: var(--ldr); } .ach-b[data-c="pm"] { --c: var(--pm); }
+.ach-b[data-c="lnx"] { --c: var(--lnx); } .ach-b[data-c="apl"] { --c: var(--apl); } .ach-b[data-c="npl"] { --c: var(--npl); } .ach-b[data-c="spl"] { --c: var(--spl); } .ach-b[data-c="pho"] { --c: var(--pho); } .ach-b[data-c="mkt"] { --c: var(--mkt); } .ach-b[data-c="gfx"] { --c: var(--gfx); } .ach-b[data-c="ent"] { --c: var(--ent); } .ach-b[data-c="ldr"] { --c: var(--ldr); } .ach-b[data-c="pm"] { --c: var(--pm); }
 /* Five tabs need short labels sooner than four did. */
 .lx-head .thead-row h1 { letter-spacing: .01em; }
 .lx-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-block: 26px 30px; }
@@ -1110,7 +1110,7 @@ table.cmp.ref { min-width: 760px; } .cmp.ref tbody tr { cursor: default; }
   .hb .lx-promo { padding: 20px; }
 }
 
-/* ── Exam prep tracks (#aplus, #netplus); colours come from the track (--acc) ─────────────────────────────────────────────────── */
+/* ── Exam prep tracks (#aplus, #netplus, #secplus); colours come from the track (--acc) ─────────────────────────────────────────────────── */
 .ap-body { gap: 40px; }
 .ap-plan { padding: 22px 24px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
 .ap-plan h2 { font: 800 20px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
@@ -1396,13 +1396,13 @@ td.ad-empty { text-align: center; padding: 28px; }
 }
 
 /* ── Track pages: same clean, light system ─────────────────────────────────── */
-:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .thead { padding-block: 52px 0; color: var(--ink); background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 9%, var(--bg)), var(--bg)); border-bottom: 1px solid var(--soft); }
-:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .thead-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px 24px; }
-:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .t-ico { width: 64px; height: 64px; border-radius: 18px; background: var(--panel); box-shadow: var(--lift); }
-:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .t-ico svg { width: 30px; height: 30px; }
-:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .t-text .pg-eye { color: var(--acc); margin-bottom: 4px; }
-:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .thead h1 { font: 700 clamp(36px, 4.6vw, 56px)/1.05 var(--f-body); letter-spacing: -.035em; text-transform: none; color: var(--ink); }
-:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .t-text > p:not(.pg-eye) { margin-top: 8px; color: var(--ink-2); font-size: 17px; line-height: 1.55; max-width: 60ch; padding: 0; }
+:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .thead { padding-block: 52px 0; color: var(--ink); background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 9%, var(--bg)), var(--bg)); border-bottom: 1px solid var(--soft); }
+:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .thead-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px 24px; }
+:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .t-ico { width: 64px; height: 64px; border-radius: 18px; background: var(--panel); box-shadow: var(--lift); }
+:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .t-ico svg { width: 30px; height: 30px; }
+:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .t-text .pg-eye { color: var(--acc); margin-bottom: 4px; }
+:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .thead h1 { font: 700 clamp(36px, 4.6vw, 56px)/1.05 var(--f-body); letter-spacing: -.035em; text-transform: none; color: var(--ink); }
+:is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .t-text > p:not(.pg-eye) { margin-top: 8px; color: var(--ink-2); font-size: 17px; line-height: 1.55; max-width: 60ch; padding: 0; }
 .t-stats { display: flex; gap: 32px; margin: 0; }
 .t-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
 .t-stats dt { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
@@ -1479,14 +1479,14 @@ td.ad-empty { text-align: center; padding: 28px; }
 #v-track .cmp thead th { font: 600 12.5px var(--f-body); letter-spacing: 0; text-transform: none; }
 #v-track .cmp tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 960px) {
-  :is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .thead-row { grid-template-columns: auto minmax(0, 1fr); }
+  :is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .thead-row { grid-template-columns: auto minmax(0, 1fr); }
   .t-stats { grid-column: 1 / -1; }
   #v-track .guide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 @media (max-width: 640px) {
-  :is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .thead { padding-top: 32px; }
-  :is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .thead-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  :is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .t-ico { width: 52px; height: 52px; border-radius: 14px; }
+  :is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .thead { padding-top: 32px; }
+  :is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .thead-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  :is(#v-track, #v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .t-ico { width: 52px; height: 52px; border-radius: 14px; }
   .t-stats { gap: 24px; } .t-stats dd { font-size: 22px; }
   #v-track .ttabs { margin-top: 24px; }
   #v-track .tbody { padding-block: 32px 64px; }
@@ -1521,40 +1521,40 @@ td.ad-empty { text-align: center; padding: 28px; }
 .lx-pn a { border-radius: 12px; border-color: var(--soft); }
 .lx-pn a small { font: 500 12px var(--f-body); letter-spacing: 0; text-transform: none; }
 /* Linux course page */
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .thead { padding-bottom: 0; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-sum { padding-block: 28px 36px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-prog p { font: 400 14px var(--f-body); color: var(--ink-3); } :is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-prog p b { color: var(--ink); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-head .lx-bar > span { background: color-mix(in srgb, var(--ink) 10%, transparent); } :is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-head .lx-bar i { background: var(--lnx); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-go .btn { --acc: var(--lnx); --acc-ink: #ffffff; min-height: 46px; padding: 0 20px; border-radius: 12px; font-size: 15.5px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-go .btn.ghost { color: var(--ink); background: var(--panel); border-color: var(--soft); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-go .btn.ghost:hover { border-color: var(--line-2); background: var(--panel); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-body { padding-block: 44px 96px; gap: 72px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-mods { gap: 16px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-mod { border-radius: 20px; border-color: var(--soft); box-shadow: var(--lift); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-mod header { padding: 20px 20px 16px; border-bottom-color: var(--soft); align-items: center; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-mn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font: 700 15px var(--f-body); background: color-mix(in srgb, var(--lnx) 12%, var(--panel)); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-mod.full .lx-mn { background: var(--ok-soft); color: var(--ok); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-mod h2 { font: 650 17px/1.25 var(--f-body); letter-spacing: -.01em; text-transform: none; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-mc { font: 500 13px var(--f-body); padding-top: 0; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-ls { padding: 8px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-ls a { border-radius: 12px; padding: 10px 12px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-ls .min { font: 400 12.5px var(--f-body); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-ls a.next .st { font: 600 12px var(--f-body); letter-spacing: 0; text-transform: none; padding: 4px 10px; border-radius: 99px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .tpanel-intro { display: grid; gap: 8px; margin-bottom: 24px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .tpanel-intro h2 { font: 700 clamp(26px, 2.6vw, 32px)/1.15 var(--f-body); letter-spacing: -.025em; text-transform: none; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .tpanel-intro p { color: var(--ink-2); font-size: 16px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-cheat-grid { gap: 16px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .g-cmds { border-radius: 16px; border: 0; box-shadow: var(--lift); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .g-cmds caption { font: 600 13px var(--f-body); letter-spacing: 0; text-transform: none; padding: 14px 16px 6px; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-after { border-radius: 24px; border-color: var(--soft); box-shadow: var(--lift); padding: 36px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--sys) 9%, var(--panel)), var(--panel) 65%); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-after .kick { font: 600 13px var(--f-body); letter-spacing: 0; text-transform: none; color: var(--sys); }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-after h2 { font: 700 clamp(26px, 2.6vw, 34px)/1.15 var(--f-body); letter-spacing: -.028em; text-transform: none; }
-:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-after-go .btn { min-height: 46px; border-radius: 12px; padding: 0 20px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .thead { padding-bottom: 0; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-sum { padding-block: 28px 36px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-prog p { font: 400 14px var(--f-body); color: var(--ink-3); } :is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-prog p b { color: var(--ink); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-head .lx-bar > span { background: color-mix(in srgb, var(--ink) 10%, transparent); } :is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-head .lx-bar i { background: var(--lnx); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-go .btn { --acc: var(--lnx); --acc-ink: #ffffff; min-height: 46px; padding: 0 20px; border-radius: 12px; font-size: 15.5px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-go .btn.ghost { color: var(--ink); background: var(--panel); border-color: var(--soft); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-go .btn.ghost:hover { border-color: var(--line-2); background: var(--panel); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-body { padding-block: 44px 96px; gap: 72px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-mods { gap: 16px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-mod { border-radius: 20px; border-color: var(--soft); box-shadow: var(--lift); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-mod header { padding: 20px 20px 16px; border-bottom-color: var(--soft); align-items: center; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-mn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font: 700 15px var(--f-body); background: color-mix(in srgb, var(--lnx) 12%, var(--panel)); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-mod.full .lx-mn { background: var(--ok-soft); color: var(--ok); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-mod h2 { font: 650 17px/1.25 var(--f-body); letter-spacing: -.01em; text-transform: none; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-mc { font: 500 13px var(--f-body); padding-top: 0; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-ls { padding: 8px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-ls a { border-radius: 12px; padding: 10px 12px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-ls .min { font: 400 12.5px var(--f-body); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-ls a.next .st { font: 600 12px var(--f-body); letter-spacing: 0; text-transform: none; padding: 4px 10px; border-radius: 99px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .tpanel-intro { display: grid; gap: 8px; margin-bottom: 24px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .tpanel-intro h2 { font: 700 clamp(26px, 2.6vw, 32px)/1.15 var(--f-body); letter-spacing: -.025em; text-transform: none; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .tpanel-intro p { color: var(--ink-2); font-size: 16px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-cheat-grid { gap: 16px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .g-cmds { border-radius: 16px; border: 0; box-shadow: var(--lift); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .g-cmds caption { font: 600 13px var(--f-body); letter-spacing: 0; text-transform: none; padding: 14px 16px 6px; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-after { border-radius: 24px; border-color: var(--soft); box-shadow: var(--lift); padding: 36px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--sys) 9%, var(--panel)), var(--panel) 65%); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-after .kick { font: 600 13px var(--f-body); letter-spacing: 0; text-transform: none; color: var(--sys); }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-after h2 { font: 700 clamp(26px, 2.6vw, 34px)/1.15 var(--f-body); letter-spacing: -.028em; text-transform: none; }
+:is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-after-go .btn { min-height: 46px; border-radius: 12px; padding: 0 20px; }
 @media (max-width: 640px) {
   .ticket { padding: 20px; border-radius: 18px; }
   .console { border-radius: 18px; }
-  :is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-after { padding: 24px; }
-  :is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus) .lx-go .btn { flex: 1 1 auto; }
+  :is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-after { padding: 24px; }
+  :is(#v-linux, #v-photo, #v-marketing, #v-design, #v-canva, #v-entre, #v-lead, #v-pm, #v-aplus, #v-netplus, #v-secplus) .lx-go .btn { flex: 1 1 auto; }
 }
 
 /* ── Learn Photography: the simulated camera ──────────────────────────────── */
@@ -2240,7 +2240,7 @@ td.ad-empty { text-align: center; padding: 28px; }
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Ops Lab home"><span class="flap" aria-hidden="true"><i>O</i><i>P</i><i>S</i></span><span class="word">Lab</span></a>
     <nav class="tabs-top" aria-label="Tracks">
-      <div class="tg" data-group="it"><button type="button" class="tg-btn" id="tgb-it" aria-expanded="false" aria-controls="tg-it"><span class="tg-dots" aria-hidden="true"><i style="--c:var(--it)"></i><i style="--c:var(--sys)"></i><i style="--c:var(--net)"></i><i style="--c:var(--lnx)"></i><i style="--c:var(--apl)"></i><i style="--c:var(--npl)"></i></span><span>IT &amp; Linux</span><svg class="tg-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="tg" data-group="it"><button type="button" class="tg-btn" id="tgb-it" aria-expanded="false" aria-controls="tg-it"><span class="tg-dots" aria-hidden="true"><i style="--c:var(--it)"></i><i style="--c:var(--sys)"></i><i style="--c:var(--net)"></i><i style="--c:var(--lnx)"></i><i style="--c:var(--apl)"></i><i style="--c:var(--npl)"></i><i style="--c:var(--spl)"></i></span><span>IT &amp; Linux</span><svg class="tg-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="tg-menu" id="tg-it" hidden><p class="tg-h">IT &amp; Linux<small>Fix real incidents on simulated machines, or learn the command line.</small></p>
           <a href="#support" data-track="it" data-nav="it"><i></i><span><b>IT Support</b><small>Helpdesk tickets, accounts and printers</small></span></a>
           <a href="#sysadmin" data-track="sys" data-nav="sys"><i></i><span><b>Sysadmin</b><small>Linux servers, services and disks</small></span></a>
@@ -2249,6 +2249,7 @@ td.ad-empty { text-align: center; padding: 28px; }
           <a href="#linux" data-track="lnx" data-nav="lnx"><i></i><span><b>Learn Linux</b><small>36 lessons from your first command</small></span></a>
           <a href="#aplus" data-track="apl" data-nav="apl"><i></i><span><b>A+ Exam Prep</b><small>CompTIA Core 1 and Core 2: lessons, PBQs and mocks</small></span></a>
           <a href="#netplus" data-track="npl" data-nav="npl"><i></i><span><b>Network+ Exam Prep</b><small>CompTIA N10-009: lessons, PBQs and a mock</small></span></a>
+          <a href="#secplus" data-track="spl" data-nav="spl"><i></i><span><b>Security+ Exam Prep</b><small>CompTIA SY0-701: lessons, PBQs and a mock</small></span></a>
         </div></div>
       <div class="tg" data-group="cr"><button type="button" class="tg-btn" id="tgb-cr" aria-expanded="false" aria-controls="tg-cr"><span class="tg-dots" aria-hidden="true"><i style="--c:var(--gfx)"></i><i style="--c:var(--pho)"></i></span><span>Creative</span><svg class="tg-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="tg-menu" id="tg-cr" hidden><p class="tg-h">Creative<small>Design, Canva and photography in working tools.</small></p>
@@ -2331,7 +2332,8 @@ td.ad-empty { text-align: center; padding: 28px; }
           <div class="hb-tracks" id="track-cards"></div>
           <div id="lx-promo"></div>
           <div id="ap-promo"></div>
-          <div id="np-promo"></div></section>
+          <div id="np-promo"></div>
+          <div id="sp-promo"></div></section>
         <section class="hb-group" data-track="gfx" aria-labelledby="hg-cr"><div class="hb-gh"><h3 id="hg-cr">Creative</h3><p>Graphic design, Canva and photography, learned in working tools.</p></div>
           <div id="gd-promo"></div>
           <div id="cv-promo"></div>
@@ -2459,6 +2461,7 @@ td.ad-empty { text-align: center; padding: 28px; }
   <section class="view" id="v-pm" hidden><div id="pm-root"></div></section>
   <section class="view" id="v-aplus" hidden><div id="aplus-root"></div></section>
   <section class="view" id="v-netplus" hidden><div id="netplus-root"></div></section>
+  <section class="view" id="v-secplus" hidden><div id="secplus-root"></div></section>
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -2479,6 +2482,7 @@ td.ad-empty { text-align: center; padding: 28px; }
       <li><a href="#linux"><span class="t">Learn Linux from zero</span></a></li>
       <li><a href="#aplus"><span class="t">CompTIA A+ exam prep</span></a></li>
       <li><a href="#netplus"><span class="t">CompTIA Network+ exam prep</span></a></li>
+      <li><a href="#secplus"><span class="t">CompTIA Security+ exam prep</span></a></li>
       <li><a href="#photo"><span class="t">Learn photography</span></a></li>
       <li><a href="#entrepreneur"><span class="t">Learn entrepreneurship</span></a></li>
       <li><a href="#leadership"><span class="t">Learn business leadership</span></a></li>
@@ -2546,6 +2550,11 @@ td.ad-empty { text-align: center; padding: 28px; }
 <script src="netplus-2.js"></script>
 <script src="netplus-pbq.js"></script>
 <script src="netplus.js"></script>
+<script src="secplus-1.js"></script>
+<script src="secplus-2.js"></script>
+<script src="secplus-3.js"></script>
+<script src="secplus-pbq.js"></script>
+<script src="secplus.js"></script>
 <script src="certs.js"></script>
 <script src="welcome.js"></script>
 <script src="profile.js"></script>

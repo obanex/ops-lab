@@ -29,7 +29,12 @@ mentioned in the troubleshooting lessons rather than tested.
 **Network+ Exam Prep.** The same kind of track for CompTIA Network+ N10-009 at `#netplus`: a lesson and quick check for each of the
 25 official objectives (numbered as in CompTIA's objectives document, version 6.0), 191 original practice questions, 15 PBQs
 (including subnetting, a routing table, switch-port and wireless configuration) and a 90-question mock weighted 23/20/19/14/24
-and scored against the 720 pass mark. Both exam tracks run on one engine, `examprep.js`; each track is a short config.
+and scored against the 720 pass mark. All exam tracks run on one engine, `examprep.js`; each track is a short config.
+
+**Security+ Exam Prep.** CompTIA Security+ SY0-701 at `#secplus`: a lesson and quick check for each of the 28 official objectives
+(numbered as in CompTIA's objectives document, version 7.0), 203 original practice questions, 15 PBQs (including a firewall rule
+set, a quantitative risk calculation, incident response order, access control models and a business email compromise) and a
+90-question mock weighted 12/22/18/28/20 and scored against the 750 pass mark.
 
 **Cases.** Forty incidents, each a simulated machine with something wrong. You get a ticket and a
 terminal; the checklist is evaluated against the machine's live state after every command, so a fix
@@ -209,6 +214,9 @@ Then open <http://localhost:8000>.
 | `netplus-1.js`, `netplus-2.js` | Network+ content: one entry per N10-009 objective with its lesson and practice questions |
 | `netplus-pbq.js` | The 15 Network+ performance-based questions |
 | `netplus.js` | The Network+ track's config |
+| `secplus-1.js` … `secplus-3.js` | Security+ content: one entry per SY0-701 objective with its lesson and practice questions |
+| `secplus-pbq.js` | The 15 Security+ performance-based questions |
+| `secplus.js` | The Security+ track's config |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
 | `admin.js` | The admin learner dashboard (`#admin`), website only |
 | `supabase/admin.sql` | One-time database setup for the admin dashboard: the admins table and its two functions |
