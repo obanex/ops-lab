@@ -1,4 +1,4 @@
-// Ops Lab certificates: earned by finishing the A+ exam prep track (objectives, PBQs and both mock exams), or the Linux, photography, digital marketing, graphic design, Canva, entrepreneurship, business leadership or project management course, by solving every case in a track,
+// Ops Lab certificates: earned by finishing the A+ or Network+ exam prep track (objectives, PBQs and the mock exams), or the Linux, photography, digital marketing, graphic design, Canva, entrepreneurship, business leadership or project management course, by solving every case in a track,
 // and (the Ops Lab certificate) by doing all of it. The date each was earned is kept with your
 // progress; the name printed on it stays on this device. Certificates are drawn on a canvas and can be
 // saved as PNG or as a one-page A4 PDF built here in the browser.
@@ -12,7 +12,7 @@ const CV = OpsCanvaData.LESSONS, CV_MODULES = OpsCanvaData.MODULES;
 const EN = OpsEntreData.LESSONS, EN_MODULES = OpsEntreData.MODULES;
 const LD = OpsLeadData.LESSONS, LD_MODULES = OpsLeadData.MODULES;
 const PMS = OpsPMData.LESSONS, PM_MODULES = OpsPMData.MODULES;
-const AP = window.OpsAPlusCourse;
+const AP = window.OpsAPlusCourse, NP = window.OpsNetPlusCourse;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAME_KEY = 'ops-cert-name';
@@ -92,6 +92,12 @@ const CERTS = [
     progress: () => { const items = AP.ITEMS(), d = OpsAPlus.get(); return { have: items.filter(i => d.has(i.id)).length, of: items.length, unit: 'steps' }; },
     stats: () => [[`${AP.LESSONS.length}/${AP.LESSONS.length}`, 'Objectives'], [`${AP.PBQ.length}/${AP.PBQ.length}`, 'PBQs'], ['2/2', 'Mocks passed']],
     todo: () => { const d = OpsAPlus.get(); return AP.ITEMS().filter(i => !d.has(i.id)).map(i => [i.id.startsWith('pbq-') ? `#aplus-${i.id}` : i.id.startsWith('mock-') ? `#aplus-exam-${i.id.slice(5)}` : `#aplus-${i.id}`, i.title]); } },
+  { id: 'netplus', code: 'N+', colour: '#be185d', title: 'Network+ Exam Prep', kicker: 'Exam prep', verb: 'has completed the exam preparation course',
+    desc: `Preparation for CompTIA Network+ (N10-009): all ${NP.LESSONS.length} exam objectives, ${NP.PBQ.length} performance-based simulations and the timed mock exam passed. An independent course, not affiliated with CompTIA.`,
+    need: `Finish all ${NP.LESSONS.length} objectives, solve all ${NP.PBQ.length} PBQs and pass the mock exam.`,
+    progress: () => { const items = NP.ITEMS(), d = OpsNetPlus.get(); return { have: items.filter(i => d.has(i.id)).length, of: items.length, unit: 'steps' }; },
+    stats: () => [[`${NP.LESSONS.length}/${NP.LESSONS.length}`, 'Objectives'], [`${NP.PBQ.length}/${NP.PBQ.length}`, 'PBQs'], ['1/1', 'Mock passed']],
+    todo: () => { const d = OpsNetPlus.get(); return NP.ITEMS().filter(i => !d.has(i.id)).map(i => [i.id.startsWith('pbq-') ? `#netplus-${i.id}` : i.id.startsWith('mock-') ? `#netplus-exam-${i.id.slice(5)}` : `#netplus-${i.id}`, i.title]); } },
   { id: 'master', code: 'OPS', colour: '#a8741a', title: 'Ops Lab', kicker: 'The full programme', verb: 'has completed the full programme',
     desc: `All ${CASES.length} incidents across IT Support, Sysadmin, Network and Security, and all ${LESSONS.length} lessons of the Linux command line course.`,
     need: `Solve all ${CASES.length} cases and finish the Linux course.`,
@@ -314,6 +320,7 @@ window.addEventListener('ops-entre', e => { check(e.detail?.source !== 'local');
 window.addEventListener('ops-lead', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-pm', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-aplus', e => { check(e.detail?.source !== 'local'); refresh(); });
+window.addEventListener('ops-netplus', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-progress', e => { check(e.detail?.source !== 'local'); refresh(); });
 window.addEventListener('ops-certs', e => { if (e.detail?.source !== 'local') refresh(); });
 })();

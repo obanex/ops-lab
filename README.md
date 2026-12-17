@@ -26,6 +26,11 @@ question comes from a real exam. Objectives follow CompTIA's official exam objec
 numbered the same way; titles are paraphrased. The troubleshooting methodology is not a Core 1 objective in V15, so it is
 mentioned in the troubleshooting lessons rather than tested.
 
+**Network+ Exam Prep.** The same kind of track for CompTIA Network+ N10-009 at `#netplus`: a lesson and quick check for each of the
+25 official objectives (numbered as in CompTIA's objectives document, version 6.0), 191 original practice questions, 15 PBQs
+(including subnetting, a routing table, switch-port and wireless configuration) and a 90-question mock weighted 23/20/19/14/24
+and scored against the 720 pass mark. Both exam tracks run on one engine, `examprep.js`; each track is a short config.
+
 **Cases.** Forty incidents, each a simulated machine with something wrong. You get a ticket and a
 terminal; the checklist is evaluated against the machine's live state after every command, so a fix
 only counts if it actually works. There are **40 cases, ten per track**, in **eight levels of five**: every five you solve, in any
@@ -199,7 +204,11 @@ Then open <http://localhost:8000>.
 | `pm.js` | The project tools, the course page and lesson screen |
 | `aplus-c1a.js` … `aplus-c2c.js` | A+ content: one entry per exam objective with its lesson and practice questions (Core 1 and Core 2) |
 | `aplus-pbq.js` | The 23 A+ performance-based questions |
-| `aplus.js` | The A+ track page, lessons and quick checks, practice drills, mock exams and the PBQ simulator |
+| `examprep.js` | The exam-prep engine: track page, lessons and quick checks, practice drills, mock exams and the PBQ simulator |
+| `aplus.js` | The A+ track's config (exams, domains, weights, pass marks) |
+| `netplus-1.js`, `netplus-2.js` | Network+ content: one entry per N10-009 objective with its lesson and practice questions |
+| `netplus-pbq.js` | The 15 Network+ performance-based questions |
+| `netplus.js` | The Network+ track's config |
 | `accounts.js` | Sign up, sign in, password reset and account sync with Supabase (public site only) |
 | `admin.js` | The admin learner dashboard (`#admin`), website only |
 | `supabase/admin.sql` | One-time database setup for the admin dashboard: the admins table and its two functions |

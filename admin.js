@@ -21,6 +21,7 @@ const COURSES = [
   { id: 'net', name: 'Network', g: 'IT & Linux', t: 'net', key: 'solved', cases: true, items: casesOf('net'), href: '#network' },
   { id: 'sec', name: 'Security', g: 'IT & Linux', t: 'sec', key: 'solved', cases: true, items: casesOf('sec'), href: '#security' },
   { id: 'aplus', name: 'A+ Exam Prep', g: 'IT & Linux', t: 'apl', key: 'aplus', items: OpsAPlusCourse.ITEMS(), href: '#aplus' },
+  { id: 'netplus', name: 'Network+ Exam Prep', g: 'IT & Linux', t: 'npl', key: 'netplus', items: OpsNetPlusCourse.ITEMS(), href: '#netplus' },
   { id: 'design', name: 'Graphic Design', g: 'Creative', t: 'gfx', key: 'design', items: lessonsOf(OpsDesignCourse), href: '#design' },
   { id: 'canva', name: 'Designing in Canva', g: 'Creative', t: 'gfx', key: 'canva', items: lessonsOf(OpsCanvaCourse), href: '#canva' },
   { id: 'photo', name: 'Photography', g: 'Creative', t: 'pho', key: 'photo', items: lessonsOf(OpsPhotoCourse), href: '#photo' },

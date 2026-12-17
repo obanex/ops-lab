@@ -67,7 +67,7 @@ function headHTML() {
 function statsHTML() {
   const CASES = OpsCases.CASES, ach = window.OpsAchievements?.list.length || 22;
   const items = [[`${OpsProgress.get().length}/${CASES.length}`, 'cases solved'], [`${OpsScores.totalStars()}/${CASES.length * 3}`, 'stars'],
-    [`${OpsLinux.get().size}/${OpsLinuxData.LESSONS.length}`, 'Linux lessons'], [`${OpsAPlusCourse.count()}/${OpsAPlusCourse.LESSONS.length}`, 'A+ objectives'], [`${OpsPhoto.get().size}/${OpsPhotoData.LESSONS.length}`, 'photo lessons'], [`${OpsMarketing.get().size + OpsEntre.get().size + OpsLead.get().size + OpsPM.get().size}/${OpsMarketingData.LESSONS.length + OpsEntreData.LESSONS.length + OpsLeadData.LESSONS.length + OpsPMData.LESSONS.length}`, 'business lessons'], [`${OpsDesign.get().size + OpsCanva.get().size}/${OpsDesignData.LESSONS.length + OpsCanvaData.LESSONS.length}`, 'design and Canva lessons'],
+    [`${OpsLinux.get().size}/${OpsLinuxData.LESSONS.length}`, 'Linux lessons'], [`${OpsAPlusCourse.count()}/${OpsAPlusCourse.LESSONS.length}`, 'A+ objectives'], [`${OpsNetPlusCourse.count()}/${OpsNetPlusCourse.LESSONS.length}`, 'Network+ objectives'], [`${OpsPhoto.get().size}/${OpsPhotoData.LESSONS.length}`, 'photo lessons'], [`${OpsMarketing.get().size + OpsEntre.get().size + OpsLead.get().size + OpsPM.get().size}/${OpsMarketingData.LESSONS.length + OpsEntreData.LESSONS.length + OpsLeadData.LESSONS.length + OpsPMData.LESSONS.length}`, 'business lessons'], [`${OpsDesign.get().size + OpsCanva.get().size}/${OpsDesignData.LESSONS.length + OpsCanvaData.LESSONS.length}`, 'design and Canva lessons'],
     [`${OpsAch.get().size}/${ach}`, 'badges'], [`${Object.keys(OpsCerts.get()).length}/${OpsCertsUI.CERTS.length}`, 'certificates']];
   return `<dl class="hb-stats pf-stats">${items.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
@@ -136,7 +136,7 @@ function refresh() {
   if (mode() !== lastMode && !typing) { $('#profile-account').innerHTML = accountHTML(); lastMode = mode(); }
   else { const s = $('[data-pf-status]'); if (s) s.textContent = statusLine(); }
 }
-for (const ev of ['ops-profile', 'ops-account', 'ops-progress', 'ops-scores', 'ops-ach', 'ops-certs', 'ops-linux', 'ops-photo', 'ops-marketing', 'ops-design', 'ops-canva', 'ops-entre', 'ops-lead', 'ops-pm', 'ops-aplus']) window.addEventListener(ev, refresh);
+for (const ev of ['ops-profile', 'ops-account', 'ops-progress', 'ops-scores', 'ops-ach', 'ops-certs', 'ops-linux', 'ops-photo', 'ops-marketing', 'ops-design', 'ops-canva', 'ops-entre', 'ops-lead', 'ops-pm', 'ops-aplus', 'ops-netplus']) window.addEventListener(ev, refresh);
 window.addEventListener('load', refresh);
 
 const say = (sel, kind, text) => { const el = $(sel); if (el) { el.className = `pf-msg ${kind}`; el.textContent = text; } };
